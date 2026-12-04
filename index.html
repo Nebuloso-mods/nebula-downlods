@@ -643,44 +643,6 @@ configurarAuth({
 
 /* ================= CHAT ================= */
 
-window.enviarMensagem = async function () {
-  const input = document.getElementById("mensagemInput");
-
-  if (!input) return;
-
-  const texto = input.value.trim();
-
-  if (!texto) return;
-
-  const user = auth.currentUser;
-
-  if (!user) {
-    alert("Faça login primeiro.");
-    return;
-  }
-
-  if (user.isAnonymous) {
-    alert("Visitantes não podem enviar mensagens.");
-    return;
-  }
-
-  try {
-    await addDoc(collection(db, "mensagens"), {
-      nome: user.displayName || "Usuário",
-      email: user.email,
-      foto: user.photoURL ||
-        "https://ui-avatars.com/api/?name=User",
-      texto,
-      data: Date.now()
-    });
-
-    input.value = "";
-  } catch (erro) {
-    console.error("Erro ao enviar mensagem:", erro);
-    alert("Não foi possível enviar a mensagem.");
-  }
-};
-
 /* ================= OUVIR MENSAGENS ================= */
 
 const mensagensQuery = query(
