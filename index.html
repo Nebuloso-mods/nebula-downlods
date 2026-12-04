@@ -2,42 +2,33 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>⚡ Portal Nebuloso ⚡</title>
 
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="./Assets/icons/icon-192.png">
-
   <meta name="theme-color" content="#00ffff">
 
   <!-- CSS -->
-<link rel="stylesheet" href="CSS/base.css">
-<link rel="stylesheet" href="CSS/chat.css">
-<link rel="stylesheet" href="CSS/components.css">
-<link rel="stylesheet" href="CSS/layout.css">
-<link rel="stylesheet" href="CSS/loader.css">
-<link rel="stylesheet" href="CSS/login.css">
-<link rel="stylesheet" href="CSS/profile.css">
-<link rel="stylesheet" href="CSS/pwa.css">
+  <link rel="stylesheet" href="CSS/base.css">
+  <link rel="stylesheet" href="CSS/chat.css">
+  <link rel="stylesheet" href="CSS/components.css">
+  <link rel="stylesheet" href="CSS/layout.css">
+  <link rel="stylesheet" href="CSS/loader.css">
+  <link rel="stylesheet" href="CSS/login.css">
+  <link rel="stylesheet" href="CSS/profile.css">
+  <link rel="stylesheet" href="CSS/pwa.css">
 </head>
-  
-<body>  
-      
+
+<body>
+
+<!-- CARREGAMENTO -->
 <div id="loader">
   <div class="loader-box">
+    <div class="loader-circle">⚡</div>
 
-    <div class="loader-circle">
-      ⚡
-    </div>
-
-    <h1 class="loader-logo">
-      PORTAL NEBULOSO
-    </h1>
+    <h1 class="loader-logo">PORTAL NEBULOSO</h1>
 
     <p id="loaderStatus" class="loader-text">
       Conectando ao universo...
@@ -48,428 +39,466 @@
         <span class="loader-shine"></span>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- INFORMAÇÕES DO USUÁRIO -->
+<div id="userInfo" style="
+  position:fixed;
+  top:10px;
+  left:10px;
+  display:none;
+  align-items:center;
+  gap:10px;
+  background:rgba(0,0,0,0.6);
+  padding:8px 12px;
+  border-radius:12px;
+  color:#00ffff;
+  font-weight:bold;
+  z-index:10000;
+  backdrop-filter:blur(5px);
+  cursor:pointer;
+">
+
+  <img id="userPhoto" src="" alt="Foto" style="
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:2px solid #00ffff;
+    object-fit:cover;
+  ">
+
+  <!-- MENU -->
+  <div id="profileMenu" style="
+    display:none;
+    position:absolute;
+    top:60px;
+    left:0;
+    background:rgba(0,0,0,0.9);
+    border:1px solid #00ffff;
+    border-radius:12px;
+    padding:10px;
+    width:150px;
+    z-index:99999;
+  ">
+
+    <button onclick="logout()" style="
+      width:100%;
+      padding:8px;
+      border:none;
+      border-radius:8px;
+      background:#ff3b3b;
+      color:white;
+      cursor:pointer;
+    ">
+      🚪 Sair
+    </button>
+
+    <button id="installBtn" style="
+      width:100%;
+      padding:8px;
+      margin-top:8px;
+      border:none;
+      border-radius:8px;
+      background:#00ffff;
+      color:black;
+      cursor:pointer;
+      font-weight:bold;
+    ">
+      ⬇ Instalar App
+    </button>
 
   </div>
 </div>
-      
-<div id="userInfo" style="  
-position:fixed;  
-top:10px;  
-left:10px;  
-display:none;  
-align-items:center;  
-gap:10px;  
-background:rgba(0,0,0,0.6);  
-padding:8px 12px;  
-border-radius:12px;  
-color:#00ffff;  
-font-weight:bold;  
-z-index:10000;  
-backdrop-filter:blur(5px);  
-cursor:pointer;  
-">  
-  
-<img id="userPhoto" src="" alt="Foto" style="  
-width:40px;  
-height:40px;  
-border-radius:50%;  
-border:2px solid #00ffff;  
-object-fit:cover;  
-">  
-  
-<!-- MENU -->  
-<div id="profileMenu" style="
-display:none;
-position:absolute;
-top:60px;
-left:0;
-background:rgba(0,0,0,0.9);
-border:1px solid #00ffff;
-border-radius:12px;
-padding:10px;
-width:150px;
-z-index:99999;
-">
 
-<button onclick="logout()" style="
-width:100%;
-padding:8px;
-border:none;
-border-radius:8px;
-background:#ff3b3b;
-color:white;
-cursor:pointer;
-">
-🚪 Sair
-</button>
-
-<button id="installBtn" style="
-width:100%;
-padding:8px;
-margin-top:8px;
-border:none;
-border-radius:8px;
-background:#00ffff;
-color:black;
-cursor:pointer;
-font-weight:bold;
-">
-⬇ Instalar App
-</button>
-
-</div>
-  
-</div>  
-      
-<!-- LOGIN -->  
+<!-- LOGIN -->
 <div id="loginScreen" style="display:none;">
-  
-<div class="login-card">  
-  
-<img src="Assets/imagens/Banner.png" class="login-banner">  
-  
-<h1 class="login-title">PORTAL NEBULOSO</h1> 
-  
-<p class="login-desc texto-neon">
-    Entre no universo Nebuloso e faça parte da comunidade.
-</p> 
-  
-<div class="status-online">  
-<span class="dot"></span>  
-Servidor Online  
-</div>  
-  
-<button id="loginGoogle" class="login-btn login-google" onclick="window.loginGoogle()">
-    <span>🔵</span>
-    <span>Entrar com Google</span>
-</button>
 
-<button class="login-btn visitante" onclick="window.loginAnonimo()">
-    <span>👤</span>
-    <span>Entrar como Visitante</span>
-</button>  
-  
-</div>  
-  
-</div>  
-  
-<!-- SITE -->  
+  <div class="login-card">
+
+    <img src="Assets/imagens/Banner.png" class="login-banner">
+
+    <h1 class="login-title">PORTAL NEBULOSO</h1>
+
+    <p class="login-desc texto-neon">
+      Entre no universo Nebuloso e faça parte da comunidade.
+    </p>
+
+    <div class="status-online">
+      <span class="dot"></span>
+      Servidor Online
+    </div>
+
+    <button id="loginGoogle" class="login-btn login-google"
+      onclick="window.loginGoogle()">
+      <span>🔵</span>
+      <span>Entrar com Google</span>
+    </button>
+
+    <button class="login-btn visitante"
+      onclick="window.loginAnonimo()">
+      <span>👤</span>
+      <span>Entrar como Visitante</span>
+    </button>
+
+  </div>
+</div>
+
+<!-- SITE -->
 <div class="container hidden" id="site">
 
-<div class="tabs">
-<button onclick="mostrar(event,'inicio')">🏠 Início</button>  
-<button onclick="mostrar(event,'mods')">🛒 Mods</button>  
-<button onclick="mostrar(event,'dupladodia')">🏆 Hall da Fama</button>  
-<button onclick="mostrar(event,'galeria')">📸 Galeria</button>      
-<button onclick="mostrar(event,'discord')">🎮 Discord</button>  
-<button onclick="mostrar(event,'feedback')">💬 Feedback</button>  
-<button onclick="mostrar(event,'emBreve')">🚧 tutorial</button>  
-<button onclick="mostrar(event,'chat')">💬 Chat</button>      
-</div>  
-  
-<!-- INICIO -->  
-<section id="inicio" class="pagina ativa">  
-  
-<div class="hero">  
-  
-<img src="Assets/imagens/Banner.png"
-class="portal-banner"
-alt="Banner Portal Nebuloso">  
-<p id="saudacao" class="titulo-saudacao">
-✨ Bem-vindo ao Portal Nebuloso
-</p>
-      
-<h1>🌌 Portal Nebuloso</h1>  
-  
-<p class="texto-neon">
-    🌌 Bem-vindo ao universo dos mods, eventos e da comunidade Nebulosa.
-</p>
-  
-</div>  
-  
-<div class="portal-card">  
-      
-<div style="font-size:70px;">🚀</div>  
-  
-<h2 class="titulo-especial">
-Bem-vindo ao Portal Nebuloso
-</h2> 
-  
-<p class="texto-neon">
-    🚀 Explore o universo Nebuloso, descubra novos mods, acompanhe os destaques
-    da comunidade e participe dos nossos eventos exclusivos.
-</p> 
-  
-</div>  
-  
-<br>  
-  
-<div class="inicio-destaque">  
-  
-<h2 class="titulo-especial">
-👑 Dupla em Destaque
-</h2>  
-  
-<p>  
-🏆 彡れモ乃Uㄥ口ち〄ッ & 彡丹れ刀尺口爪モ刀丹〄ッ  
-</p>  
-  
-<span>📅 16/06/2026</span>  
-  
-</div>  
-  
-</section>  
-  
-<section id="chat" class="pagina">  
-  
-<div class="hero">  
-<h1>💬 Chat Nebuloso</h1>  
-<p class="texto-neon">Converse com a comunidade</p>  
-</div>  
-  
-<div class="hall-card">  
-  
-<div id="mensagens" class="chat-box"></div>  
-  
-<div class="chat-input">  
-<input  
-id="mensagemInput"  
-placeholder="Digite uma mensagem..."  
->  
-  
-<button onclick="enviarMensagem()">  
-📨  
-</button>  
-  
-<button onclick="apagarTodasMsg()">  
-🧹  
-</button>  
-      
-</div>  
-  
-</div>  
-  
-</section>      
-      
-<!-- MODS -->  
-<section id="mods" class="pagina">  
-  
-<div class="hero">  
-<h1>🛒 Mods Disponíveis</h1>  
-<p id="contadorMods"></p>  
-</div>  
-  
-<input id="pesquisa"  
-type="text"  
-placeholder="🔍 Pesquisar mods..."  
-onkeyup="pesquisarMods()">  
-  
-<div class="grid">  
-  
-<div class="card">  
-<div class="imagem-reflexo"><img src="Assets/icons/amongus.jpg"></div>  
-<h3>Among Us Mod</h3>  
-<p>⭐⭐⭐⭐⭐ 4.9/5</p>  
-<p>📥 download disponivel</p>  
-<a href="https://www.mediafire.com/file/pvy1fsmtpzn17t2/among-us-mod_2026.11.3-an1.com.apk/file">⬇ Baixar</a>  
-</div>  
-  
-<div class="card">  
-<div class="imagem-reflexo"><img src="Assets/icons/starlight.png"></div>  
-<h3>Starlight Pack</h3>  
-<p>⭐⭐⭐⭐☆ 4.4/5</p>  
-<p>📥 download disponivel</p>  
-<a href="https://play.google.com/store/apps/details?id=dev.allofus.starlight">⬇ Baixar</a>  
-</div>  
-  
-</div>  
-  
-</section>  
-      
-<section id="emBreve" class="pagina glitch-page">  
-<div class="hero">  
-<h1 class="hacker-title">Tutorial 🔥</h1>  
-</div>  
-  
-<div class="hacker-box">  
-  
-<a href="https://youtu.be/r19lEwP40JU?is=AtjQT-mfbmUV53Sk" target="_blank">  
-  <img src="Assets/imagens/Tutorial-among-Starlight.png"
-     class="hacker-img"
-     alt="Tutorial Among Us Starlight">  
-</a>  
-  
-<p class="hacker-text texto-neon">
-Acesse a página 🔥
-</p>
-  
-</div>  
-  
-</section>  
-      
-<section id="dupladodia" class="pagina">  
-  
-<div class="hero">  
-<h1>🏆 Hall da Fama</h1>  
-<p class="texto-neon">A melhor dupla do dia</p>  
-</div>  
-  
-<div class="hall-card">  
-<div class="coroa">👑</div>  
-  
-<img src="Assets/imagens/dupla.jpg" class="hall-img">  
-  
-<h2 class="titulo-dourado">
-🏆 彡れモ乃Uㄥ口ち〄ッ & 彡丹れ刀尺口爪モ刀丹〄ッ
-</h2>  
-  
-<p>  
-Foram os destaques do dia com jogadas incríveis.  
-</p>  
-  
-<span>📅 16/06/2026</span>  
-</div>  
-  
-</section>  
-  
-<!-- GALERIA -->  
-<section id="galeria" class="pagina">  
-  
-<div class="hero">  
-<h1>📸 Galeria 彡ΔŁĆΔŦ€ƗΔ ΔΜØŇǤッ</h1>  
-<p class="texto-neon">Os melhores momentos da comunidade</p>  
-</div>  
-  
-<div class="grid">  
-  
-<div class="card">  
-<div class="imagem-reflexo"><img src="Assets/imagens/tela de espera.png"></div>  
-<h3>🏆 Vitória Épica</h3>  
-<p>Partida perfeita da equipe Nebuloso.</p>  
-</div>  
-  
-<div class="card">  
-<div class="imagem-reflexo"><img src="Assets/imagens/tela de espera.png"></div>  
-<h3>👑 Dupla Lendária</h3>  
-<p>Jogada incrível durante uma partida.</p>  
-</div>  
-  
-<div class="card">  
-<div class="imagem-reflexo"><img src="Assets/imagens/tela de espera.png"></div>  
-<h3>🚀 Melhor Momento</h3>  
-<p>Print enviado pela comunidade.</p>  
-</div>  
-  
-<div class="card">  
-<div class="imagem-reflexo"><img src="Assets/imagens/tela de espera.png"></div>  
-<h3>🎮 Among Us</h3>  
-<p>Uma partida inesquecível.</p>  
-</div>  
-  
-</div>  
-  
-</section>  
-      
-<!-- DISCORD -->  
-<section id="discord" class="pagina">  
-  
-<div class="hero">  
-<h1>🎮 Discord Oficial</h1>  
-<p class="texto-neon">Entre na comunidade do Portal Nebuloso</p>  
-</div>  
-  
-<div class="hall-card">  
-  
-<img src="Assets/imagens/banner discord.jpeg"
-class="discord-banner"
-alt="Banner Discord Portal Nebuloso">  
-  
-<h2 class="titulo-neon">🚀 Comunidade Nebuloso</h2>
-  
-<p class="lista-neon">
-💬 Converse com outros jogadores<br>
-🎮 Participe de partidas privadas<br>
-🏆 Dispute eventos exclusivos<br>
-📢 Receba novidades em primeira mão
-</p>
-  
-<a href="https://discord.gg/S9ggHtngD6"  
-target="_blank"  
-style="  
-display:inline-block;  
-padding:12px 25px;  
-background:#5865F2;  
-color:white;  
-border-radius:12px;  
-text-decoration:none;  
-font-weight:bold;  
-margin-top:10px;  
-">  
-🎮 Entrar no Discord  
-</a>  
-  
-</div>  
-  
-</section>  
-<!-- FEEDBACK -->  
-  
-<section id="feedback" class="pagina">  
-  
-<div class="hero">  
-<h1>💬 Feedback</h1>  
-<p class="texto-neon">Ajude a melhorar o Portal Nebuloso</p>  
-</div>  
-  
-<div class="hall-card">  
-  
-<div style="font-size:60px;">💬</div>  
-  
-<h2 class="titulo-neon">⭐ Sua Opinião Importa</h2>
-  
-<p class="lista-neon">
-💡 Sugira novas funcionalidades<br>
-🐛 Reporte bugs encontrados<br>
-🎮 Recomende novos mods<br>
-⭐ Avalie sua experiência no site<br>
-🚀 Ajude o Portal Nebuloso a evoluir
-</p>
-  
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSdWSvXoNvq54T-FRJXKh6CPW0cGh6_uOvE6PTpZ2XXiEthSBw/viewform"  
-target="_blank"  
-style="  
-display:inline-block;  
-padding:12px 25px;  
-background:#00ffff;  
-color:black;  
-border-radius:12px;  
-text-decoration:none;  
-font-weight:bold;  
-margin-top:10px;  
-box-shadow:0 0 15px #00ffff;  
-">  
-📝 Enviar Feedback  
-</a>  
-  
-<footer style="  
-text-align:center;  
-margin-top:40px;  
-opacity:.7;  
-font-size:14px;  
-">  
-  
-⚡ Portal Nebuloso © 2026  
-  
-<br>  
-  
-Desenvolvido por 彡れモ乃Uㄥ口ち〄ッ  
-  
-</footer>      
-</div>  
-  
-</section>  
-  
-</div>  
-  
+  <div class="tabs">
+    <button onclick="mostrar(event,'inicio')">🏠 Início</button>
+    <button onclick="mostrar(event,'mods')">🛒 Mods</button>
+    <button onclick="mostrar(event,'dupladodia')">🏆 Hall da Fama</button>
+    <button onclick="mostrar(event,'galeria')">📸 Galeria</button>
+    <button onclick="mostrar(event,'discord')">🎮 Discord</button>
+    <button onclick="mostrar(event,'feedback')">💬 Feedback</button>
+    <button onclick="mostrar(event,'emBreve')">🚧 tutorial</button>
+    <button onclick="mostrar(event,'chat')">💬 Chat</button>
+  </div>
+
+  <!-- INÍCIO -->
+  <section id="inicio" class="pagina ativa">
+
+    <div class="hero">
+
+      <img
+        src="Assets/imagens/Banner.png"
+        class="portal-banner"
+        alt="Banner Portal Nebuloso"
+      >
+
+      <p id="saudacao" class="titulo-saudacao">
+        ✨ Bem-vindo ao Portal Nebuloso
+      </p>
+
+      <h1>🌌 Portal Nebuloso</h1>
+
+      <p class="texto-neon">
+        🌌 Bem-vindo ao universo dos mods, eventos e da comunidade Nebulosa.
+      </p>
+
+    </div>
+
+    <div class="portal-card">
+
+      <div style="font-size:70px;">🚀</div>
+
+      <h2 class="titulo-especial">
+        Bem-vindo ao Portal Nebuloso
+      </h2>
+
+      <p class="texto-neon">
+        🚀 Explore o universo Nebuloso, descubra novos mods, acompanhe os destaques
+        da comunidade e participe dos nossos eventos exclusivos.
+      </p>
+
+    </div>
+
+    <br>
+
+    <div class="inicio-destaque">
+
+      <h2 class="titulo-especial">
+        👑 Dupla em Destaque
+      </h2>
+
+      <p>
+        🏆 彡れモ乃Uㄥ口ち〄ッ & 彡丹れ刀尺口爪モ刀丹〄ッ
+      </p>
+
+      <span>📅 16/06/2026</span>
+
+    </div>
+
+  </section>
+
+  <!-- CHAT -->
+  <section id="chat" class="pagina">
+
+    <div class="hero">
+      <h1>💬 Chat Nebuloso</h1>
+      <p class="texto-neon">Converse com a comunidade</p>
+    </div>
+
+    <div class="hall-card">
+
+      <div id="mensagens" class="chat-box"></div>
+
+      <div class="chat-input">
+
+        <input
+          id="mensagemInput"
+          placeholder="Digite uma mensagem..."
+        >
+
+        <button onclick="window.enviarMensagem()">
+          📨
+        </button>
+
+        <button onclick="window.apagarTodasMsg()">
+          🧹
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MODS -->
+  <section id="mods" class="pagina">
+
+    <div class="hero">
+      <h1>🛒 Mods Disponíveis</h1>
+      <p id="contadorMods"></p>
+    </div>
+
+    <input
+      id="pesquisa"
+      type="text"
+      placeholder="🔍 Pesquisar mods..."
+      onkeyup="pesquisarMods()"
+    >
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="imagem-reflexo">
+          <img src="Assets/icons/amongus.jpg">
+        </div>
+
+        <h3>Among Us Mod</h3>
+        <p>⭐⭐⭐⭐⭐ 4.9/5</p>
+        <p>📥 download disponivel</p>
+
+        <a href="https://www.mediafire.com/file/pvy1fsmtpzn17t2/among-us-mod_2026.11.3-an1.com.apk/file">
+          ⬇ Baixar
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="imagem-reflexo">
+          <img src="Assets/icons/starlight.png">
+        </div>
+
+        <h3>Starlight Pack</h3>
+        <p>⭐⭐⭐⭐☆ 4.4/5</p>
+        <p>📥 download disponivel</p>
+
+        <a href="https://play.google.com/store/apps/details?id=dev.allofus.starlight">
+          ⬇ Baixar
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TUTORIAL -->
+  <section id="emBreve" class="pagina glitch-page">
+
+    <div class="hero">
+      <h1 class="hacker-title">Tutorial 🔥</h1>
+    </div>
+
+    <div class="hacker-box">
+
+      <a href="https://youtu.be/r19lEwP40JU?is=AtjQT-mfbmUV53Sk" target="_blank">
+
+        <img
+          src="Assets/imagens/Tutorial-among-Starlight.png"
+          class="hacker-img"
+          alt="Tutorial Among Us Starlight"
+        >
+
+      </a>
+
+      <p class="hacker-text texto-neon">
+        Acesse a página 🔥
+      </p>
+
+    </div>
+  </section>
+
+  <!-- HALL DA FAMA -->
+  <section id="dupladodia" class="pagina">
+
+    <div class="hero">
+      <h1>🏆 Hall da Fama</h1>
+      <p class="texto-neon">A melhor dupla do dia</p>
+    </div>
+
+    <div class="hall-card">
+
+      <div class="coroa">👑</div>
+
+      <img src="Assets/imagens/dupla.jpg" class="hall-img">
+
+      <h2 class="titulo-dourado">
+        🏆 彡れモ乃Uㄥ口ち〄ッ & 彡丹れ刀尺口爪モ刀丹〄ッ
+      </h2>
+
+      <p>
+        Foram os destaques do dia com jogadas incríveis.
+      </p>
+
+      <span>📅 16/06/2026</span>
+
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria" class="pagina">
+
+    <div class="hero">
+      <h1>📸 Galeria 彡ΔŁĆΔŦ€ƗΔ ΔΜØŇǤッ</h1>
+      <p class="texto-neon">Os melhores momentos da comunidade</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="imagem-reflexo">
+          <img src="Assets/imagens/tela de espera.png">
+        </div>
+        <h3>🏆 Vitória Épica</h3>
+        <p>Partida perfeita da equipe Nebuloso.</p>
+      </div>
+
+      <div class="card">
+        <div class="imagem-reflexo">
+          <img src="Assets/imagens/tela de espera.png">
+        </div>
+        <h3>👑 Dupla Lendária</h3>
+        <p>Jogada incrível durante uma partida.</p>
+      </div>
+
+      <div class="card">
+        <div class="imagem-reflexo">
+          <img src="Assets/imagens/tela de espera.png">
+        </div>
+        <h3>🚀 Melhor Momento</h3>
+        <p>Print enviado pela comunidade.</p>
+      </div>
+
+      <div class="card">
+        <div class="imagem-reflexo">
+          <img src="Assets/imagens/tela de espera.png">
+        </div>
+        <h3>🎮 Among Us</h3>
+        <p>Uma partida inesquecível.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DISCORD -->
+  <section id="discord" class="pagina">
+
+    <div class="hero">
+      <h1>🎮 Discord Oficial</h1>
+      <p class="texto-neon">Entre na comunidade do Portal Nebuloso</p>
+    </div>
+
+    <div class="hall-card">
+
+      <img
+        src="Assets/imagens/banner discord.jpeg"
+        class="discord-banner"
+        alt="Banner Discord Portal Nebuloso"
+      >
+
+      <h2 class="titulo-neon">🚀 Comunidade Nebuloso</h2>
+
+      <p class="lista-neon">
+        💬 Converse com outros jogadores<br>
+        🎮 Participe de partidas privadas<br>
+        🏆 Dispute eventos exclusivos<br>
+        📢 Receba novidades em primeira mão
+      </p>
+
+      <a
+        href="https://discord.gg/S9ggHtngD6"
+        target="_blank"
+        style="
+          display:inline-block;
+          padding:12px 25px;
+          background:#5865F2;
+          color:white;
+          border-radius:12px;
+          text-decoration:none;
+          font-weight:bold;
+          margin-top:10px;
+        "
+      >
+        🎮 Entrar no Discord
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback" class="pagina">
+
+    <div class="hero">
+      <h1>💬 Feedback</h1>
+      <p class="texto-neon">Ajude a melhorar o Portal Nebuloso</p>
+    </div>
+
+    <div class="hall-card">
+
+      <div style="font-size:60px;">💬</div>
+
+      <h2 class="titulo-neon">⭐ Sua Opinião Importa</h2>
+
+      <p class="lista-neon">
+        💡 Sugira novas funcionalidades<br>
+        🐛 Reporte bugs encontrados<br>
+        🎮 Recomende novos mods<br>
+        ⭐ Avalie sua experiência no site<br>
+        🚀 Ajude o Portal Nebuloso a evoluir
+      </p>
+
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSdWSvXoNvq54T-FRJXKh6CPW0cGh6_uOvE6PTpZ2XXiEthSBw/viewform"
+        target="_blank"
+        style="
+          display:inline-block;
+          padding:12px 25px;
+          background:#00ffff;
+          color:black;
+          border-radius:12px;
+          text-decoration:none;
+          font-weight:bold;
+          margin-top:10px;
+          box-shadow:0 0 15px #00ffff;
+        "
+      >
+        📝 Enviar Feedback
+      </a>
+
+      <footer style="
+        text-align:center;
+        margin-top:40px;
+        opacity:.7;
+        font-size:14px;
+      ">
+
+        ⚡ Portal Nebuloso © 2026
+
+        <br>
+
+        Desenvolvido por 彡れモ乃Uㄥ口ち〄ッ
+
+      </footer>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- NAVEGAÇÃO E PESQUISA -->
 <script>
 function mostrar(event, id) {
   const paginas = document.querySelectorAll('.pagina');
@@ -522,7 +551,7 @@ function pesquisarMods() {
   if (!pesquisa) return;
 
   const texto = pesquisa.value.toLowerCase();
-  const cards = document.querySelectorAll(".card");
+  const cards = document.querySelectorAll("#mods .card");
 
   cards.forEach(card => {
     const titulo = card.querySelector("h3");
@@ -536,45 +565,21 @@ function pesquisarMods() {
   });
 }
 </script>
-  
+
+<!-- FIREBASE, ADMINISTRAÇÃO E AUTENTICAÇÃO -->
 <script type="module">
-import { configurarAdmin, DONOS } from "./admin.js";
+
+import { auth, db } from "./firebase-config.js";
+import { configurarAdmin } from "./admin.js";
 import { configurarAuth } from "./auth.js";
+import "./chat.js";
 
 import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-  getAuth
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
-  getFirestore,
   collection,
-  addDoc,
-  query,
-  orderBy,
-  onSnapshot,
   deleteDoc,
   doc,
   getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-/* ================= FIREBASE ================= */
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCEa3uN9x4hUMt02DkHIsnyPSmWO9caIzE",
-  authDomain: "portal-nebuloso.firebaseapp.com",
-  projectId: "portal-nebuloso",
-  storageBucket: "portal-nebuloso.firebasestorage.app",
-  messagingSenderId: "755593713969",
-  appId: "1:755593713969:web:0c3a45cb65061d1457f810"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
 
 /* ================= TELAS ================= */
 
@@ -641,150 +646,20 @@ configurarAuth({
   mostrarLogin
 });
 
-/* ================= OUVIR MENSAGENS ================= */
-
-const mensagensQuery = query(
-  collection(db, "mensagens"),
-  orderBy("data", "asc")
-);
-
-onSnapshot(mensagensQuery, (snapshot) => {
-  const chat = document.getElementById("mensagens");
-
-  if (!chat) return;
-
-  chat.innerHTML = "";
-
-  const fragment = document.createDocumentFragment();
-
-  snapshot.forEach((docSnap) => {
-    const msg = docSnap.data();
-
-    const emailAtual = auth.currentUser?.email || "";
-
-    const minhaMsg =
-      emailAtual.toLowerCase() ===
-      String(msg.email || "").toLowerCase();
-
-    const isDono = DONOS.some(
-      email =>
-        email.trim().toLowerCase() ===
-        String(msg.email || "").trim().toLowerCase()
-    );
-
-    const div = document.createElement("div");
-
-    div.style.cssText = `
-      display:flex;
-      gap:10px;
-      margin-bottom:12px;
-      justify-content:${minhaMsg ? "flex-end" : "flex-start"};
-      align-items:flex-start;
-    `;
-
-    if (!minhaMsg) {
-      const foto = document.createElement("img");
-
-      foto.src = msg.foto ||
-        "https://ui-avatars.com/api/?name=User";
-
-      foto.alt = "Foto do usuário";
-
-      foto.style.cssText = `
-        width:35px;
-        height:35px;
-        border-radius:50%;
-        border:2px solid #00ffff;
-        object-fit:cover;
-      `;
-
-      div.appendChild(foto);
-    }
-
-    const bolha = document.createElement("div");
-
-    bolha.style.cssText = `
-      background:${minhaMsg
-        ? "rgba(0,255,255,.18)"
-        : "rgba(0,255,255,.08)"};
-      padding:6px 10px;
-      border-radius:18px;
-      max-width:75%;
-      word-break:break-word;
-      backdrop-filter:blur(4px);
-    `;
-
-    if (isDono) {
-      const donoTag = document.createElement("span");
-
-      donoTag.textContent = "👑 DONO";
-
-      donoTag.style.cssText = `
-        display:table;
-        padding:1px 5px;
-        margin-bottom:3px;
-        border-radius:999px;
-        background:rgba(255,215,0,.12);
-        border:1px solid #FFD700;
-        color:#FFD700;
-        font-size:8px;
-        font-weight:bold;
-        line-height:1.4;
-        white-space:nowrap;
-        animation:pulseDono 1.5s ease-in-out infinite;
-        box-shadow:0 0 8px #FFD700;
-      `;
-
-      bolha.appendChild(donoTag);
-    }
-
-    const nome = document.createElement("span");
-
-    nome.textContent = msg.nome || "Usuário";
-
-    nome.style.cssText = `
-      display:block;
-      font-size:11px;
-      color:${isDono ? "#FFD700" : "#00ffff"};
-      font-weight:${isDono ? "bold" : "normal"};
-    `;
-
-    if (isDono) {
-      nome.classList.add("nome-dono");
-    }
-
-    const texto = document.createElement("div");
-
-    texto.textContent = msg.texto || "";
-
-    texto.style.cssText = `
-      margin-top:6px;
-      white-space:pre-wrap;
-      overflow-wrap:anywhere;
-    `;
-
-    bolha.appendChild(nome);
-    bolha.appendChild(texto);
-    div.appendChild(bolha);
-    fragment.appendChild(div);
-  });
-
-  chat.appendChild(fragment);
-  chat.scrollTop = chat.scrollHeight;
-}, (erro) => {
-  console.error("Erro ao carregar mensagens:", erro);
-});
 </script>
 
+<!-- MENU DO PERFIL E INSTALAÇÃO -->
 <script>
-/* ===== MENU DO PERFIL ===== */
-
 document.addEventListener("DOMContentLoaded", () => {
+
   const perfil = document.getElementById("userInfo");
   const menu = document.getElementById("profileMenu");
   const instalar = document.getElementById("installBtn");
 
+  /* ===== MENU DO PERFIL ===== */
+
   if (perfil && menu) {
+
     perfil.addEventListener("click", (event) => {
       if (event.target.closest("#profileMenu")) return;
 
@@ -803,68 +678,78 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
- 
-/* ===== INSTALAÇÃO DO APLICATIVO ===== */
+  /* ===== INSTALAÇÃO DO APLICATIVO ===== */
 
-let eventoInstalacao = null;
+  let eventoInstalacao = null;
 
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  eventoInstalacao = event;
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    eventoInstalacao = event;
+
+    if (instalar) {
+      instalar.style.display = "block";
+      instalar.textContent = "⬇ Instalar App";
+      instalar.disabled = false;
+    }
+  });
 
   if (instalar) {
-    instalar.style.display = "block";
-    instalar.textContent = "⬇ Instalar App";
-    instalar.disabled = false;
+
+    instalar.addEventListener("click", async () => {
+
+      if (!eventoInstalacao) {
+        alert(
+          "A instalação ainda não está disponível.\n\n" +
+          "Verifique se o Portal Nebuloso atende aos requisitos de instalação " +
+          "ou use a opção de instalar do navegador."
+        );
+        return;
+      }
+
+      const evento = eventoInstalacao;
+      eventoInstalacao = null;
+
+      await evento.prompt();
+
+      const escolha = await evento.userChoice;
+
+      instalar.textContent =
+        escolha.outcome === "accepted"
+          ? "✅ Aplicativo instalado"
+          : "⬇ Instalar App";
+    });
   }
-});
 
-if (instalar) {
-  instalar.addEventListener("click", async () => {
-    if (!eventoInstalacao) {
-      alert(
-        "A instalação ainda não está disponível.\n\n" +
-        "Verifique se o Portal Nebuloso atende aos requisitos de instalação " +
-        "ou use a opção de instalar do navegador."
-      );
-      return;
-    }
-
-    const evento = eventoInstalacao;
+  window.addEventListener("appinstalled", () => {
     eventoInstalacao = null;
 
-    await evento.prompt();
-
-    const escolha = await evento.userChoice;
-
-    instalar.textContent =
-      escolha.outcome === "accepted"
-        ? "✅ Aplicativo instalado"
-        : "⬇ Instalar App";
+    if (instalar) {
+      instalar.textContent = "✅ Aplicativo instalado";
+    }
   });
-}
 
-window.addEventListener("appinstalled", () => {
-  eventoInstalacao = null;
-
-  if (instalar) {
-    instalar.textContent = "✅ Aplicativo instalado";
-  }
-});
 });
 </script>
 
+<!-- SERVICE WORKER -->
 <script>
 if ("serviceWorker" in navigator) {
+
   window.addEventListener("load", async () => {
+
     try {
       const registro = await navigator.serviceWorker.register("./sw.js");
+
       console.log("Service Worker registrado:", registro.scope);
+
     } catch (erro) {
       console.error("Falha ao registrar Service Worker:", erro);
     }
+
   });
+
 }
 </script>
-</body>  
+
+</body>
 </html>
