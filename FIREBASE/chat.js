@@ -41,16 +41,27 @@ window.enviarMensagem = async function () {
       return;
     }
 
-    await addDoc(collection(db, "mensagens"), {
+    const dadosMensagem = {
       nome: apelido.trim(),
       texto: texto,
       data: Date.now()
+    };
+
+    console.log("TESTE CHAT:", {
+      usuario: user.uid,
+      anonimo: user.isAnonymous,
+      dados: dadosMensagem
     });
 
+    await addDoc(collection(db, "mensagens"), dadosMensagem);
+
     input.value = "";
+    console.log("Mensagem enviada com sucesso!");
 
   } catch (erro) {
     console.error("Erro ao enviar mensagem:", erro);
+    console.error("Código do erro:", erro.code);
+    console.error("Detalhes:", erro.message);
     alert("Não foi possível enviar a mensagem.");
   }
 };
@@ -69,13 +80,9 @@ onSnapshot(q, (snapshot) => {
   chat.innerHTML = "";
 
   const fragment = document.createDocumentFragment();
-  const meuApelido = window.meuApelido || "";
 
   snapshot.forEach((docSnap) => {
     const msg = docSnap.data();
-
-    const minhaMsg =
-      meuApelido !== "" && meuApelido === msg.nome;
 
     const div = document.createElement("div");
 
@@ -83,14 +90,14 @@ onSnapshot(q, (snapshot) => {
       display:flex;
       gap:10px;
       margin-bottom:12px;
-      justify-content:${minhaMsg ? "flex-end" : "flex-start"};
+      justify-content:flex-start;
       align-items:flex-start;
     `;
 
     const bolha = document.createElement("div");
 
     bolha.style.cssText = `
-      background:${minhaMsg ? "rgba(0,255,255,.18)" : "rgba(0,255,255,.08)"};
+      background:rgba(0,255,255,.08);
       padding:6px 10px;
       border-radius:18px;
       max-width:75%;
@@ -109,18 +116,21 @@ onSnapshot(q, (snapshot) => {
 
     nome.textContent = msg.nome || "Usuário";
 
-    const texto = document.createElement("div");
-    texto.style.cssText = "white-space:pre-wrap;";
-    texto.textContent = msg.texto || "";
+    const textoMensagem = document.createElement("div");
+    textoMensagem.style.cssText = "white-space:pre-wrap;";
+    textoMensagem.textContent = msg.texto || "";
 
     bolha.appendChild(nome);
-    bolha.appendChild(texto);
+    bolha.appendChild(textoMensagem);
     div.appendChild(bolha);
     fragment.appendChild(div);
   });
 
   chat.appendChild(fragment);
   chat.scrollTop = chat.scrollHeight;
+
+}, (erro) => {
+  console.error("Erro ao carregar mensagens:", erro);
 });
 
 /* ================= APELIDO DO USUÁRIO ================= */
