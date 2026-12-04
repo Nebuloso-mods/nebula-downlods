@@ -34,34 +34,31 @@ window.enviarMensagem = async function () {
 
   try {
     const perfil = await getDoc(doc(db, "usuarios", user.uid));
-    const apelido = perfil.exists() ? perfil.data().apelido : "";
 
-    if (!apelido || !apelido.trim()) {
+    const apelido = perfil.exists()
+      ? perfil.data().apelido
+      : "";
+
+    if (typeof apelido !== "string" || !apelido.trim()) {
       alert("Escolha e salve seu apelido no Perfil antes de conversar.");
       return;
     }
 
     const dadosMensagem = {
-      nome: apelido.trim(),
+      nome: apelido,
       texto: texto,
       data: Date.now()
     };
 
-    console.log("TESTE CHAT:", {
-      usuario: user.uid,
-      anonimo: user.isAnonymous,
-      dados: dadosMensagem
-    });
-
     await addDoc(collection(db, "mensagens"), dadosMensagem);
 
     input.value = "";
-    console.log("Mensagem enviada com sucesso!");
 
   } catch (erro) {
     console.error("Erro ao enviar mensagem:", erro);
-    console.error("Código do erro:", erro.code);
+    console.error("Código:", erro.code);
     console.error("Detalhes:", erro.message);
+
     alert("Não foi possível enviar a mensagem.");
   }
 };
