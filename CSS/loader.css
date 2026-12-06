@@ -1,90 +1,77 @@
+
 /* ========================================
    LOADER — PORTAL NEBULOSO
 ======================================== */
 
-#loader{
-    position:fixed;
-    inset:0;
+#loader {
+    position: fixed;
+    inset: 0;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     background:
         radial-gradient(
             circle at center,
-            #06233a 0%,
-            #020914 55%,
-            #000 100%
+            #092033 0%,
+            #040d19 55%,
+            #02050a 100%
         );
 
-    z-index:999999;
+    z-index: 999999;
 }
-
 
 /* ========================================
    LOGO
 ======================================== */
 
-.loader-logo{
-    font-size:40px;
-    font-weight:bold;
+.loader-logo {
+    font-size: 40px;
+    font-weight: bold;
 
-    color:#00ffff;
+    color: #55dce5;
 
-    letter-spacing:5px;
+    letter-spacing: 5px;
 
-    text-shadow:
-        0 0 8px #00ffff,
-        0 0 18px #00ffff,
-        0 0 35px rgba(0,255,255,.8);
+    text-shadow: 0 0 8px rgba(0,200,215,.18);
 
-    animation:
-        loaderPulse 1.8s ease-in-out infinite;
+    animation: loaderPulse 2s ease-in-out infinite;
 }
-
 
 /* ========================================
-   ANIMAÇÃO DO NEON
+   ANIMAÇÃO SUAVE
 ======================================== */
 
-@keyframes loaderPulse{
-
-    0%,
-    100%{
-        opacity:.75;
-
-        transform:scale(1);
-
-        text-shadow:
-            0 0 8px #00ffff,
-            0 0 18px #00ffff,
-            0 0 35px rgba(0,255,255,.7);
+@keyframes loaderPulse {
+    0%, 100% {
+        opacity: .85;
+        transform: scale(1);
     }
 
-    50%{
-        opacity:1;
-
-        transform:scale(1.04);
-
-        text-shadow:
-            0 0 12px #00ffff,
-            0 0 25px #00ffff,
-            0 0 50px rgba(0,255,255,.95);
+    50% {
+        opacity: 1;
+        transform: scale(1.015);
     }
-
 }
-
 
 /* ========================================
    CELULAR
 ======================================== */
 
-@media(max-width:500px){
-
-    .loader-logo{
-        font-size:30px;
-        letter-spacing:3px;
+@media(max-width:500px) {
+    .loader-logo {
+        font-size: 30px;
+        letter-spacing: 3px;
     }
+}
 
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media(prefers-reduced-motion: reduce) {
+    .loader-logo {
+        animation: none;
+    }
 }
