@@ -13,13 +13,33 @@
 
     background:
         radial-gradient(
-            circle at center,
-            #092033 0%,
-            #040d19 55%,
-            #02050a 100%
+            ellipse at center,
+            rgba(13, 39, 65, 0.98) 0%,
+            rgba(7, 15, 33, 0.99) 48%,
+            #02050c 100%
         );
 
     z-index: 999999;
+    overflow: hidden;
+}
+
+/* ========================================
+   BRILHO AMBIENTE
+======================================== */
+
+#loader::before {
+    content: "";
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    background: rgba(0, 210, 255, 0.09);
+    filter: blur(75px);
+
+    pointer-events: none;
 }
 
 /* ========================================
@@ -27,14 +47,20 @@
 ======================================== */
 
 .loader-logo {
+    position: relative;
+    z-index: 1;
+
     font-size: 40px;
     font-weight: bold;
 
     color: #55dce5;
 
     letter-spacing: 5px;
+    text-align: center;
 
-    text-shadow: 0 0 8px rgba(0,200,215,.18);
+    text-shadow:
+        0 0 10px rgba(0, 200, 215, 0.25),
+        0 0 28px rgba(0, 200, 215, 0.12);
 
     animation: loaderPulse 2s ease-in-out infinite;
 }
@@ -51,7 +77,7 @@
 
     50% {
         opacity: 1;
-        transform: scale(1.015);
+        transform: scale(1.025);
     }
 }
 
@@ -59,10 +85,16 @@
    CELULAR
 ======================================== */
 
-@media(max-width:500px) {
+@media (max-width: 500px) {
     .loader-logo {
         font-size: 30px;
         letter-spacing: 3px;
+        padding: 0 15px;
+    }
+
+    #loader::before {
+        width: 200px;
+        height: 200px;
     }
 }
 
@@ -70,7 +102,7 @@
    ACESSIBILIDADE
 ======================================== */
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
     .loader-logo {
         animation: none;
     }
