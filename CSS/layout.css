@@ -1,245 +1,157 @@
-```css
+
 /* ========================================
    LAYOUT PRINCIPAL — PORTAL NEBULOSO
 ======================================== */
 
-.container{
-    position:relative;
-    z-index:2;
-
-    width:min(94%, 1000px);
-
-    margin:0 auto;
-
-    padding:30px 20px 40px;
-
-    /* Evita que conteúdos internos
-       estourem horizontalmente */
-    overflow:visible;
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(94%, 1000px);
+    margin: 0 auto;
+    padding: 30px 20px 40px;
+    overflow: visible;
 }
-
 
 /* ========================================
    NAVEGAÇÃO / ABAS
 ======================================== */
 
-.tabs{
-    width:100%;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    gap:10px;
-    flex-wrap:wrap;
-
-    margin-bottom:24px;
+.tabs {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
 }
 
 /* BOTÕES DAS ABAS */
 
-.tabs button{
-    position:relative;
+.tabs button {
+    position: relative;
+    padding: 10px 18px;
 
-    padding:10px 18px;
+    border: 1px solid rgba(0, 200, 215, 0.22);
+    border-radius: 12px;
 
-    border:1px solid rgba(0,255,255,.28);
-    border-radius:12px;
+    background: rgba(10, 20, 34, 0.92);
+    color: #c5d5df;
 
-    background:rgba(5,15,25,.72);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.2px;
 
-    color:#b8ffff;
-
-    font-size:14px;
-    font-weight:bold;
-
-    letter-spacing:.3px;
-
-    cursor:pointer;
-
-    overflow:hidden;
-
+    cursor: pointer;
     transition:
-        color .25s ease,
-        border-color .25s ease,
-        background .25s ease,
-        box-shadow .25s ease,
+        color .2s ease,
+        border-color .2s ease,
+        background .2s ease,
         transform .2s ease;
-}
-
-/* LINHA DE BRILHO */
-
-.tabs button::before{
-    content:"";
-
-    position:absolute;
-
-    left:-100%;
-    top:0;
-
-    width:60%;
-    height:100%;
-
-    background:linear-gradient(
-        90deg,
-        transparent,
-        rgba(0,255,255,.18),
-        transparent
-    );
-
-    transform:skewX(-20deg);
-
-    transition:left .5s ease;
-
-    pointer-events:none;
 }
 
 /* HOVER */
 
-@media (hover:hover) and (pointer:fine){
+@media (hover: hover) and (pointer: fine) {
 
-    .tabs button:hover{
-        color:#ffffff;
-
-        border-color:#00ffff;
-
-        background:rgba(0,255,255,.08);
-
-        box-shadow:
-            0 0 8px rgba(0,255,255,.35),
-            0 0 18px rgba(0,255,255,.12);
-
-        transform:translateY(-2px);
-    }
-
-    .tabs button:hover::before{
-        left:140%;
+    .tabs button:hover {
+        color: #ffffff;
+        border-color: rgba(0, 210, 225, 0.65);
+        background: rgba(0, 190, 205, 0.10);
+        transform: translateY(-1px);
     }
 
 }
 
 /* ABA ATIVA */
 
+.tabs button.ativo,
 .tabs button.ativa,
-.tabs button.active{
-    color:#001014;
-
-    background:#00ffff;
-
-    border-color:#00ffff;
-
-    box-shadow:
-        0 0 8px rgba(0,255,255,.65),
-        0 0 20px rgba(0,255,255,.3);
+.tabs button.active {
+    color: #04151b;
+    background: #35cbd5;
+    border-color: #35cbd5;
+    box-shadow: none;
 }
 
 /* EFEITO AO CLICAR */
 
-.tabs button:active{
-    transform:scale(.96);
+.tabs button:active {
+    transform: scale(0.97);
 }
-
-/* CELULAR */
-
-@media(max-width:700px){
-
-    .tabs{
-        gap:7px;
-    }
-
-    .tabs button{
-        padding:9px 13px;
-
-        font-size:13px;
-
-        border-radius:10px;
-    }
-
-}
-
 
 /* ========================================
    PÁGINAS
 ======================================== */
 
-.pagina{
-    display:none;
-
-    width:100%;
-
-    opacity:0;
-
-    transform:translateY(8px);
+.pagina {
+    display: none;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(8px);
 
     transition:
-        opacity .3s ease,
-        transform .3s ease;
+        opacity .25s ease,
+        transform .25s ease;
 }
 
-.pagina.ativa{
-    display:block;
-
-    opacity:1;
-
-    transform:translateY(0);
-
-    animation:paginaEntrada .3s ease;
+.pagina.ativa {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: paginaEntrada .25s ease;
 }
-
 
 /* ========================================
    ANIMAÇÃO DAS PÁGINAS
 ======================================== */
 
-@keyframes paginaEntrada{
-
-    from{
-        opacity:0;
-        transform:translateY(8px);
+@keyframes paginaEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
     }
 
-    to{
-        opacity:1;
-        transform:translateY(0);
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
-
 }
-
 
 /* ========================================
    RESPONSIVIDADE
 ======================================== */
 
-@media(max-width:700px){
+@media (max-width: 700px) {
 
-    .container{
-        width:94%;
-
-        padding:
-            20px 12px
-            30px;
+    .container {
+        width: 94%;
+        padding: 20px 12px 30px;
     }
 
-    .tabs{
-        gap:8px;
-        margin-bottom:20px;
+    .tabs {
+        gap: 8px;
+        margin-bottom: 20px;
     }
 
-}
-
-
-@media(max-width:420px){
-
-    .container{
-        width:96%;
-
-        padding-left:8px;
-        padding-right:8px;
-    }
-
-    .tabs{
-        gap:6px;
+    .tabs button {
+        padding: 9px 13px;
+        font-size: 13px;
+        border-radius: 10px;
     }
 
 }
-```
+
+@media (max-width: 420px) {
+
+    .container {
+        width: 96%;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .tabs {
+        gap: 6px;
+    }
+
+}
