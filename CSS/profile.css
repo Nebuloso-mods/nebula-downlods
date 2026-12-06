@@ -1,7 +1,7 @@
 
 /* ========================================
    PERFIL DO USUÁRIO — PORTAL NEBULOSO
-   NOVO LAYOUT INTEGRADO AO MENU
+   INTEGRADO À ABA PERFIL DO MENU
 ======================================== */
 
 #userInfo {
@@ -12,7 +12,7 @@
     display: none;
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 14px;
 
     width: 100%;
     box-sizing: border-box;
@@ -29,7 +29,6 @@
 
     color: #55dce5;
     font-weight: bold;
-    cursor: pointer;
 
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
     transition: border-color .2s ease;
@@ -85,18 +84,21 @@
     margin-top: 4px;
 }
 
+/* SETA ANTIGA — NÃO UTILIZADA */
+
 .pn-profile-arrow {
-    color: #55dce5;
-    font-size: 20px;
-    flex-shrink: 0;
+    display: none;
 }
 
 /* OPÇÕES DO PERFIL */
 
 #profileMenu {
-    display: none;
+    display: flex !important;
     position: static !important;
     inset: auto !important;
+
+    flex-direction: column;
+    gap: 9px;
 
     width: 100%;
     box-sizing: border-box;
@@ -110,6 +112,8 @@
     box-shadow: none !important;
 }
 
+/* BOTÕES */
+
 #profileMenu button {
     display: block;
     position: static !important;
@@ -119,7 +123,7 @@
     box-sizing: border-box;
 
     padding: 10px 12px;
-    margin: 0 0 8px;
+    margin: 0;
 
     border: 1px solid rgba(0, 210, 225, 0.2);
     border-radius: 10px;
@@ -141,10 +145,6 @@
     transform: none;
 }
 
-#profileMenu button:last-child {
-    margin-bottom: 0;
-}
-
 /* BOTÃO SAIR */
 
 #profileMenu button[onclick="logout()"] {
@@ -156,7 +156,7 @@
 
 #installBtn {
     display: none;
-    margin-top: 8px;
+    margin-top: 0;
 
     color: #55dce5 !important;
     background: rgba(0, 217, 232, 0.12) !important;
