@@ -13,16 +13,7 @@
 
     padding: 20px;
 
-    background:
-        linear-gradient(
-            rgba(2, 5, 16, 0.82),
-            rgba(3, 8, 22, 0.84)
-        ),
-        url("../Assets/imagens/Fundo Nebuloso.png");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    background: #47526b;
 
     z-index: 99999;
 }
