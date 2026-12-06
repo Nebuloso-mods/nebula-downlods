@@ -1,70 +1,72 @@
-```css
+
 /* ========================================
    RESET GLOBAL
 ======================================== */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-html{
-    width:100%;
-    min-height:100%;
-    scroll-behavior:smooth;
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
 }
 
-body{
-    width:100%;
-    min-height:100vh;
+body {
+    width: 100%;
+    min-height: 100vh;
 
-    background-image:url("../Assets/imagens/Fundo Nebuloso.png");
-    background-size:cover;
-    background-position:center center;
-    background-repeat:no-repeat;
-    background-attachment:fixed;
+    background-image: url("../Assets/imagens/Fundo Nebuloso.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 
-    color:#ffffff;
-    background-color:#050812;
+    background-color: #050812;
+    color: #e8f0f5;
 
-    overflow-x:hidden;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   CAMADA DE CONTRASTE
+======================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 8, 18, 0.38);
+    pointer-events: none;
+    z-index: -1;
 }
 
 /* ========================================
    ELEMENTOS BÁSICOS
 ======================================== */
 
-img{
-    max-width:100%;
-    height:auto;
-    display:block;
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 button,
 input,
 textarea,
-select{
-    font:inherit;
+select {
+    font: inherit;
 }
 
-button{
-    cursor:pointer;
+button {
+    cursor: pointer;
 }
 
-a{
-    color:inherit;
-    text-decoration:none;
+a {
+    color: inherit;
+    text-decoration: none;
 }
-
-/* ========================================
-   OVERLAY GLOBAL
-   Mantido desativado para preservar
-   o brilho original da nebulosa.
-======================================== */
-
-body::before{
-    display:none;
-}
-```
