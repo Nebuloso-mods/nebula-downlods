@@ -1,493 +1,207 @@
-.card{
-    position:relative;
-    z-index:1;
-
-    background:rgba(21,28,43,0.9);
-    border:1px solid rgba(0,255,255,0.2);
-
-    padding:15px;
-    border-radius:15px;
-
-    text-align:center;
-    overflow:hidden;
-}
-
 
 /* ========================================
-   ÁREA DA IMAGEM
+   CARDS
 ======================================== */
 
-.imagem-reflexo{
-    position:relative;
-
-    width:100%;
-
-    overflow:hidden;
-
-    border-radius:10px;
+.card {
+    position: relative;
+    z-index: 1;
+    background: rgba(15, 24, 40, 0.94);
+    border: 1px solid rgba(0, 210, 225, 0.18);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    overflow: hidden;
+    transition: border-color .25s ease, transform .25s ease;
 }
 
-
-/* IMAGEM */
-
-.imagem-reflexo img{
-    width:100%;
-    height:auto;
-    max-height:300px;
-
-    object-fit:contain;
-    display:block;
-    margin:0 auto;
-
-    border-radius:10px;
-
-    transition:
-        transform .3s ease,
-        filter .3s ease;
+.card:hover {
+    border-color: rgba(0, 210, 225, 0.45);
+    transform: translateY(-2px);
 }
-
 
 /* ========================================
-   REFLEXO
+   IMAGENS
 ======================================== */
 
-.imagem-reflexo::after{
-    content:"";
-
-    position:absolute;
-
-    top:-20%;
-    left:-80%;
-
-    width:35%;
-    height:140%;
-
-    background:linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.45),
-        transparent
-    );
-
-    transform:skewX(-20deg);
-
-    pointer-events:none;
-
-    opacity:0;
+.imagem-reflexo {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
-
-/* Reflexo somente dentro da imagem */
-
-.imagem-reflexo:hover::after{
-    left:140%;
-    opacity:1;
-
-    transition:
-        left .65s ease,
-        opacity .1s ease;
+.imagem-reflexo img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    transition: transform .25s ease;
 }
 
-
-/* Zoom e brilho somente na imagem */
-
-.imagem-reflexo:hover img{
-    transform:scale(1.025);
-
-    filter:drop-shadow(
-        0 0 6px rgba(0,255,255,.45)
-    );
+.imagem-reflexo:hover img {
+    transform: scale(1.015);
 }
 
+/* ========================================
+   BOTÕES DOS CARDS
+======================================== */
 
-/* TÍTULO */
-
-.card h3{
-    color:#00ffff;
+.card a {
+    position: relative;
+    z-index: 11;
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    background: #00c8d4;
+    color: #04151b;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
 }
 
-
-/* BOTÃO */
-
-.card a{
-    position:relative;
-    z-index:11;
-
-    display:inline-block;
-
-    margin-top:10px;
-    padding:8px 14px;
-
-    border-radius:10px;
-
-    background:#00ffff;
-    color:black;
-
-    text-decoration:none;
-    font-weight:bold;
-
-    cursor:pointer;
+.card a:hover {
+    background: #36dce5;
+    transform: translateY(-2px);
 }
 
+/* ========================================
+   TÍTULOS
+======================================== */
+
+.pagina .hero h1,
+.hero h1 {
+    position: relative;
+    color: #35dce5;
+    text-shadow: none;
+    animation: none;
+    transition: color .2s ease;
+}
+
+.titulo-saudacao {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #35dce5;
+    text-shadow: none;
+    animation: none;
+}
+
+.titulo-especial,
+.titulo-neon {
+    color: #35dce5 !important;
+    text-shadow: none;
+    animation: none;
+}
+
+.titulo-dourado {
+    color: #f0ce65 !important;
+    text-shadow: none;
+    animation: none;
+}
+
+/* ========================================
+   TEXTOS
+======================================== */
+
+.lista-neon {
+    color: #dce8ef;
+    line-height: 1.9;
+    text-shadow: none;
+    animation: none;
+}
+
+/* ========================================
+   PESQUISA
+======================================== */
+
+#pesquisa {
+    display: block;
+    width: 90%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 13px 18px;
+    box-sizing: border-box;
+    background: rgba(12, 22, 36, 0.95);
+    border: 1px solid rgba(0, 210, 225, 0.3);
+    border-radius: 12px;
+    color: #e8f0f5;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#pesquisa::placeholder {
+    color: #8295a5;
+}
+
+#pesquisa:focus {
+    border-color: #35dce5;
+    box-shadow: 0 0 0 2px rgba(53, 220, 229, 0.12);
+}
 
 /* ========================================
    TAMANHO DAS IMAGENS — PC
    CELULAR NÃO ALTERA
 ======================================== */
 
-@media screen and (min-width:701px){
+@media screen and (min-width: 701px) {
 
-    /* Banner do início */
-    .portal-banner{
-        width:70% !important;
-        max-width:650px !important;
-        height:auto !important;
-        margin:0 auto !important;
+    .portal-banner {
+        width: 70% !important;
+        max-width: 650px !important;
+        height: auto !important;
+        margin: 0 auto !important;
     }
 
-    /* Hall da Fama */
-    .hall-img{
-        width:70% !important;
-        max-width:550px !important;
-        height:auto !important;
-        margin:0 auto !important;
+    .hall-img {
+        width: 70% !important;
+        max-width: 550px !important;
+        height: auto !important;
+        margin: 0 auto !important;
     }
 
-    /* Tutorial */
-    .hacker-img{
-        width:70% !important;
-        max-width:550px !important;
-        height:auto !important;
-        margin:0 auto !important;
+    .hacker-img {
+        width: 70% !important;
+        max-width: 550px !important;
+        height: auto !important;
+        margin: 0 auto !important;
     }
 
-    /* Discord */
-    .discord-banner{
-        width:70% !important;
-        max-width:600px !important;
-        height:auto !important;
-        margin:0 auto !important;
+    .discord-banner {
+        width: 70% !important;
+        max-width: 600px !important;
+        height: auto !important;
+        margin: 0 auto !important;
     }
 
-    /* Mods + Galeria */
-    .imagem-reflexo img{
-        width:70% !important;
-        max-width:400px !important;
-        height:auto !important;
-        max-height:220px !important;
-        margin:0 auto !important;
-        object-fit:contain !important;
+    .imagem-reflexo img {
+        width: 70% !important;
+        max-width: 400px !important;
+        height: auto !important;
+        max-height: 220px !important;
+        margin: 0 auto !important;
+        object-fit: contain !important;
     }
 }
 
 /* ========================================
-   TÍTULOS DAS PÁGINAS — NEON
+   ACESSIBILIDADE
 ======================================== */
 
-.pagina .hero h1{
-    color:#00ffff;
-    text-shadow:
-        0 0 5px rgba(0,255,255,.7),
-        0 0 12px rgba(0,255,255,.5),
-        0 0 24px rgba(0,255,255,.3);
-
-    transition:
-        text-shadow .3s ease,
-        transform .3s ease;
-}
-
-
-/* Brilho ao passar o mouse no título */
-
-@media (hover:hover) and (pointer:fine){
-
-    .pagina .hero h1:hover{
-        text-shadow:
-            0 0 6px rgba(0,255,255,.9),
-            0 0 15px rgba(0,255,255,.75),
-            0 0 30px rgba(0,255,255,.5);
-
-        transform:scale(1.02);
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
-
-}
-
-/* ========================================
-   TÍTULOS ESPECIAIS — PORTAL NEBULOSO
-======================================== */
-
-.pagina .hero h1{
-    color:#00ffff;
-
-    text-shadow:
-        0 0 5px rgba(0,255,255,.8),
-        0 0 12px rgba(0,255,255,.6),
-        0 0 25px rgba(0,255,255,.4),
-        0 0 45px rgba(0,255,255,.2);
-
-    animation: tituloNebuloso 3s ease-in-out infinite;
-}
-
-/* Efeito de pulsação */
-@keyframes tituloNebuloso{
-
-    0%,100%{
-        text-shadow:
-            0 0 5px rgba(0,255,255,.7),
-            0 0 12px rgba(0,255,255,.5),
-            0 0 25px rgba(0,255,255,.3);
-    }
-
-    50%{
-        text-shadow:
-            0 0 7px rgba(0,255,255,1),
-            0 0 16px rgba(0,255,255,.8),
-            0 0 30px rgba(0,255,255,.6),
-            0 0 50px rgba(0,255,255,.3);
-    }
-}
-
-/* Títulos principais ainda mais destacados */
-.hero h1{
-    position:relative;
-}
-
-/* Brilho passando pelo título */
-.hero h1::after{
-    content:"";
-    position:absolute;
-    left:-10%;
-    top:0;
-    width:20%;
-    height:100%;
-
-    background:linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.7),
-        transparent
-    );
-
-    transform:skewX(-20deg);
-    opacity:0;
-
-    pointer-events:none;
-}
-
-@media (hover:hover) and (pointer:fine){
-
-    .hero h1:hover{
-        transform:scale(1.025);
-        transition:transform .25s ease;
-    }
-
-    .hero h1:hover::after{
-        left:110%;
-        opacity:1;
-        transition:
-            left .7s ease,
-            opacity .1s ease;
-    }
-
-}
-
-/* ========================================
-   TÍTULOS ESPECIAIS — PORTAL NEBULOSO
-======================================== */
-
-.titulo-saudacao{
-    margin-top:10px;
-    font-size:18px;
-    font-weight:bold;
-    color:#00ffff;
-
-    text-shadow:
-        0 0 5px rgba(0,255,255,.8),
-        0 0 12px rgba(0,255,255,.6),
-        0 0 25px rgba(0,255,255,.35);
-
-    animation:pulsarCiano 2.5s ease-in-out infinite;
-}
-
-
-/* Bem-vindo + Dupla em Destaque */
-
-.titulo-especial{
-    color:#00ffff !important;
-
-    text-shadow:
-        0 0 5px rgba(0,255,255,.8),
-        0 0 12px rgba(0,255,255,.6),
-        0 0 25px rgba(0,255,255,.35);
-
-    animation:pulsarCiano 2.5s ease-in-out infinite;
-}
-
-
-@keyframes pulsarCiano{
-
-    0%,100%{
-        text-shadow:
-            0 0 5px rgba(0,255,255,.7),
-            0 0 12px rgba(0,255,255,.5),
-            0 0 22px rgba(0,255,255,.3);
-    }
-
-    50%{
-        text-shadow:
-            0 0 8px rgba(0,255,255,1),
-            0 0 16px rgba(0,255,255,.85),
-            0 0 30px rgba(0,255,255,.65),
-            0 0 45px rgba(0,255,255,.35);
-    }
-}
-
-
-/* ========================================
-   NOME DA DUPLA — DOURADO PULSANTE
-======================================== */
-
-.titulo-dourado{
-    color:#FFD700 !important;
-
-    text-shadow:
-        0 0 5px rgba(255,215,0,.8),
-        0 0 12px rgba(255,215,0,.6),
-        0 0 25px rgba(255,190,0,.4);
-
-    animation:pulsarDourado 2.5s ease-in-out infinite;
-}
-
-
-@keyframes pulsarDourado{
-
-    0%,100%{
-        text-shadow:
-            0 0 5px rgba(255,215,0,.7),
-            0 0 12px rgba(255,215,0,.5),
-            0 0 22px rgba(255,190,0,.3);
-    }
-
-    50%{
-        text-shadow:
-            0 0 8px rgba(255,235,120,1),
-            0 0 16px rgba(255,215,0,1),
-            0 0 30px rgba(255,190,0,.75),
-            0 0 50px rgba(255,170,0,.4);
-    }
-}
-
-/* ========================================
-   TÍTULO NEON — FEEDBACK
-======================================== */
-
-.titulo-neon{
-    color:#00ffff !important;
-
-    text-shadow:
-        0 0 5px rgba(0,255,255,.7),
-        0 0 12px rgba(0,255,255,.5),
-        0 0 24px rgba(0,255,255,.3);
-
-    animation: brilhoTituloNeon 2.5s ease-in-out infinite;
-}
-
-@keyframes brilhoTituloNeon{
-
-    0%,100%{
-        text-shadow:
-            0 0 5px rgba(0,255,255,.6),
-            0 0 12px rgba(0,255,255,.4),
-            0 0 20px rgba(0,255,255,.2);
-    }
-
-    50%{
-        text-shadow:
-            0 0 7px rgba(0,255,255,1),
-            0 0 16px rgba(0,255,255,.8),
-            0 0 30px rgba(0,255,255,.5);
-    }
-}
-
-.lista-neon{
-    color:#dffcff;
-    line-height:1.9;
-    text-shadow:
-        0 0 4px rgba(0,255,255,.35),
-        0 0 10px rgba(0,255,255,.18);
-
-    animation: brilhoLista 3s ease-in-out infinite;
-}
-
-@keyframes brilhoLista{
-    0%,100%{
-        text-shadow:
-            0 0 4px rgba(0,255,255,.3),
-            0 0 10px rgba(0,255,255,.15);
-    }
-
-    50%{
-        text-shadow:
-            0 0 5px rgba(0,255,255,.6),
-            0 0 13px rgba(0,255,255,.3);
-    }
-}
-
-/* ========================================
-   BARRA DE PESQUISA — PORTAL NEBULOSO
-======================================== */
-
-#pesquisa{
-    display:block;
-
-    width:90%;
-    max-width:650px;
-
-    margin:20px auto;
-
-    padding:13px 18px;
-
-    box-sizing:border-box;
-
-    background:rgba(10,20,30,.75);
-
-    border:1px solid rgba(0,255,255,.35);
-    border-radius:14px;
-
-    color:#dffcff;
-
-    font-size:15px;
-    font-weight:500;
-
-    outline:none;
-
-    backdrop-filter:blur(6px);
-
-    box-shadow:
-        0 0 8px rgba(0,255,255,.08),
-        inset 0 0 10px rgba(0,255,255,.03);
-
-    transition:
-        border-color .25s ease,
-        box-shadow .25s ease,
-        transform .2s ease;
-}
-
-#pesquisa::placeholder{
-    color:rgba(210,250,255,.55);
-}
-
-#pesquisa:focus{
-    border-color:#00ffff;
-
-    box-shadow:
-        0 0 8px rgba(0,255,255,.35),
-        0 0 18px rgba(0,255,255,.15),
-        inset 0 0 8px rgba(0,255,255,.05);
-
-    transform:scale(1.01);
-}
-
-#pesquisa:hover{
-    border-color:rgba(0,255,255,.65);
 }
