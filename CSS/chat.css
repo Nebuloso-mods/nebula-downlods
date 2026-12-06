@@ -18,20 +18,28 @@
     overflow-y: auto !important;
     overflow-x: hidden !important;
 
-    padding: 15px;
+    padding: 16px;
 
-    border: 1px solid rgba(0,200,215,.25);
-    border-radius: 16px;
+    border: 1px solid rgba(0, 210, 225, 0.24);
+    border-radius: 17px;
 
-    background: rgba(3,10,20,.72);
+    background: linear-gradient(
+        145deg,
+        rgba(5, 13, 29, 0.88),
+        rgba(12, 12, 32, 0.88)
+    );
 
-    box-shadow: inset 0 0 12px rgba(0,200,215,.025);
+    box-shadow:
+        inset 0 0 18px rgba(0, 200, 215, 0.035),
+        0 8px 24px rgba(0, 0, 0, 0.15);
 
     scrollbar-width: thin;
-    scrollbar-color: rgba(0,200,215,.4) transparent;
+    scrollbar-color: rgba(0, 200, 215, 0.4) transparent;
 }
 
-/* BARRA DE ROLAGEM */
+/* ========================================
+   BARRA DE ROLAGEM
+======================================== */
 
 .chat-box::-webkit-scrollbar {
     width: 6px;
@@ -42,12 +50,12 @@
 }
 
 .chat-box::-webkit-scrollbar-thumb {
-    background: rgba(0,200,215,.4);
+    background: rgba(0, 200, 215, 0.4);
     border-radius: 10px;
 }
 
 .chat-box::-webkit-scrollbar-thumb:hover {
-    background: rgba(0,200,215,.7);
+    background: rgba(0, 200, 215, 0.7);
 }
 
 /* ========================================
@@ -108,30 +116,33 @@
     min-width: 0;
 
     height: 46px;
-    padding: 0 14px;
+    padding: 0 15px;
 
     box-sizing: border-box;
 
-    border: 1px solid rgba(0,200,215,.3);
+    border: 1px solid rgba(0, 210, 225, 0.28);
     border-radius: 12px;
 
     outline: none;
 
-    background: rgba(3,10,20,.75);
+    background: rgba(5, 13, 29, 0.88);
     color: #ffffff;
 
     transition:
         border-color .2s ease,
-        background .2s ease;
+        background .2s ease,
+        box-shadow .2s ease;
 }
 
 .chat-input input::placeholder {
-    color: rgba(255,255,255,.55);
+    color: rgba(190, 205, 220, 0.55);
 }
 
 .chat-input input:focus {
-    border-color: #35cbd5;
-    background: rgba(3,10,20,.9);
+    border-color: #35dce5;
+    background: rgba(5, 13, 29, 0.98);
+
+    box-shadow: 0 0 0 3px rgba(53, 220, 229, 0.10);
 }
 
 /* ========================================
@@ -144,24 +155,32 @@
     width: 52px;
     height: 46px;
 
-    border: none;
+    border: 1px solid rgba(0, 220, 255, 0.28);
     border-radius: 12px;
 
-    background: #35cbd5;
+    background: linear-gradient(
+        120deg,
+        #00c8d4,
+        #35dce5
+    );
+
     color: #04151b;
 
     font-weight: bold;
 
-    box-shadow: none;
+    box-shadow: 0 4px 14px rgba(0, 200, 220, 0.10);
 
     transition:
         transform .2s ease,
-        background .2s ease;
+        background .2s ease,
+        box-shadow .2s ease;
 }
 
 .chat-input button:hover {
-    background: #55dce5;
-    transform: translateY(-1px);
+    background: #65eaf0;
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 18px rgba(0, 210, 225, 0.18);
 }
 
 .chat-input button:active {
@@ -169,7 +188,7 @@
 }
 
 /* ========================================
-   TEXTOS DE DESTAQUE — NEON
+   TEXTOS DE DESTAQUE
 ======================================== */
 
 .texto-neon {
@@ -197,12 +216,12 @@
    CELULAR
 ======================================== */
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
     .chat-box {
         height: 350px;
         max-height: 350px;
 
-        padding: 10px;
+        padding: 11px;
         border-radius: 14px;
 
         box-sizing: border-box;
@@ -229,7 +248,7 @@
    ACESSIBILIDADE
 ======================================== */
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
     .chat-input button,
     .chat-input input {
         transition: none !important;
