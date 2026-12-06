@@ -20,622 +20,6 @@
   <link rel="stylesheet" href="CSS/login.css">
   <link rel="stylesheet" href="CSS/profile.css">
   <link rel="stylesheet" href="CSS/pwa.css">
-
-  <!-- NOVA NAVEGAÇÃO CENTRAL DE COMANDO -->
-  <style>
-    :root {
-      --pn-bg: #080b1c;
-      --pn-panel: rgba(13, 19, 42, .94);
-      --pn-panel-light: rgba(22, 29, 58, .88);
-      --pn-cyan: #00d9e8;
-      --pn-purple: #9567ff;
-      --pn-text: #eef2ff;
-      --pn-muted: #a6aec9;
-      --pn-border: rgba(151, 130, 255, .20);
-    }
-
-    body {
-      background-color: var(--pn-bg);
-    }
-
-    .pn-app {
-      display: flex;
-      min-height: 100vh;
-      width: 100%;
-    }
-
-    /* MENU LATERAL — COMPUTADOR */
-
-    .pn-sidebar {
-      position: fixed;
-      inset: 0 auto 0 0;
-      width: 245px;
-      padding: 24px 16px;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      background: rgba(7, 10, 28, .96);
-      border-right: 1px solid var(--pn-border);
-      backdrop-filter: blur(18px);
-      z-index: 900;
-      overflow-y: auto;
-    }
-
-    .pn-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 5px 8px 25px;
-      border-bottom: 1px solid var(--pn-border);
-      margin-bottom: 22px;
-    }
-
-    .pn-brand-icon {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--pn-purple), var(--pn-cyan));
-      color: #07101c;
-      font-size: 24px;
-      flex-shrink: 0;
-    }
-
-    .pn-brand-name {
-      color: var(--pn-text);
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .pn-brand-sub {
-      color: var(--pn-muted);
-      font-size: 11px;
-      margin-top: 4px;
-    }
-
-    .pn-nav-label {
-      color: #858eaf;
-      font-size: 10px;
-      font-weight: bold;
-      letter-spacing: 1.7px;
-      padding: 0 12px;
-      margin: 5px 0 10px;
-    }
-
-    .pn-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .pn-nav button,
-    .pn-mobile-nav button,
-    .pn-service-menu button {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .pn-nav button {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 14px;
-      border: 1px solid transparent;
-      border-radius: 12px;
-      color: var(--pn-muted);
-      background: transparent;
-      text-align: left;
-      transition: .2s;
-    }
-
-    .pn-nav button:hover,
-    .pn-nav button.ativo {
-      color: white;
-      background: linear-gradient(
-        100deg,
-        rgba(149, 103, 255, .20),
-        rgba(0, 217, 232, .09)
-      );
-      border-color: var(--pn-border);
-    }
-
-    .pn-nav button.ativo {
-      box-shadow: inset 3px 0 var(--pn-cyan);
-    }
-
-    .pn-nav-icon {
-      width: 22px;
-      text-align: center;
-      font-size: 18px;
-    }
-
-    .pn-sidebar-footer {
-      margin-top: auto;
-      padding: 18px 10px 5px;
-      color: #828ba8;
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
-    /* CONTEÚDO */
-
-    .pn-main {
-      width: calc(100% - 245px);
-      min-width: 0;
-      margin-left: 245px;
-      padding: 28px;
-      box-sizing: border-box;
-    }
-
-    .pn-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 25px;
-      padding: 15px 19px;
-      border: 1px solid var(--pn-border);
-      border-radius: 16px;
-      background: var(--pn-panel);
-    }
-
-    .pn-topbar-title {
-      color: var(--pn-text);
-      font-size: 17px;
-      font-weight: bold;
-    }
-
-    .pn-topbar-subtitle {
-      color: var(--pn-muted);
-      font-size: 12px;
-      margin-top: 4px;
-    }
-
-    .pn-status {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: #8debdc;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .pn-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #40e6a2;
-    }
-
-    /* PÁGINAS */
-
-    .pn-main .pagina {
-      display: none;
-      width: 100%;
-      animation: pnEntrada .25s ease;
-    }
-
-    .pn-main .pagina.ativa {
-      display: block;
-    }
-
-    @keyframes pnEntrada {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .pn-main .hero {
-      margin-bottom: 25px;
-    }
-
-    .pn-main .portal-card,
-    .pn-main .hall-card,
-    .pn-main .inicio-destaque,
-    .pn-main .card {
-      border-color: var(--pn-border);
-    }
-
-    /* PAINEL INICIAL */
-
-    .pn-welcome {
-      padding: 25px;
-      margin-bottom: 22px;
-      border: 1px solid var(--pn-border);
-      border-radius: 20px;
-      background:
-        linear-gradient(120deg, rgba(79, 53, 143, .30), rgba(0, 130, 150, .13)),
-        var(--pn-panel);
-    }
-
-    .pn-welcome-tag {
-      display: inline-block;
-      padding: 6px 11px;
-      border-radius: 20px;
-      background: rgba(0, 217, 232, .10);
-      color: var(--pn-cyan);
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .pn-welcome h1 {
-      color: white;
-      margin: 17px 0 8px;
-      font-size: clamp(25px, 4vw, 38px);
-    }
-
-    .pn-welcome p {
-      color: var(--pn-muted);
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    .pn-quick-title {
-      color: var(--pn-text);
-      font-size: 19px;
-      margin: 28px 0 15px;
-    }
-
-    .pn-quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 13px;
-      margin-bottom: 25px;
-    }
-
-    .pn-quick-card {
-      min-height: 115px;
-      padding: 17px 12px;
-      border: 1px solid var(--pn-border);
-      border-radius: 16px;
-      background: var(--pn-panel);
-      color: var(--pn-text);
-      text-align: left;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .pn-quick-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(0, 217, 232, .55);
-      background: var(--pn-panel-light);
-    }
-
-    .pn-quick-icon {
-      display: block;
-      font-size: 27px;
-      margin-bottom: 12px;
-    }
-
-    .pn-quick-card strong {
-      display: block;
-      font-size: 13px;
-    }
-
-    .pn-quick-card small {
-      display: block;
-      color: var(--pn-muted);
-      font-size: 11px;
-      margin-top: 5px;
-    }
-
-    .pn-section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 25px 0 14px;
-    }
-
-    .pn-section-heading h2 {
-      color: var(--pn-text);
-      font-size: 18px;
-      margin: 0;
-    }
-
-    .pn-highlight {
-      padding: 19px;
-      border: 1px solid var(--pn-border);
-      border-radius: 16px;
-      background: var(--pn-panel);
-      color: var(--pn-text);
-      line-height: 1.7;
-    }
-
-    .pn-highlight p {
-      color: var(--pn-muted);
-    }
-
-    /* MENU MOBILE */
-
-    .pn-mobile-nav {
-      display: none;
-    }
-
-    .pn-menu-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, .65);
-      z-index: 1100;
-    }
-
-    .pn-menu-backdrop.aberto {
-      display: block;
-    }
-
-    .pn-service-menu {
-      position: fixed;
-      z-index: 1101;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 22px 18px 100px;
-      border: 1px solid var(--pn-border);
-      border-radius: 22px 22px 0 0;
-      background: #10152d;
-      transform: translateY(110%);
-      transition: transform .25s ease;
-      max-height: 75vh;
-      overflow-y: auto;
-    }
-
-    .pn-service-menu.aberto {
-      transform: translateY(0);
-    }
-
-    .pn-service-menu h3 {
-      color: white;
-      margin: 0 0 17px;
-    }
-
-    .pn-service-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .pn-service-menu button {
-      min-height: 78px;
-      border: 1px solid var(--pn-border);
-      border-radius: 13px;
-      background: rgba(255,255,255,.04);
-      color: var(--pn-text);
-      font-size: 12px;
-    }
-
-    .pn-service-menu button span {
-      display: block;
-      font-size: 23px;
-      margin-bottom: 7px;
-    }
-
-    .pn-menu-close {
-      width: 100%;
-      padding: 12px;
-      margin-top: 15px;
-      border: 1px solid var(--pn-border);
-      border-radius: 12px;
-      background: rgba(149, 103, 255, .12);
-      color: white;
-    }
-
-    /* PERFIL DENTRO DO MENU MOBILE */
-
-    #userInfo {
-      display: none;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 12px;
-      width: 100%;
-      box-sizing: border-box;
-      margin-bottom: 20px;
-      padding: 13px;
-      border: 1px solid rgba(0, 217, 232, .35);
-      border-radius: 15px;
-      background: linear-gradient(
-        120deg,
-        rgba(0, 217, 232, .10),
-        rgba(149, 103, 255, .10)
-      );
-      color: var(--pn-text);
-      cursor: pointer;
-    }
-
-    .pn-profile-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      min-width: 0;
-    }
-
-    #userPhoto {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      border: 2px solid var(--pn-cyan);
-      object-fit: cover;
-      background: rgba(0,0,0,.3);
-    }
-
-    .pn-profile-description {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .pn-profile-title {
-      color: var(--pn-cyan);
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .pn-profile-subtitle {
-      color: var(--pn-muted);
-      font-size: 11px;
-      margin-top: 4px;
-    }
-
-    .pn-profile-arrow {
-      color: var(--pn-cyan);
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    #profileMenu {
-      display: none;
-      width: 100%;
-      box-sizing: border-box;
-      padding-top: 12px;
-      border-top: 1px solid var(--pn-border);
-    }
-
-    #profileMenu button {
-      display: block;
-      width: 100%;
-      min-height: 42px;
-      box-sizing: border-box;
-      padding: 10px 12px;
-      border: 1px solid var(--pn-border);
-      border-radius: 10px;
-      font-size: 13px;
-      color: white;
-      cursor: pointer;
-    }
-
-    #profileMenu button span {
-      display: inline;
-      font-size: inherit;
-      margin: 0;
-    }
-
-    #profileMenu button[onclick="logout()"] {
-      background: rgba(255, 59, 59, .16);
-      border-color: rgba(255, 59, 59, .45);
-    }
-
-    #installBtn {
-      display: none;
-      margin-top: 9px;
-      background: rgba(0, 217, 232, .15);
-      border-color: rgba(0, 217, 232, .45);
-      color: var(--pn-cyan) !important;
-      font-weight: bold;
-    }
-
-    /* RESPONSIVIDADE */
-
-    @media (max-width: 900px) {
-      .pn-quick-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 700px) {
-      .pn-sidebar {
-        display: none;
-      }
-
-      .pn-main {
-        width: 100%;
-        margin: 0;
-        padding: 14px 13px 105px;
-      }
-
-      .pn-topbar {
-        padding: 12px 14px;
-        margin-bottom: 18px;
-      }
-
-      .pn-topbar-title {
-        font-size: 14px;
-      }
-
-      .pn-topbar-subtitle {
-        font-size: 10px;
-      }
-
-      .pn-status {
-        font-size: 10px;
-      }
-
-      .pn-mobile-nav {
-        position: fixed;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        z-index: 1000;
-        padding: 8px 5px;
-        border: 1px solid var(--pn-border);
-        border-radius: 18px;
-        background: rgba(9, 13, 32, .97);
-        backdrop-filter: blur(18px);
-        box-shadow: 0 8px 30px rgba(0,0,0,.35);
-      }
-
-      .pn-mobile-nav button {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        padding: 7px 2px;
-        border: 0;
-        border-radius: 12px;
-        background: transparent;
-        color: var(--pn-muted);
-        font-size: 10px;
-      }
-
-      .pn-mobile-nav button span {
-        font-size: 21px;
-      }
-
-      .pn-mobile-nav button.ativo {
-        color: var(--pn-cyan);
-        background: rgba(0, 217, 232, .09);
-      }
-
-      .pn-welcome {
-        padding: 19px;
-      }
-
-      .pn-quick-grid {
-        gap: 9px;
-      }
-
-      .pn-quick-card {
-        min-height: 105px;
-        padding: 13px 10px;
-      }
-
-      .pn-service-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pn-main .pagina,
-      .pn-service-menu,
-      .pn-nav button,
-      .pn-quick-card {
-        animation: none;
-        transition: none;
-      }
-    }
-  </style>
 </head>
 
 <body>
@@ -1335,67 +719,113 @@
 
   <div id="pnServiceMenu" class="pn-service-menu">
 
-    <h3>🌌 Serviços do Portal</h3>
+    <h3>🌌 Menu do Portal</h3>
 
-    <!-- PERFIL DO USUÁRIO -->
-    <div id="userInfo">
+    <!-- ABAS DO MENU -->
+    <div class="pn-menu-tabs" role="tablist" aria-label="Menu do Portal">
 
-      <div class="pn-profile-header">
+      <button
+        id="pnTabServicos"
+        class="pn-menu-tab ativo"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="pnMenuServicos"
+        onclick="abrirAbaMenu('servicos')"
+      >
+        🌌 Serviços
+      </button>
 
-        <img id="userPhoto" src="" alt="Foto do usuário">
+      <button
+        id="pnTabPerfil"
+        class="pn-menu-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="pnMenuPerfil"
+        onclick="abrirAbaMenu('perfil')"
+      >
+        👤 Perfil
+      </button>
 
-        <div class="pn-profile-description">
-          <div class="pn-profile-title">👤 Minha Conta</div>
-          <div class="pn-profile-subtitle">Gerencie seu perfil e acesso</div>
+    </div>
+
+    <!-- ABA SERVIÇOS -->
+    <section
+      id="pnMenuServicos"
+      class="pn-menu-panel ativa"
+      role="tabpanel"
+      aria-labelledby="pnTabServicos"
+    >
+
+      <div class="pn-service-grid">
+
+        <button onclick="mostrar(null,'galeria')">
+          <span>📸</span>Galeria
+        </button>
+
+        <button onclick="mostrar(null,'chat')">
+          <span>💬</span>Chat
+        </button>
+
+        <button onclick="mostrar(null,'aplicativo')">
+          <span>📱</span>Aplicativo
+        </button>
+
+        <button onclick="mostrar(null,'discord')">
+          <span>🎮</span>Discord
+        </button>
+
+        <button onclick="mostrar(null,'feedback')">
+          <span>📝</span>Feedback
+        </button>
+
+        <button onclick="mostrar(null,'emBreve')">
+          <span>🚧</span>Tutorial
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- ABA PERFIL -->
+    <section
+      id="pnMenuPerfil"
+      class="pn-menu-panel"
+      role="tabpanel"
+      aria-labelledby="pnTabPerfil"
+    >
+
+      <div id="userInfo">
+
+        <div class="pn-profile-header">
+
+          <img id="userPhoto" src="" alt="Foto do usuário">
+
+          <div class="pn-profile-description">
+            <div class="pn-profile-title">👤 Minha Conta</div>
+            <div class="pn-profile-subtitle">Gerencie seu perfil e acesso</div>
+          </div>
+
         </div>
 
-        <span class="pn-profile-arrow">⌄</span>
+        <div id="profileMenu">
+
+          <!-- O auth.js adiciona o botão Meu Perfil automaticamente -->
+
+          <button onclick="logout()">
+            🚪 Sair
+          </button>
+
+          <button id="installBtn">
+            ⬇ Instalar App
+          </button>
+
+        </div>
 
       </div>
 
-      <div id="profileMenu">
-
-        <!-- O auth.js adiciona o botão Meu Perfil automaticamente -->
-
-        <button onclick="logout()">
-          🚪 Sair
-        </button>
-
-        <button id="installBtn">
-          ⬇ Instalar App
-        </button>
-
-      </div>
-
-    </div>
-
-    <div class="pn-service-grid">
-
-      <button onclick="mostrar(null,'galeria')">
-        <span>📸</span>Galeria
-      </button>
-
-      <button onclick="mostrar(null,'chat')">
-        <span>💬</span>Chat
-      </button>
-
-      <button onclick="mostrar(null,'aplicativo')">
-        <span>📱</span>Aplicativo
-      </button>
-
-      <button onclick="mostrar(null,'discord')">
-        <span>🎮</span>Discord
-      </button>
-
-      <button onclick="mostrar(null,'feedback')">
-        <span>📝</span>Feedback
-      </button>
-
-      <button onclick="mostrar(null,'emBreve')">
-        <span>🚧</span>Tutorial
-      </button>
-
-    </div>
+    </section>
 
     <button class="pn-menu-close" onclick="fecharMenuServicos()">
       Fechar menu
@@ -1407,12 +837,41 @@
 
 <!-- NAVEGAÇÃO E PESQUISA -->
 <script>
+
 function fecharMenuServicos() {
   const menu = document.getElementById("pnServiceMenu");
   const backdrop = document.getElementById("pnMenuBackdrop");
 
   if (menu) menu.classList.remove("aberto");
   if (backdrop) backdrop.classList.remove("aberto");
+}
+
+function abrirAbaMenu(nome) {
+  const painelServicos = document.getElementById("pnMenuServicos");
+  const painelPerfil = document.getElementById("pnMenuPerfil");
+
+  const botaoServicos = document.getElementById("pnTabServicos");
+  const botaoPerfil = document.getElementById("pnTabPerfil");
+
+  const mostrarPerfil = nome === "perfil";
+
+  if (painelServicos) {
+    painelServicos.classList.toggle("ativa", !mostrarPerfil);
+  }
+
+  if (painelPerfil) {
+    painelPerfil.classList.toggle("ativa", mostrarPerfil);
+  }
+
+  if (botaoServicos) {
+    botaoServicos.classList.toggle("ativo", !mostrarPerfil);
+    botaoServicos.setAttribute("aria-selected", String(!mostrarPerfil));
+  }
+
+  if (botaoPerfil) {
+    botaoPerfil.classList.toggle("ativo", mostrarPerfil);
+    botaoPerfil.setAttribute("aria-selected", String(mostrarPerfil));
+  }
 }
 
 function alternarMenuServicos() {
@@ -1426,6 +885,7 @@ function alternarMenuServicos() {
   if (aberto) {
     fecharMenuServicos();
   } else {
+    abrirAbaMenu("servicos");
     menu.classList.add("aberto");
     backdrop.classList.add("aberto");
   }
@@ -1516,6 +976,7 @@ function pesquisarMods() {
       texto === "" || nome.includes(texto) ? "block" : "none";
   });
 }
+
 </script>
 
 <!-- FIREBASE, ADMINISTRAÇÃO E AUTENTICAÇÃO -->
@@ -1603,33 +1064,10 @@ configurarAuth({
 
 <!-- MENU DO PERFIL E INSTALAÇÃO -->
 <script>
+
 document.addEventListener("DOMContentLoaded", () => {
 
-  const perfil = document.getElementById("userInfo");
-  const menu = document.getElementById("profileMenu");
   const instalar = document.getElementById("installBtn");
-
-  /* ===== MENU DO PERFIL ===== */
-
-  if (perfil && menu) {
-
-    perfil.addEventListener("click", (event) => {
-      if (event.target.closest("#profileMenu")) return;
-
-      const aberto = menu.style.display === "block";
-      menu.style.display = aberto ? "none" : "block";
-    });
-
-    menu.addEventListener("click", (event) => {
-      event.stopPropagation();
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!perfil.contains(event.target)) {
-        menu.style.display = "none";
-      }
-    });
-  }
 
   /* ===== INSTALAÇÃO DO APLICATIVO PWA ===== */
 
@@ -1682,10 +1120,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
 </script>
 
 <!-- SERVICE WORKER -->
 <script>
+
 if ("serviceWorker" in navigator) {
 
   window.addEventListener("load", async () => {
@@ -1702,6 +1142,7 @@ if ("serviceWorker" in navigator) {
   });
 
 }
+
 </script>
 
 </body>
