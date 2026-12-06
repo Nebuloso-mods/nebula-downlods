@@ -1,18 +1,22 @@
 
 /* ========================================
    PERFIL DO USUÁRIO — PORTAL NEBULOSO
+   NOVO LAYOUT INTEGRADO AO MENU
 ======================================== */
 
 #userInfo {
-    position: fixed;
-    top: 10px;
-    left: 10px;
+    position: relative !important;
+    inset: auto !important;
+    z-index: auto !important;
 
     display: none;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
 
-    padding: 8px 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
 
     background: linear-gradient(
         135deg,
@@ -21,138 +25,148 @@
     );
 
     border: 1px solid rgba(0, 210, 225, 0.3);
-    border-radius: 14px;
+    border-radius: 15px;
 
     color: #55dce5;
     font-weight: bold;
-
-    z-index: 10001;
     cursor: pointer;
 
-    box-shadow:
-        0 5px 18px rgba(0, 0, 0, 0.22),
-        0 0 12px rgba(0, 210, 225, 0.05);
-
-    transition:
-        border-color .2s ease,
-        background .2s ease;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+    transition: border-color .2s ease;
 }
 
 #userInfo:hover {
     border-color: rgba(0, 220, 255, 0.55);
 }
 
-/* ========================================
-   FOTO DO PERFIL
-======================================== */
+/* CABEÇALHO DO PERFIL */
+
+.pn-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* FOTO */
 
 #userPhoto {
-    width: 40px;
-    height: 40px;
+    display: block;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
 
     border-radius: 50%;
     border: 2px solid #35dce5;
 
     object-fit: cover;
-    display: block;
+    background: rgba(0, 0, 0, 0.3);
 
     box-shadow: 0 0 10px rgba(0, 210, 225, 0.12);
-
-    transition: transform .25s ease;
 }
 
-#userInfo:hover #userPhoto {
-    transform: scale(1.05);
+/* INFORMAÇÕES */
+
+.pn-profile-description {
+    flex: 1;
+    min-width: 0;
 }
 
-/* ========================================
-   MENU DO PERFIL
-======================================== */
+.pn-profile-title {
+    color: #55dce5;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pn-profile-subtitle {
+    color: #a6aec9;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.pn-profile-arrow {
+    color: #55dce5;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+/* OPÇÕES DO PERFIL */
 
 #profileMenu {
     display: none;
-    position: absolute;
+    position: static !important;
+    inset: auto !important;
 
-    top: 60px;
-    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding-top: 12px;
 
-    width: 170px;
-    padding: 10px;
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(0, 210, 225, 0.2) !important;
+    border-radius: 0 !important;
 
-    background: linear-gradient(
-        145deg,
-        rgba(17, 27, 48, 0.99),
-        rgba(8, 14, 30, 0.99)
-    );
-
-    border: 1px solid rgba(0, 210, 225, 0.3);
-    border-radius: 13px;
-
-    z-index: 99999;
-
-    box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.35),
-        0 0 15px rgba(0, 210, 225, 0.06);
+    box-shadow: none !important;
 }
 
-/* ========================================
-   BOTÕES DO MENU
-======================================== */
-
 #profileMenu button {
+    display: block;
+    position: static !important;
+
     width: 100%;
-    min-height: 38px;
+    min-height: 42px;
+    box-sizing: border-box;
 
-    padding: 9px 10px;
+    padding: 10px 12px;
+    margin: 0 0 8px;
 
-    border: 1px solid transparent;
-    border-radius: 9px;
+    border: 1px solid rgba(0, 210, 225, 0.2);
+    border-radius: 10px;
 
-    background: transparent;
+    background: rgba(255, 255, 255, 0.04);
     color: #e8f0f5;
 
     text-align: left;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 
     cursor: pointer;
-    margin-bottom: 7px;
-
-    transition:
-        background .2s ease,
-        border-color .2s ease,
-        transform .2s ease;
+    transition: background .2s ease, border-color .2s ease;
 }
 
 #profileMenu button:hover {
-    border-color: rgba(0, 210, 225, 0.35);
+    border-color: rgba(0, 210, 225, 0.5);
     background: rgba(0, 190, 205, 0.12);
-
-    transform: translateX(2px);
+    transform: none;
 }
 
 #profileMenu button:last-child {
     margin-bottom: 0;
 }
 
-/* ========================================
-   CELULAR
-======================================== */
+/* BOTÃO SAIR */
 
-@media (max-width: 600px) {
-    #userInfo {
-        transform: scale(.9);
-        transform-origin: left top;
-    }
+#profileMenu button[onclick="logout()"] {
+    background: rgba(255, 59, 59, 0.12);
+    border-color: rgba(255, 59, 59, 0.35);
 }
 
-/* ========================================
-   ACESSIBILIDADE
-======================================== */
+/* BOTÃO INSTALAR */
+
+#installBtn {
+    display: none;
+    margin-top: 8px;
+
+    color: #55dce5 !important;
+    background: rgba(0, 217, 232, 0.12) !important;
+    border-color: rgba(0, 217, 232, 0.4) !important;
+}
+
+/* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
     #userInfo,
-    #userPhoto,
     #profileMenu button {
         transition: none !important;
     }
