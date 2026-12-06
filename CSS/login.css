@@ -7,27 +7,42 @@
     position: fixed;
     inset: 0;
 
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
     display: flex;
     justify-content: center;
     align-items: center;
 
-    padding: 20px;
+    padding: 0;
 
     background: #47526b;
 
     z-index: 99999;
+
+    overflow-y: auto;
 }
 
 /* ========================================
-   CARD DE LOGIN
+   CARD DE LOGIN — TELA COMPLETA
 ======================================== */
 
 .login-card {
     position: relative;
 
-    width: 90%;
-    max-width: 420px;
-    padding: 32px;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    max-width: none;
+
+    padding: 40px 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 
     background: linear-gradient(
         145deg,
@@ -35,20 +50,18 @@
         rgba(8, 14, 30, 0.97)
     );
 
-    border: 1px solid rgba(0, 210, 225, 0.25);
-    border-radius: 24px;
+    border: none;
+    border-radius: 0;
 
     text-align: center;
 
-    box-shadow:
-        0 15px 45px rgba(0, 0, 0, 0.35),
-        0 0 25px rgba(0, 210, 225, 0.06);
+    box-shadow: none;
 
     overflow: hidden;
 }
 
 /* ========================================
-   DETALHE SUPERIOR DO CARD
+   DETALHE SUPERIOR
 ======================================== */
 
 .login-card::before {
@@ -104,6 +117,7 @@
     overflow: hidden;
 
     width: 100%;
+    max-width: 420px;
     min-height: 49px;
 
     margin-top: 13px;
@@ -265,19 +279,26 @@
 
 @media (max-width: 500px) {
     #loginScreen {
-        padding: 15px;
+        padding: 0;
     }
 
     .login-card {
         width: 100%;
-        padding: 24px 21px;
+        min-height: 100vh;
+        min-height: 100dvh;
 
-        border-radius: 21px;
+        padding: 30px 21px;
+
+        border-radius: 0;
     }
 
     .login-banner {
         max-width: 100%;
         margin-bottom: 17px;
+    }
+
+    .login-btn {
+        max-width: 100%;
     }
 }
 
