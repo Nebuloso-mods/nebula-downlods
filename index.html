@@ -429,6 +429,110 @@
       color: white;
     }
 
+    /* PERFIL DENTRO DO MENU MOBILE */
+
+    #userInfo {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+      padding: 13px;
+      border: 1px solid rgba(0, 217, 232, .35);
+      border-radius: 15px;
+      background: linear-gradient(
+        120deg,
+        rgba(0, 217, 232, .10),
+        rgba(149, 103, 255, .10)
+      );
+      color: var(--pn-text);
+      cursor: pointer;
+    }
+
+    .pn-profile-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    #userPhoto {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid var(--pn-cyan);
+      object-fit: cover;
+      background: rgba(0,0,0,.3);
+    }
+
+    .pn-profile-description {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pn-profile-title {
+      color: var(--pn-cyan);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .pn-profile-subtitle {
+      color: var(--pn-muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .pn-profile-arrow {
+      color: var(--pn-cyan);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    #profileMenu {
+      display: none;
+      width: 100%;
+      box-sizing: border-box;
+      padding-top: 12px;
+      border-top: 1px solid var(--pn-border);
+    }
+
+    #profileMenu button {
+      display: block;
+      width: 100%;
+      min-height: 42px;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid var(--pn-border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: white;
+      cursor: pointer;
+    }
+
+    #profileMenu button span {
+      display: inline;
+      font-size: inherit;
+      margin: 0;
+    }
+
+    #profileMenu button[onclick="logout()"] {
+      background: rgba(255, 59, 59, .16);
+      border-color: rgba(255, 59, 59, .45);
+    }
+
+    #installBtn {
+      display: none;
+      margin-top: 9px;
+      background: rgba(0, 217, 232, .15);
+      border-color: rgba(0, 217, 232, .45);
+      color: var(--pn-cyan) !important;
+      font-weight: bold;
+    }
+
     /* RESPONSIVIDADE */
 
     @media (max-width: 900px) {
@@ -520,12 +624,6 @@
       .pn-service-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-
-      #userInfo {
-        top: 72px !important;
-        left: auto !important;
-        right: 12px !important;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -555,74 +653,6 @@
         <span class="loader-shine"></span>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- INFORMAÇÕES DO USUÁRIO -->
-<div id="userInfo" style="
-  position:fixed;
-  top:10px;
-  left:10px;
-  display:none;
-  align-items:center;
-  gap:10px;
-  background:rgba(0,0,0,0.6);
-  padding:8px 12px;
-  border-radius:12px;
-  color:#00ffff;
-  font-weight:bold;
-  z-index:10000;
-  backdrop-filter:blur(5px);
-  cursor:pointer;
-">
-
-  <img id="userPhoto" src="" alt="Foto" style="
-    width:40px;
-    height:40px;
-    border-radius:50%;
-    border:2px solid #00ffff;
-    object-fit:cover;
-  ">
-
-  <div id="profileMenu" style="
-    display:none;
-    position:absolute;
-    top:60px;
-    left:0;
-    background:rgba(0,0,0,0.9);
-    border:1px solid #00ffff;
-    border-radius:12px;
-    padding:10px;
-    width:150px;
-    z-index:99999;
-  ">
-
-    <button onclick="logout()" style="
-      width:100%;
-      padding:8px;
-      border:none;
-      border-radius:8px;
-      background:#ff3b3b;
-      color:white;
-      cursor:pointer;
-    ">
-      🚪 Sair
-    </button>
-
-    <button id="installBtn" style="
-      width:100%;
-      padding:8px;
-      margin-top:8px;
-      border:none;
-      border-radius:8px;
-      background:#00ffff;
-      color:black;
-      cursor:pointer;
-      font-weight:bold;
-    ">
-      ⬇ Instalar App
-    </button>
-
   </div>
 </div>
 
@@ -1306,6 +1336,38 @@
   <div id="pnServiceMenu" class="pn-service-menu">
 
     <h3>🌌 Serviços do Portal</h3>
+
+    <!-- PERFIL DO USUÁRIO -->
+    <div id="userInfo">
+
+      <div class="pn-profile-header">
+
+        <img id="userPhoto" src="" alt="Foto do usuário">
+
+        <div class="pn-profile-description">
+          <div class="pn-profile-title">👤 Minha Conta</div>
+          <div class="pn-profile-subtitle">Gerencie seu perfil e acesso</div>
+        </div>
+
+        <span class="pn-profile-arrow">⌄</span>
+
+      </div>
+
+      <div id="profileMenu">
+
+        <!-- O auth.js adiciona o botão Meu Perfil automaticamente -->
+
+        <button onclick="logout()">
+          🚪 Sair
+        </button>
+
+        <button id="installBtn">
+          ⬇ Instalar App
+        </button>
+
+      </div>
+
+    </div>
 
     <div class="pn-service-grid">
 
