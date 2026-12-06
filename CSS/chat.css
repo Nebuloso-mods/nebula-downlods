@@ -1,351 +1,237 @@
-```css
+
 /* ========================================
    CHAT NEBULOSO
 ======================================== */
 
-.chat-box{
-    width:100%;
-    height:400px;
+.chat-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 
-    box-sizing:border-box;
+    height: 400px;
+    max-height: 400px;
+    min-height: 0;
 
-    overflow-y:auto;
-    overflow-x:hidden;
+    box-sizing: border-box;
+    position: relative;
 
-    padding:15px;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
 
-    border:1px solid rgba(0,255,255,.45);
-    border-radius:16px;
+    padding: 15px;
 
-    background:rgba(3,10,20,.48);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
+    border: 1px solid rgba(0,200,215,.25);
+    border-radius: 16px;
 
-    box-shadow:
-        inset 0 0 20px rgba(0,255,255,.04),
-        0 0 15px rgba(0,255,255,.08);
+    background: rgba(3,10,20,.72);
 
-    scrollbar-width:thin;
-    scrollbar-color:#00ffff transparent;
+    box-shadow: inset 0 0 12px rgba(0,200,215,.025);
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,200,215,.4) transparent;
 }
 
-/* Scrollbar */
+/* BARRA DE ROLAGEM */
 
-.chat-box::-webkit-scrollbar{
-    width:6px;
+.chat-box::-webkit-scrollbar {
+    width: 6px;
 }
 
-.chat-box::-webkit-scrollbar-track{
-    background:transparent;
+.chat-box::-webkit-scrollbar-track {
+    background: transparent;
 }
 
-.chat-box::-webkit-scrollbar-thumb{
-    background:rgba(0,255,255,.55);
-    border-radius:10px;
+.chat-box::-webkit-scrollbar-thumb {
+    background: rgba(0,200,215,.4);
+    border-radius: 10px;
 }
 
-.chat-box::-webkit-scrollbar-thumb:hover{
-    background:#00ffff;
+.chat-box::-webkit-scrollbar-thumb:hover {
+    background: rgba(0,200,215,.7);
 }
 
+/* ========================================
+   LIMITES DAS MENSAGENS
+======================================== */
+
+.chat-box > div {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    position: relative;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.chat-box > div > div {
+    box-sizing: border-box;
+    max-width: 75%;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.chat-box img {
+    flex-shrink: 0;
+}
 
 /* ========================================
    ÁREA DE ENVIO
 ======================================== */
 
-.chat-input{
-    width:100%;
+.chat-input {
+    width: 100%;
+    max-width: 100%;
 
-    display:flex;
-    align-items:center;
+    display: flex;
+    align-items: center;
 
-    gap:10px;
-    margin-top:12px;
+    gap: 10px;
+    margin-top: 12px;
 
-    box-sizing:border-box;
+    box-sizing: border-box;
 
-    position:relative;
-    z-index:10;
+    position: relative;
+    z-index: 100;
 }
-
 
 /* ========================================
    CAMPO DE MENSAGEM
 ======================================== */
 
-.chat-input input{
-    flex:1;
-    min-width:0;
+.chat-input input {
+    flex: 1;
+    min-width: 0;
 
-    height:46px;
+    height: 46px;
+    padding: 0 14px;
 
-    padding:0 14px;
+    box-sizing: border-box;
 
-    border:1px solid rgba(0,255,255,.4);
-    border-radius:12px;
+    border: 1px solid rgba(0,200,215,.3);
+    border-radius: 12px;
 
-    outline:none;
+    outline: none;
 
-    background:rgba(3,10,20,.55);
-    color:#ffffff;
+    background: rgba(3,10,20,.75);
+    color: #ffffff;
 
     transition:
-        border-color .25s ease,
-        box-shadow .25s ease,
-        background .25s ease;
+        border-color .2s ease,
+        background .2s ease;
 }
 
-.chat-input input::placeholder{
-    color:rgba(255,255,255,.55);
+.chat-input input::placeholder {
+    color: rgba(255,255,255,.55);
 }
 
-.chat-input input:focus{
-    border-color:#00ffff;
-
-    background:rgba(3,10,20,.7);
-
-    box-shadow:
-        0 0 8px rgba(0,255,255,.18),
-        inset 0 0 8px rgba(0,255,255,.04);
+.chat-input input:focus {
+    border-color: #35cbd5;
+    background: rgba(3,10,20,.9);
 }
-
 
 /* ========================================
    BOTÃO ENVIAR
 ======================================== */
 
-.chat-input button{
-    flex:0 0 52px;
+.chat-input button {
+    flex: 0 0 52px;
 
-    width:52px;
-    height:46px;
+    width: 52px;
+    height: 46px;
 
-    border:none;
-    border-radius:12px;
+    border: none;
+    border-radius: 12px;
 
-    background:#00ffff;
-    color:#001014;
+    background: #35cbd5;
+    color: #04151b;
 
-    font-weight:bold;
+    font-weight: bold;
 
-    box-shadow:
-        0 0 10px rgba(0,255,255,.2);
+    box-shadow: none;
 
     transition:
         transform .2s ease,
-        box-shadow .2s ease,
         background .2s ease;
 }
 
-.chat-input button:hover{
-    background:#5fffff;
-
-    transform:translateY(-1px);
-
-    box-shadow:
-        0 0 16px rgba(0,255,255,.4);
+.chat-input button:hover {
+    background: #55dce5;
+    transform: translateY(-1px);
 }
 
-.chat-input button:active{
-    transform:translateY(0) scale(.96);
-}
-
-
-/* ========================================
-   CELULAR
-======================================== */
-
-@media(max-width:600px){
-
-    .chat-box{
-        height:350px;
-        padding:10px;
-        border-radius:14px;
-    }
-
-    .chat-input{
-        gap:8px;
-    }
-
-    .chat-input input{
-        height:44px;
-        padding:0 12px;
-    }
-
-    .chat-input button{
-        flex-basis:48px;
-        width:48px;
-        height:44px;
-    }
-}
-
-@media(max-width:600px){
-
-    .chat-box{
-        height:350px;
-        padding:10px;
-        border-radius:14px;
-        box-sizing:border-box;
-    }
-
-    .chat-input{
-        gap:8px;
-        box-sizing:border-box;
-    }
-
-    .chat-input input{
-        height:44px;
-        padding:0 12px;
-        box-sizing:border-box;
-    }
-
-    .chat-input button{
-        flex-basis:48px;
-        width:48px;
-        height:44px;
-    }
-}
-
-/* ========================================
-   CORREÇÃO — MENSAGENS NÃO PASSAM DA CAIXA
-======================================== */
-
-.chat-box{
-    box-sizing:border-box;
-    width:100%;
-    max-width:100%;
-    min-width:0;
-
-    height:400px;
-    max-height:400px;
-
-    overflow-y:auto !important;
-    overflow-x:hidden !important;
-
-    position:relative;
-}
-
-/* Cada mensagem fica limitada à área do chat */
-.chat-box > div{
-    max-width:100%;
-    min-width:0;
-    box-sizing:border-box;
-}
-
-/* Conteúdo interno das mensagens */
-.chat-box img{
-    flex-shrink:0;
-}
-
-.chat-box > div > div{
-    min-width:0;
-    max-width:75%;
-    overflow-wrap:anywhere;
-    word-break:break-word;
-}
-
-/* Barra de digitação fica separada */
-.chat-input{
-    position:relative;
-    z-index:20;
-    box-sizing:border-box;
-    width:100%;
-    max-width:100%;
-}
-
-/* ========================================
-   CORREÇÃO DEFINITIVA DO CHAT
-======================================== */
-
-.chat-box{
-    width:100%;
-    height:400px;
-    max-height:400px;
-    min-height:0;
-
-    box-sizing:border-box;
-
-    overflow-y:auto !important;
-    overflow-x:hidden !important;
-
-    padding:15px;
-
-    position:relative;
-}
-
-.chat-box > div{
-    box-sizing:border-box;
-    width:100%;
-    max-width:100%;
-    min-width:0;
-
-    position:relative;
-
-    overflow-wrap:anywhere;
-    word-break:break-word;
-}
-
-.chat-box > div > div{
-    box-sizing:border-box;
-    max-width:75%;
-    min-width:0;
-
-    overflow-wrap:anywhere;
-    word-break:break-word;
-}
-
-.chat-input{
-    width:100%;
-    box-sizing:border-box;
-
-    position:relative;
-    z-index:100;
-
-    margin-top:12px;
+.chat-input button:active {
+    transform: scale(.96);
 }
 
 /* ========================================
    TEXTOS DE DESTAQUE — NEON
 ======================================== */
 
-.texto-neon{
-    color:#dffcff;
-    text-shadow:
-        0 0 4px rgba(0,255,255,.35),
-        0 0 10px rgba(0,255,255,.2);
-
-    animation:brilhoTexto 3s ease-in-out infinite;
-}
-
-@keyframes brilhoTexto{
-
-    0%,100%{
-        text-shadow:
-            0 0 4px rgba(0,255,255,.3),
-            0 0 10px rgba(0,255,255,.15);
-    }
-
-    50%{
-        text-shadow:
-            0 0 5px rgba(0,255,255,.6),
-            0 0 12px rgba(0,255,255,.35),
-            0 0 20px rgba(0,255,255,.15);
-    }
+.texto-neon {
+    color: #bceef0;
+    text-shadow: none;
+    animation: none;
 }
 
 /* ========================================
    NOME DO DONO — CHAT
 ======================================== */
 
-.nome-dono{
-    color:#FFD700 !important;
+.nome-dono {
+    color: #e8c968 !important;
 
-    font-weight:700 !important;
-    letter-spacing:.3px;
+    font-weight: 700 !important;
+    letter-spacing: .3px;
 
-    text-shadow:
-        0 0 4px rgba(255,215,0,.45),
-        0 0 8px rgba(255,215,0,.2);
+    text-shadow: none;
 
-    position:relative;
+    position: relative;
+}
+
+/* ========================================
+   CELULAR
+======================================== */
+
+@media(max-width:600px) {
+    .chat-box {
+        height: 350px;
+        max-height: 350px;
+
+        padding: 10px;
+        border-radius: 14px;
+
+        box-sizing: border-box;
+    }
+
+    .chat-input {
+        gap: 8px;
+        box-sizing: border-box;
+    }
+
+    .chat-input input {
+        height: 44px;
+        padding: 0 12px;
+    }
+
+    .chat-input button {
+        flex-basis: 48px;
+        width: 48px;
+        height: 44px;
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media(prefers-reduced-motion: reduce) {
+    .chat-input button,
+    .chat-input input {
+        transition: none !important;
+    }
 }
