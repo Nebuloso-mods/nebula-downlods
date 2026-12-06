@@ -51,16 +51,12 @@
     height: 100vh;
     padding: 24px 16px;
     box-sizing: border-box;
-
     display: flex;
     flex-direction: column;
-
     background: rgba(7, 10, 28, .96);
     border-right: 1px solid var(--pn-border);
-
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
     z-index: 900;
     overflow-y: auto;
 }
@@ -69,27 +65,18 @@
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 5px 8px 25px;
     margin-bottom: 22px;
-
     border-bottom: 1px solid var(--pn-border);
 }
 
 .pn-brand-icon {
     width: 43px;
     height: 43px;
-
     display: grid;
     place-items: center;
-
     border-radius: 13px;
-    background: linear-gradient(
-        135deg,
-        var(--pn-purple),
-        var(--pn-cyan)
-    );
-
+    background: linear-gradient(135deg, var(--pn-purple), var(--pn-cyan));
     color: #07101c;
     font-size: 24px;
     flex-shrink: 0;
@@ -128,19 +115,14 @@
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 13px 14px;
-
     border: 1px solid transparent;
     border-radius: 12px;
-
     color: var(--pn-muted);
     background: transparent;
-
     font-size: 14px;
     font-weight: 600;
     text-align: left;
-
     cursor: pointer;
     transition: .2s ease;
 }
@@ -148,13 +130,11 @@
 .pn-nav button:hover,
 .pn-nav button.ativo {
     color: white;
-
     background: linear-gradient(
         100deg,
         rgba(149, 103, 255, .20),
         rgba(0, 217, 232, .09)
     );
-
     border-color: var(--pn-border);
 }
 
@@ -171,7 +151,6 @@
 .pn-sidebar-footer {
     margin-top: auto;
     padding: 18px 10px 5px;
-
     color: #828ba8;
     font-size: 11px;
     line-height: 1.7;
@@ -184,10 +163,8 @@
 .pn-main {
     width: calc(100% - 245px);
     min-width: 0;
-
     margin-left: 245px;
     padding: 28px;
-
     box-sizing: border-box;
 }
 
@@ -196,13 +173,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-
     margin-bottom: 25px;
     padding: 15px 19px;
-
     border: 1px solid var(--pn-border);
     border-radius: 16px;
-
     background: var(--pn-panel);
 }
 
@@ -222,7 +196,6 @@
     display: flex;
     align-items: center;
     gap: 7px;
-
     color: #8debdc;
     font-size: 12px;
     white-space: nowrap;
@@ -231,7 +204,6 @@
 .pn-status-dot {
     width: 8px;
     height: 8px;
-
     border-radius: 50%;
     background: #40e6a2;
 }
@@ -255,22 +227,16 @@
 .pn-main .pagina {
     display: none;
     width: 100%;
-
     opacity: 0;
     transform: translateY(8px);
-
-    transition:
-        opacity .25s ease,
-        transform .25s ease;
+    transition: opacity .25s ease, transform .25s ease;
 }
 
 .pn-main .pagina.ativa {
     display: block;
     width: 100%;
-
     opacity: 1;
     transform: translateY(0);
-
     animation: pnPaginaEntrada .25s ease;
 }
 
@@ -279,14 +245,11 @@
         opacity: 0;
         transform: translateY(8px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
-
-/* Compatibilidade para páginas fora do novo conteúdo */
 
 .pagina {
     width: 100%;
@@ -299,10 +262,8 @@
 .pn-welcome {
     padding: 25px;
     margin-bottom: 22px;
-
     border: 1px solid var(--pn-border);
     border-radius: 20px;
-
     background:
         linear-gradient(
             120deg,
@@ -314,14 +275,10 @@
 
 .pn-welcome-tag {
     display: inline-block;
-
     padding: 6px 11px;
-
     border-radius: 20px;
-
     background: rgba(0, 217, 232, .10);
     color: var(--pn-cyan);
-
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -354,16 +311,12 @@
 .pn-quick-card {
     min-height: 115px;
     padding: 17px 12px;
-
     border: 1px solid var(--pn-border);
     border-radius: 16px;
-
     background: var(--pn-panel);
     color: var(--pn-text);
-
     text-align: left;
     cursor: pointer;
-
     transition: .2s ease;
 }
 
@@ -396,7 +349,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-
     margin: 25px 0 14px;
 }
 
@@ -408,13 +360,10 @@
 
 .pn-highlight {
     padding: 19px;
-
     border: 1px solid var(--pn-border);
     border-radius: 16px;
-
     background: var(--pn-panel);
     color: var(--pn-text);
-
     line-height: 1.7;
 }
 
@@ -430,30 +379,41 @@
     display: none;
 }
 
+/* ========================================
+   FUNDO DO MENU
+======================================== */
+
 .pn-menu-backdrop {
     display: none;
 }
 
+.pn-menu-backdrop.aberto {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .65);
+    z-index: 1100;
+}
+
+/* ========================================
+   MENU DE SERVIÇOS E PERFIL
+======================================== */
+
 .pn-service-menu {
     position: fixed;
     z-index: 1101;
-
     left: 0;
     right: 0;
     bottom: 0;
-
-    padding: 22px 18px 100px;
-
+    padding: 22px 18px 28px;
     border: 1px solid var(--pn-border);
     border-radius: 22px 22px 0 0;
-
     background: #10152d;
-
     transform: translateY(110%);
     transition: transform .25s ease;
-
-    max-height: 75vh;
+    max-height: 80vh;
     overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .pn-service-menu.aberto {
@@ -465,41 +425,112 @@
     margin: 0 0 17px;
 }
 
+/* ABAS */
+
+.pn-menu-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 5px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(0, 210, 225, .18);
+    border-radius: 13px;
+    background: rgba(0, 0, 0, .18);
+}
+
+.pn-service-menu .pn-menu-tab {
+    min-height: 43px;
+    padding: 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--pn-muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pn-service-menu .pn-menu-tab span {
+    display: inline;
+    font-size: inherit;
+    margin: 0;
+}
+
+.pn-service-menu .pn-menu-tab.ativo {
+    color: #06151b;
+    background: linear-gradient(110deg, #35cbd5, #55e2e5);
+    border-color: rgba(0, 217, 232, .55);
+    box-shadow: 0 0 13px rgba(0, 217, 232, .13);
+}
+
+/* PAINÉIS DAS ABAS */
+
+.pn-menu-panel {
+    display: none;
+    width: 100%;
+    animation: pnPainelEntrada .2s ease;
+}
+
+.pn-menu-panel.ativa {
+    display: block;
+}
+
+@keyframes pnPainelEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GRADE DE SERVIÇOS */
+
 .pn-service-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
 }
 
-.pn-service-menu button {
+.pn-service-menu .pn-service-grid button {
     min-height: 78px;
-
+    padding: 10px 5px;
     border: 1px solid var(--pn-border);
     border-radius: 13px;
-
-    background: rgba(255,255,255,.04);
+    background: rgba(255, 255, 255, .04);
     color: var(--pn-text);
-
     font-size: 12px;
     cursor: pointer;
+    transition: .2s ease;
 }
 
-.pn-service-menu button span {
+.pn-service-menu .pn-service-grid button:hover {
+    border-color: rgba(0, 217, 232, .5);
+    background: rgba(0, 190, 205, .10);
+}
+
+.pn-service-menu .pn-service-grid button span {
     display: block;
     font-size: 23px;
     margin-bottom: 7px;
 }
 
-.pn-menu-close {
-    width: 100%;
-    padding: 12px;
-    margin-top: 15px;
+/* BOTÃO FECHAR */
 
+.pn-service-menu .pn-menu-close {
+    width: 100%;
+    min-height: 43px;
+    padding: 12px;
+    margin-top: 18px;
     border: 1px solid var(--pn-border);
     border-radius: 12px;
-
     background: rgba(149, 103, 255, .12);
     color: white;
+    font-size: 13px;
+    cursor: pointer;
 }
 
 /* ========================================
@@ -507,7 +538,6 @@
 ======================================== */
 
 @media (max-width: 1000px) {
-
     .pn-main {
         padding: 22px;
     }
@@ -515,7 +545,6 @@
     .pn-quick-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
 }
 
 /* ========================================
@@ -523,7 +552,6 @@
 ======================================== */
 
 @media (max-width: 700px) {
-
     .pn-sidebar {
         display: none;
     }
@@ -531,7 +559,6 @@
     .pn-main {
         width: 100%;
         margin: 0;
-
         padding: 14px 13px 105px;
     }
 
@@ -556,27 +583,19 @@
 
     .pn-mobile-nav {
         position: fixed;
-
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-
         left: 10px;
         right: 10px;
         bottom: 10px;
-
         z-index: 1000;
-
         padding: 8px 5px;
-
         border: 1px solid var(--pn-border);
         border-radius: 18px;
-
         background: rgba(9, 13, 32, .97);
-
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
-
-        box-shadow: 0 8px 30px rgba(0,0,0,.35);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
     }
 
     .pn-mobile-nav button {
@@ -585,15 +604,11 @@
         align-items: center;
         justify-content: center;
         gap: 4px;
-
         padding: 7px 2px;
-
         border: 0;
         border-radius: 12px;
-
         background: transparent;
         color: var(--pn-muted);
-
         font-size: 10px;
         cursor: pointer;
     }
@@ -607,20 +622,15 @@
         background: rgba(0, 217, 232, .09);
     }
 
-    /* MENU DE SERVIÇOS */
-
-    .pn-menu-backdrop.aberto {
-        display: block;
-
-        position: fixed;
-        inset: 0;
-
-        background: rgba(0, 0, 0, .65);
-        z-index: 1100;
-    }
+    /* MENU */
 
     .pn-service-menu {
-        padding-bottom: 100px;
+        padding: 20px 15px 25px;
+        max-height: 82vh;
+    }
+
+    .pn-menu-tabs {
+        gap: 7px;
     }
 
     /* INÍCIO */
@@ -642,20 +652,11 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    /* PERFIL */
-
-    #userInfo {
-        top: 72px !important;
-        left: auto !important;
-        right: 12px !important;
-    }
-
     /* EVITA CONTEÚDO SOB A BARRA INFERIOR */
 
     .pn-main .pagina {
         padding-bottom: 15px;
     }
-
 }
 
 /* ========================================
@@ -663,7 +664,6 @@
 ======================================== */
 
 @media (max-width: 420px) {
-
     .pn-main {
         padding-left: 10px;
         padding-right: 10px;
@@ -693,6 +693,9 @@
         gap: 7px;
     }
 
+    .pn-service-menu .pn-service-grid button {
+        font-size: 11px;
+    }
 }
 
 /* ========================================
@@ -700,14 +703,13 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
     .pn-main .pagina,
     .pn-service-menu,
     .pn-nav button,
     .pn-quick-card,
-    .pn-mobile-nav button {
+    .pn-mobile-nav button,
+    .pn-menu-panel {
         animation: none;
         transition: none;
     }
-
 }
