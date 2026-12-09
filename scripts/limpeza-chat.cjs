@@ -22,60 +22,86 @@ async function main() {
     const db = getFirestore();
     const agora = Timestamp.now();
 
+    // Limite máximo de exclusões por execução.
     const LIMITE = 200;
 
-    let consulta = db.collectionGroup("mensagens")
+    const consulta = db.collectionGroup("mensagens")
         .where("expiraEm", "<=", agora)
         .orderBy("expiraEm")
         .limit(LIMITE);
 
-    let total = 0;
+    console.log("=== LIMPEZA AUTOMÁTICA DO PORTAL NEBULOSO ===");
+    console.log("Modo: EXCLUSÃO REAL.");
+    console.log("Limite por execução:", LIMITE);
+
+    const resultado = await consulta.get();
+
+    const lote = db.batch();
 
     const contagem = {
         global: 0,
         grupos: 0,
         privadas: 0,
-        outras: 0
+        ignoradas: 0
     };
 
-    console.log("=== TESTE DE LIMPEZA DO PORTAL NEBULOSO ===");
-    console.log("Modo: SIMULAÇÃO. Nenhuma mensagem será excluída.");
+    for (const documento of resultado.docs) {
+        const partes = documento.ref.path.split("/");
+        let tipo = null;
 
-    while (true) {
-        const resultado = await consulta.get();
-
-        for (const documento of resultado.docs) {
-            const partes = documento.ref.path.split("/");
-
-            if (partes[0] === "mensagens") {
-                contagem.global++;
-            } else if (partes[0] === "conversas") {
-                contagem.grupos++;
-            } else if (partes[0] === "conversas_privadas") {
-                contagem.privadas++;
-            } else {
-                contagem.outras++;
-            }
-
-            total++;
+        if (
+            partes[0] === "mensagens" &&
+            partes.length === 2
+        ) {
+            tipo = "global";
+        } else if (
+            partes[0] === "conversas" &&
+            partes.length === 4 &&
+            partes[2] === "mensagens"
+        ) {
+            tipo = "grupos";
+        } else if (
+            partes[0] === "conversas_privadas" &&
+            partes.length === 4 &&
+            partes[2] === "mensagens"
+        ) {
+            tipo = "privadas";
         }
 
-        if (resultado.size < LIMITE) break;
-
-        const ultimo = resultado.docs[resultado.docs.length - 1];
-        consulta = consulta.startAfter(ultimo);
+        if (tipo) {
+            lote.delete(documento.ref);
+            contagem[tipo]++;
+        } else {
+            contagem.ignoradas++;
+        }
     }
 
-    console.log("Mensagens vencidas encontradas:", total);
+    const total =
+        contagem.global +
+        contagem.grupos +
+        contagem.privadas;
+
+    if (total > 0) {
+        await lote.commit();
+    }
+
+    console.log("Mensagens vencidas encontradas:", resultado.size);
+    console.log("Mensagens excluídas:", total);
     console.log("Chat global:", contagem.global);
     console.log("Grupos:", contagem.grupos);
     console.log("Conversas privadas:", contagem.privadas);
-    console.log("Outras coleções:", contagem.outras);
+    console.log("Documentos ignorados:", contagem.ignoradas);
 
-    console.log("SIMULAÇÃO FINALIZADA. Nenhum documento foi apagado.");
+    if (resultado.size === LIMITE) {
+        console.log(
+            "Limite atingido. O restante será verificado na próxima execução."
+        );
+    }
+
+    console.log("LIMPEZA FINALIZADA.");
 }
 
 main().catch((erro) => {
-    console.error("Erro na simulação:", erro);
+    console.error("Erro na limpeza:", erro);
     process.exitCode = 1;
 });
