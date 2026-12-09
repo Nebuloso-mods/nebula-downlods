@@ -1,5 +1,6 @@
 
-const admin = require("firebase-admin");
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getFirestore, Timestamp } = require("firebase-admin/firestore");
 
 async function main() {
     const chave = process.env.FIREBASE_SERVICE_ACCOUNT;
@@ -14,20 +15,22 @@ async function main() {
         throw new Error("A conta de serviço não pertence ao projeto esperado.");
     }
 
-    admin.initializeApp({
-        credential: admin.credential.cert(conta)
+    initializeApp({
+        credential: cert(conta)
     });
 
-    const db = admin.firestore();
-    const agora = admin.firestore.Timestamp.now();
+    const db = getFirestore();
+    const agora = Timestamp.now();
 
     const LIMITE = 200;
+
     let consulta = db.collectionGroup("mensagens")
         .where("expiraEm", "<=", agora)
         .orderBy("expiraEm")
         .limit(LIMITE);
 
     let total = 0;
+
     const contagem = {
         global: 0,
         grupos: 0,
@@ -68,10 +71,11 @@ async function main() {
     console.log("Grupos:", contagem.grupos);
     console.log("Conversas privadas:", contagem.privadas);
     console.log("Outras coleções:", contagem.outras);
+
     console.log("SIMULAÇÃO FINALIZADA. Nenhum documento foi apagado.");
 }
 
 main().catch((erro) => {
-    console.error("Erro na simulação:", erro.message);
+    console.error("Erro na simulação:", erro);
     process.exitCode = 1;
 });
