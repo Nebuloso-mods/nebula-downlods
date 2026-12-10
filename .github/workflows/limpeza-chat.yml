@@ -1,13 +1,14 @@
 
-name: Teste de limpeza do chat
+name: Limpeza automática do chat
 
 on:
   workflow_dispatch:
+
   schedule:
     - cron: "0 10 * * *"
 
 jobs:
-  simular-limpeza:
+  limpar-chat:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,10 +20,12 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Instalar Firebase Admin
-        run: npm install firebase-admin
+      - name: Instalar dependências
+        run: npm install firebase-admin @supabase/supabase-js
 
-      - name: Simular mensagens vencidas
+      - name: Limpar mensagens e imagens vencidas
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/limpeza-chat.cjs
