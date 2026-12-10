@@ -1,12 +1,19 @@
 
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getFirestore, Timestamp } = require("firebase-admin/firestore");
+const { createClient } = require("@supabase/supabase-js");
 
 async function main() {
     const chave = process.env.FIREBASE_SERVICE_ACCOUNT;
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!chave) {
         throw new Error("Segredo FIREBASE_SERVICE_ACCOUNT não encontrado.");
+    }
+
+    if (!supabaseUrl || !supabaseKey) {
+        throw new Error("Segredos do Supabase não encontrados.");
     }
 
     const conta = JSON.parse(chave);
@@ -20,9 +27,15 @@ async function main() {
     });
 
     const db = getFirestore();
-    const agora = Timestamp.now();
 
-    // Limite máximo de exclusões por execução.
+    const supabase = createClient(supabaseUrl, supabaseKey, {
+        auth: {
+            persistSession: false,
+            autoRefreshToken: false
+        }
+    });
+
+    const agora = Timestamp.now();
     const LIMITE = 200;
 
     const consulta = db.collectionGroup("mensagens")
@@ -35,13 +48,14 @@ async function main() {
     console.log("Limite por execução:", LIMITE);
 
     const resultado = await consulta.get();
-
     const lote = db.batch();
 
     const contagem = {
         global: 0,
         grupos: 0,
         privadas: 0,
+        imagensPrivadas: 0,
+        imagensComFalha: 0,
         ignoradas: 0
     };
 
@@ -68,12 +82,61 @@ async function main() {
             tipo = "privadas";
         }
 
-        if (tipo) {
-            lote.delete(documento.ref);
-            contagem[tipo]++;
-        } else {
+        if (!tipo) {
             contagem.ignoradas++;
+            continue;
         }
+
+        if (
+            tipo === "privadas" &&
+            documento.get("tipo") === "imagem"
+        ) {
+            const uid = documento.get("uid");
+            const caminho = documento.get("caminhoImagem");
+            const conversaId = partes[1];
+
+            const caminhoEsperado =
+                `${uid}/privado/${conversaId}/`;
+
+            if (
+                typeof uid !== "string" ||
+                typeof caminho !== "string" ||
+                !caminho.startsWith(caminhoEsperado) ||
+                caminho.includes("..")
+            ) {
+                console.error(
+                    "Imagem ignorada por caminho inválido:",
+                    documento.id
+                );
+                contagem.imagensComFalha++;
+                continue;
+            }
+
+            try {
+                const { error } = await supabase.storage
+                    .from("galeria-partidas")
+                    .remove([caminho]);
+
+                if (error) {
+                    throw error;
+                }
+
+                contagem.imagensPrivadas++;
+
+            } catch (erro) {
+                console.error(
+                    "Falha ao apagar imagem:",
+                    documento.id,
+                    erro.message
+                );
+
+                contagem.imagensComFalha++;
+                continue;
+            }
+        }
+
+        lote.delete(documento.ref);
+        contagem[tipo]++;
     }
 
     const total =
@@ -90,6 +153,8 @@ async function main() {
     console.log("Chat global:", contagem.global);
     console.log("Grupos:", contagem.grupos);
     console.log("Conversas privadas:", contagem.privadas);
+    console.log("Imagens privadas apagadas:", contagem.imagensPrivadas);
+    console.log("Falhas ao apagar imagens:", contagem.imagensComFalha);
     console.log("Documentos ignorados:", contagem.ignoradas);
 
     if (resultado.size === LIMITE) {
