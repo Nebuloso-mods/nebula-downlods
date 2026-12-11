@@ -1,115 +1,230 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Política de Privacidade - Portal Nebuloso</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="style.css">
+    <title>Política de Privacidade - Portal Nebuloso</title>
 
-<style>
-body{
-background:#050816;
-color:white;
-font-family:Arial,Helvetica,sans-serif;
-padding:30px;
-}
+    <style>
+        body {
+            background: #050816;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 30px;
+            line-height: 1.7;
+        }
 
-.container{
-max-width:900px;
-margin:auto;
-}
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
 
-.card{
-background:#101826;
-padding:30px;
-border-radius:20px;
-box-shadow:0 0 20px rgba(0,255,255,.15);
-}
+        .card {
+            background: #101826;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+        }
 
-h1,h2{
-color:#00ffff;
-}
+        h1, h2 {
+            color: #00ffff;
+        }
 
-a{
-color:#00ffff;
-text-decoration:none;
-}
-</style>
+        a {
+            color: #00ffff;
+            text-decoration: none;
+        }
 
+        a:hover {
+            text-decoration: underline;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="container">
-
 <div class="card">
 
-<h1>Política de Privacidade</h1>
+    <h1>Política de Privacidade</h1>
 
-<p><b>Última atualização:</b> 28/06/2026</p>
+    <p><b>Portal Nebuloso</b></p>
+    <p><b>Última atualização:</b> 11/12/2026</p>
 
-<h2>1. Dados coletados</h2>
+    <p>
+        Esta Política de Privacidade explica como o Portal Nebuloso
+        coleta, utiliza, armazena e protege informações dos usuários
+        durante a utilização do aplicativo e de seus serviços.
+    </p>
 
-<p>
-O Portal Nebuloso utiliza o Firebase Authentication para autenticação dos usuários através de Google, Facebook ou acesso como visitante.
-</p>
+    <h2>1. Dados coletados</h2>
 
-<p>
-Quando o usuário realiza login, podem ser utilizados:
-</p>
+    <p>
+        Dependendo dos recursos utilizados, o Portal Nebuloso poderá
+        tratar as seguintes informações:
+    </p>
 
-<ul>
-<li>Nome</li>
-<li>Foto de perfil</li>
-<li>E-mail (quando disponível)</li>
-</ul>
+    <ul>
+        <li>Nome e apelido cadastrados no aplicativo;</li>
+        <li>Endereço de e-mail, quando disponibilizado pelo serviço de login;</li>
+        <li>Foto de perfil;</li>
+        <li>Identificadores técnicos da conta, como o UID do Firebase;</li>
+        <li>Identificador da conta Discord, quando o login pelo Discord é utilizado;</li>
+        <li>Códigos de amizade e informações necessárias às funções sociais;</li>
+        <li>Mensagens enviadas nos chats e informações relacionadas às conversas;</li>
+        <li>Fotos e imagens enviadas à galeria ou utilizadas em outros recursos;</li>
+        <li>Tokens de dispositivos utilizados para o envio de notificações, quando ativadas.</li>
+    </ul>
 
-<p>
-Essas informações são utilizadas apenas para identificação dentro do aplicativo.
-</p>
+    <p>
+        O acesso como visitante também utiliza autenticação anônima
+        do Firebase, que gera um identificador técnico para a sessão.
+    </p>
 
-<h2>2. Chat da comunidade</h2>
+    <h2>2. Como utilizamos os dados</h2>
 
-<p>
-As mensagens enviadas no chat ficam armazenadas no Firebase Firestore para permitir a comunicação entre os usuários.
-</p>
+    <p>As informações são utilizadas para:</p>
 
-<h2>3. Compartilhamento</h2>
+    <ul>
+        <li>Realizar a autenticação e identificar os usuários;</li>
+        <li>Manter perfis, apelidos e fotos de perfil;</li>
+        <li>Permitir conversas, contatos e códigos de amizade;</li>
+        <li>Armazenar e exibir imagens compartilhadas na galeria;</li>
+        <li>Disponibilizar avisos e notificações;</li>
+        <li>Manter o funcionamento e a segurança dos recursos do aplicativo;</li>
+        <li>Administrar funcionalidades da comunidade, como o Hall da Fama.</li>
+    </ul>
 
-<p>
-O Portal Nebuloso não vende nem compartilha dados pessoais com terceiros.
-</p>
+    <h2>3. Serviços de terceiros</h2>
 
-<h2>4. Segurança</h2>
+    <p>
+        Para disponibilizar suas funcionalidades, o Portal Nebuloso
+        utiliza serviços de terceiros, que podem processar ou armazenar
+        informações conforme suas próprias políticas:
+    </p>
 
-<p>
-São utilizadas as tecnologias do Firebase para armazenamento e autenticação dos usuários.
-</p>
+    <ul>
+        <li>
+            <b>Firebase, do Google:</b> utilizado para autenticação,
+            banco de dados e serviços relacionados ao funcionamento do aplicativo.
+        </li>
 
-<h2>5. Exclusão dos dados</h2>
+        <li>
+            <b>Supabase:</b> utilizado em recursos de autenticação
+            complementar e armazenamento de informações e imagens.
+        </li>
 
-<p>
-O usuário pode solicitar a exclusão de seus dados conforme descrito na página de Exclusão de Dados.
-</p>
+        <li>
+            <b>Discord:</b> utilizado no processo de autenticação
+            quando o usuário escolhe entrar com sua conta Discord.
+        </li>
+    </ul>
 
-<p>
-<a href="exclusao-de-dados.html">
-Clique aqui para solicitar a exclusão de dados.
-</a>
-</p>
+    <p>
+        O tratamento realizado por esses serviços também está sujeito
+        às políticas e condições de seus respectivos fornecedores.
+    </p>
 
-<h2>6. Contato</h2>
+    <h2>4. Compartilhamento de informações</h2>
 
-<p>
-Caso tenha dúvidas, entre em contato pelo e-mail informado pelo desenvolvedor.
-</p>
+    <p>
+        O Portal Nebuloso não vende dados pessoais dos usuários.
+        Informações poderão ser processadas pelos serviços de terceiros
+        necessários ao funcionamento do aplicativo, conforme descrito
+        nesta política.
+    </p>
 
-<br>
+    <p>
+        Algumas informações, como apelidos, fotos, mensagens e conteúdos
+        publicados, poderão ficar visíveis para outros usuários de acordo
+        com as funcionalidades utilizadas e as configurações do aplicativo.
+    </p>
 
-<a href="index.html">⬅ Voltar ao Portal</a>
+    <h2>5. Armazenamento e segurança</h2>
+
+    <p>
+        Utilizamos serviços como Firebase e Supabase para armazenar
+        informações necessárias ao funcionamento do Portal Nebuloso.
+        São adotadas medidas técnicas e administrativas para ajudar
+        a proteger esses dados contra acessos não autorizados,
+        alterações ou divulgação indevida.
+    </p>
+
+    <p>
+        Apesar dessas medidas, nenhum serviço digital pode garantir
+        segurança absoluta.
+    </p>
+
+    <h2>6. Notificações</h2>
+
+    <p>
+        Para enviar notificações ao dispositivo, o aplicativo pode
+        armazenar um token técnico associado ao dispositivo do usuário.
+        Esse recurso é utilizado para permitir o recebimento de avisos
+        do Portal Nebuloso.
+    </p>
+
+    <h2>7. Exclusão de dados</h2>
+
+    <p>
+        O usuário pode solicitar a exclusão de sua conta e dos dados
+        associados por meio da página específica de solicitação.
+    </p>
+
+    <p>
+        <a href="exclusao-de-dados.html">
+            Acesse aqui a página de Exclusão de Dados.
+        </a>
+    </p>
+
+    <p>
+        Algumas informações poderão ser mantidas quando houver
+        necessidade legítima, obrigação legal ou motivo de segurança,
+        respeitando a legislação aplicável.
+    </p>
+
+    <h2>8. Privacidade de menores</h2>
+
+    <p>
+        O Portal Nebuloso não solicita intencionalmente informações
+        pessoais de crianças sem a autorização necessária de seus
+        responsáveis. Caso seja identificada uma situação desse tipo,
+        entre em contato conosco.
+    </p>
+
+    <h2>9. Alterações nesta política</h2>
+
+    <p>
+        Esta política poderá ser atualizada para refletir mudanças
+        nas funcionalidades, nos serviços utilizados ou nas exigências
+        legais. A data da última atualização será informada nesta página.
+    </p>
+
+    <h2>10. Contato</h2>
+
+    <p>
+        Para dúvidas, solicitações ou assuntos relacionados à
+        privacidade e aos dados pessoais, entre em contato:
+    </p>
+
+    <p>
+        <b>E-mail:</b>
+        <a href="mailto:suporte.portalnebuloso@gmail.com">
+            suporte.portalnebuloso@gmail.com
+        </a>
+    </p>
+
+    <br>
+
+    <a href="index.html">⬅ Voltar ao Portal</a>
 
 </div>
-
 </div>
 
 </body>
