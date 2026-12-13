@@ -7,11 +7,17 @@
     position: relative;
     z-index: 1;
 
-    background: linear-gradient(
-        145deg,
-        rgba(17, 27, 48, 0.96),
-        rgba(10, 17, 32, 0.96)
-    );
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(226, 190, 112, 0.045),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(17, 27, 48, 0.96),
+            rgba(10, 17, 32, 0.96)
+        );
 
     border: 1px solid rgba(0, 210, 225, 0.20);
     padding: 18px;
@@ -45,6 +51,28 @@
 
     opacity: 0;
     transition: opacity .3s ease;
+}
+
+/* DETALHE NATALINO */
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+
+    width: 65px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(211, 75, 91, .75),
+        rgba(226, 190, 112, .8),
+        rgba(65, 175, 130, .75)
+    );
+
+    opacity: .7;
+    pointer-events: none;
 }
 
 .card:hover {
