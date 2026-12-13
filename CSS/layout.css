@@ -13,6 +13,11 @@
     --pn-text: #eef2ff;
     --pn-muted: #a6aec9;
     --pn-border: rgba(151, 130, 255, .20);
+
+    /* DETALHES NATALINOS */
+    --pn-xmas-red: rgba(211, 75, 91, .75);
+    --pn-xmas-green: rgba(65, 175, 130, .75);
+    --pn-xmas-gold: rgba(226, 190, 112, .8);
 }
 
 body {
@@ -68,7 +73,33 @@ body {
     z-index: 900;
     overflow-y: auto;
 
-    box-shadow: 8px 0 30px rgba(0, 0, 0, .10);
+    box-shadow:
+        8px 0 30px rgba(0, 0, 0, .10),
+        inset -1px 0 0 rgba(255, 255, 255, .015);
+}
+
+/* ACABAMENTO NATALINO DA SIDEBAR */
+
+.pn-sidebar::after {
+    content: "";
+    position: absolute;
+    bottom: 12px;
+    left: 20px;
+    right: 20px;
+
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pn-xmas-red),
+        var(--pn-xmas-gold),
+        var(--pn-xmas-green),
+        transparent
+    );
+
+    opacity: .65;
+    pointer-events: none;
 }
 
 .pn-brand {
@@ -240,6 +271,9 @@ body {
 }
 
 .pn-topbar {
+    position: relative;
+    overflow: hidden;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -260,6 +294,28 @@ body {
     transition:
         border-color .25s ease,
         box-shadow .25s ease;
+}
+
+/* PEQUENO DETALHE NATALINO */
+
+.pn-topbar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 18px;
+
+    width: 76px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--pn-xmas-red),
+        var(--pn-xmas-gold),
+        var(--pn-xmas-green)
+    );
+
+    opacity: .7;
+    pointer-events: none;
 }
 
 .pn-topbar:hover {
@@ -396,6 +452,28 @@ body {
     transition:
         border-color .3s ease,
         box-shadow .3s ease;
+}
+
+/* FAIXA NATALINA DISCRETA */
+
+.pn-welcome::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25px;
+
+    width: 112px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--pn-xmas-red),
+        var(--pn-xmas-gold),
+        var(--pn-xmas-green)
+    );
+
+    opacity: .8;
+    pointer-events: none;
 }
 
 .pn-welcome::after {
@@ -673,6 +751,29 @@ body {
     box-shadow: 0 -12px 35px rgba(0, 0, 0, .24);
 }
 
+/* DETALHE NATALINO NO PAINEL */
+
+.pn-service-menu::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 105px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--pn-xmas-red),
+        var(--pn-xmas-gold),
+        var(--pn-xmas-green)
+    );
+
+    opacity: .75;
+    pointer-events: none;
+}
+
 .pn-service-menu.aberto {
     transform: translateY(0);
 }
@@ -925,6 +1026,29 @@ body {
         box-shadow:
             0 8px 30px rgba(0,0,0,.35),
             inset 0 1px 0 rgba(255, 255, 255, .025);
+    }
+
+    /* DETALHE NATALINO NA BARRA INFERIOR */
+
+    .pn-mobile-nav::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: 82px;
+        height: 2px;
+
+        background: linear-gradient(
+            90deg,
+            var(--pn-xmas-red),
+            var(--pn-xmas-gold),
+            var(--pn-xmas-green)
+        );
+
+        opacity: .7;
+        pointer-events: none;
     }
 
     .pn-mobile-nav button {
