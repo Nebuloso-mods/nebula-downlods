@@ -156,51 +156,27 @@
       text-shadow: 0 3px 18px rgba(0, 0, 0, 0.2);
     }
 
-    .crewcore-hat {
-      position: absolute;
-      top: 23px;
-      right: calc(50% - 43px);
-      width: 32px;
-      height: 24px;
-      transform: rotate(17deg);
-    }
-
-    .crewcore-hat::before {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 1px;
-      width: 0;
-      height: 0;
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-bottom: 21px solid #d95b70;
-      transform: rotate(12deg);
-    }
-
-    .crewcore-hat::after {
-      content: "";
-      position: absolute;
-      left: 1px;
-      bottom: 0;
-      width: 29px;
-      height: 7px;
-      border-radius: 8px;
-      background: #fff4f4;
-      box-shadow: 18px -17px 0 -1px #fff4f4;
-    }
-
     .crewcore-content {
       padding: 23px;
     }
 
     .crewcore-label {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       margin-bottom: 12px;
       color: #e99aa5;
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 1.6px;
+    }
+
+    .crewcore-label::before {
+      content: "❄";
+      color: #dcecf2;
+      font-size: 13px;
+      line-height: 1;
+      opacity: 0.85;
     }
 
     .crewcore-featured {
@@ -606,7 +582,6 @@
           <article class="crewcore-card">
             <div class="crewcore-banner" aria-hidden="true">
               <span class="crewcore-banner-symbol">✦</span>
-              <span class="crewcore-hat"></span>
             </div>
 
             <div class="crewcore-content">
