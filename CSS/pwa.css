@@ -11,7 +11,7 @@
 
     padding: 10px 14px;
 
-    border: 1px solid rgba(0, 210, 225, 0.4);
+    border: 1px solid rgba(0, 210, 225, 0.45);
     border-radius: 10px;
 
     background: linear-gradient(
@@ -25,14 +25,18 @@
     cursor: pointer;
     font-weight: bold;
     font-size: 14px;
+    letter-spacing: 0.15px;
 
-    box-shadow: 0 4px 14px rgba(0, 200, 220, 0.10);
+    box-shadow:
+        0 4px 14px rgba(0, 200, 220, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
 
     transition:
         transform .2s ease,
         background .2s ease,
         border-color .2s ease,
-        box-shadow .2s ease;
+        box-shadow .2s ease,
+        filter .2s ease;
 }
 
 /* ========================================
@@ -42,10 +46,19 @@
 #installBtn:hover {
     transform: translateY(-2px);
 
-    background: #65eaf0;
+    background: linear-gradient(
+        110deg,
+        #35dce5,
+        #65eaf0
+    );
+
     border-color: #65eaf0;
 
-    box-shadow: 0 6px 18px rgba(0, 210, 225, 0.18);
+    box-shadow:
+        0 7px 20px rgba(0, 210, 225, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+
+    filter: brightness(1.03);
 }
 
 /* ========================================
@@ -53,7 +66,10 @@
 ======================================== */
 
 #installBtn:active {
-    transform: scale(.98);
+    transform: translateY(0) scale(.98);
+
+    box-shadow:
+        0 2px 8px rgba(0, 200, 220, 0.12);
 }
 
 /* ========================================
