@@ -1,4 +1,4 @@
-
+```css
 /* ========================================
    LAYOUT PRINCIPAL — PORTAL NEBULOSO
    CENTRAL DE COMANDO
@@ -55,16 +55,12 @@ body {
     height: 100vh;
     padding: 24px 16px;
     box-sizing: border-box;
-
     display: flex;
     flex-direction: column;
-
     background: rgba(7, 10, 28, .96);
     border-right: 1px solid var(--pn-border);
-
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
     z-index: 900;
     overflow-y: auto;
 }
@@ -73,27 +69,18 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 5px 8px 25px;
     margin-bottom: 22px;
-
     border-bottom: 1px solid var(--pn-border);
 }
 
 .pn-brand-icon {
     width: 43px;
     height: 43px;
-
     display: grid;
     place-items: center;
-
     border-radius: 13px;
-    background: linear-gradient(
-        135deg,
-        var(--pn-purple),
-        var(--pn-cyan)
-    );
-
+    background: linear-gradient(135deg, var(--pn-purple), var(--pn-cyan));
     color: #07101c;
     font-size: 24px;
     flex-shrink: 0;
@@ -132,19 +119,14 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 13px 14px;
-
     border: 1px solid transparent;
     border-radius: 12px;
-
     color: var(--pn-muted);
     background: transparent;
-
     font-size: 14px;
     font-weight: 600;
     text-align: left;
-
     cursor: pointer;
     transition: .2s ease;
 }
@@ -152,13 +134,7 @@ body {
 .pn-nav button:hover,
 .pn-nav button.ativo {
     color: white;
-
-    background: linear-gradient(
-        100deg,
-        rgba(149, 103, 255, .20),
-        rgba(0, 217, 232, .09)
-    );
-
+    background: linear-gradient(100deg, rgba(149, 103, 255, .20), rgba(0, 217, 232, .09));
     border-color: var(--pn-border);
 }
 
@@ -175,7 +151,6 @@ body {
 .pn-sidebar-footer {
     margin-top: auto;
     padding: 18px 10px 5px;
-
     color: #828ba8;
     font-size: 11px;
     line-height: 1.7;
@@ -188,10 +163,8 @@ body {
 .pn-main {
     width: calc(100% - 245px);
     min-width: 0;
-
     margin-left: 245px;
     padding: 28px;
-
     box-sizing: border-box;
 }
 
@@ -200,13 +173,10 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-
     margin-bottom: 25px;
     padding: 15px 19px;
-
     border: 1px solid var(--pn-border);
     border-radius: 16px;
-
     background: var(--pn-panel);
 }
 
@@ -226,7 +196,6 @@ body {
     display: flex;
     align-items: center;
     gap: 7px;
-
     color: #8debdc;
     font-size: 12px;
     white-space: nowrap;
@@ -235,7 +204,6 @@ body {
 .pn-status-dot {
     width: 8px;
     height: 8px;
-
     border-radius: 50%;
     background: #40e6a2;
 }
@@ -259,22 +227,16 @@ body {
 .pn-main .pagina {
     display: none;
     width: 100%;
-
     opacity: 0;
     transform: translateY(8px);
-
-    transition:
-        opacity .25s ease,
-        transform .25s ease;
+    transition: opacity .25s ease, transform .25s ease;
 }
 
 .pn-main .pagina.ativa {
     display: block;
     width: 100%;
-
     opacity: 1;
     transform: translateY(0);
-
     animation: pnPaginaEntrada .25s ease;
 }
 
@@ -283,7 +245,6 @@ body {
         opacity: 0;
         transform: translateY(8px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -312,29 +273,17 @@ body {
 .pn-welcome {
     padding: 25px;
     margin-bottom: 22px;
-
     border: 1px solid var(--pn-border);
     border-radius: 20px;
-
-    background:
-        linear-gradient(
-            120deg,
-            rgba(79, 53, 143, .30),
-            rgba(0, 130, 150, .13)
-        ),
-        var(--pn-panel);
+    background: linear-gradient(120deg, rgba(79, 53, 143, .30), rgba(0, 130, 150, .13)), var(--pn-panel);
 }
 
 .pn-welcome-tag {
     display: inline-block;
-
     padding: 6px 11px;
-
     border-radius: 20px;
-
     background: rgba(0, 217, 232, .10);
     color: var(--pn-cyan);
-
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -368,16 +317,12 @@ body {
 .pn-quick-card {
     min-height: 115px;
     padding: 17px 12px;
-
     border: 1px solid var(--pn-border);
     border-radius: 16px;
-
     background: var(--pn-panel);
     color: var(--pn-text);
-
     text-align: left;
     cursor: pointer;
-
     transition: .2s ease;
 }
 
@@ -410,7 +355,6 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-
     margin: 25px 0 14px;
 }
 
@@ -422,13 +366,10 @@ body {
 
 .pn-highlight {
     padding: 19px;
-
     border: 1px solid var(--pn-border);
     border-radius: 16px;
-
     background: var(--pn-panel);
     color: var(--pn-text);
-
     line-height: 1.7;
 }
 
@@ -452,10 +393,8 @@ body {
 
 .pn-menu-backdrop.aberto {
     display: block;
-
     position: fixed;
     inset: 0;
-
     background: rgba(0, 0, 0, .65);
     z-index: 1100;
 }
@@ -465,21 +404,15 @@ body {
 .pn-service-menu {
     position: fixed;
     z-index: 1101;
-
     left: 0;
     right: 0;
     bottom: 0;
-
     padding: 22px 18px 35px;
-
     border: 1px solid var(--pn-border);
     border-radius: 22px 22px 0 0;
-
     background: #10152d;
-
     transform: translateY(110%);
     transition: transform .25s ease;
-
     max-height: 75vh;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -502,43 +435,33 @@ body {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
-
     width: 100%;
     box-sizing: border-box;
-
     padding: 5px;
     margin-bottom: 18px;
-
     border: 1px solid var(--pn-border);
     border-radius: 13px;
-
     background: rgba(0, 0, 0, .18);
 }
 
 .pn-menu-tab {
     min-height: 43px;
     padding: 10px 8px;
-
     border: 1px solid transparent !important;
     border-radius: 9px !important;
-
     background: transparent !important;
     color: var(--pn-muted) !important;
-
     font-size: 13px !important;
     font-weight: bold;
     text-align: center;
-
     cursor: pointer;
     transition: .2s ease;
 }
 
 .pn-menu-tab.ativo {
     color: #06151c !important;
-
     background: var(--pn-cyan) !important;
     border-color: var(--pn-cyan) !important;
-
     box-shadow: 0 0 14px rgba(0, 217, 232, .15);
 }
 
@@ -568,20 +491,15 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     min-width: 0;
     min-height: 78px;
     padding: 9px 5px;
-
     border: 1px solid var(--pn-border);
     border-radius: 13px;
-
     background: rgba(255,255,255,.04);
     color: var(--pn-text);
-
     font-size: 12px;
     text-align: center;
-
     cursor: pointer;
     transition: .2s ease;
 }
@@ -606,13 +524,10 @@ body {
     min-height: 43px;
     padding: 12px;
     margin-top: 18px;
-
     border: 1px solid var(--pn-border);
     border-radius: 12px;
-
     background: rgba(149, 103, 255, .12);
     color: white;
-
     cursor: pointer;
 }
 
@@ -621,7 +536,6 @@ body {
 ======================================== */
 
 @media (max-width: 1000px) {
-
     .pn-main {
         padding: 22px;
     }
@@ -636,7 +550,6 @@ body {
 ======================================== */
 
 @media (max-width: 700px) {
-
     .pn-sidebar {
         display: none;
     }
@@ -644,7 +557,6 @@ body {
     .pn-main {
         width: 100%;
         margin: 0;
-
         padding: 14px 13px 105px;
     }
 
@@ -669,21 +581,18 @@ body {
 
     .pn-mobile-nav {
         position: fixed;
-
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
 
         left: 10px;
         right: 10px;
         bottom: 10px;
 
         z-index: 1000;
-
         padding: 8px 5px;
 
         border: 1px solid var(--pn-border);
         border-radius: 18px;
-
         background: rgba(9, 13, 32, .97);
 
         backdrop-filter: blur(18px);
@@ -698,15 +607,11 @@ body {
         align-items: center;
         justify-content: center;
         gap: 4px;
-
         padding: 7px 2px;
-
         border: 0;
         border-radius: 12px;
-
         background: transparent;
         color: var(--pn-muted);
-
         font-size: 10px;
         cursor: pointer;
     }
@@ -751,7 +656,6 @@ body {
 ======================================== */
 
 @media (max-width: 420px) {
-
     .pn-main {
         padding-left: 10px;
         padding-right: 10px;
@@ -795,7 +699,6 @@ body {
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
     .pn-main .pagina,
     .pn-service-menu,
     .pn-nav button,
@@ -807,3 +710,4 @@ body {
         transition: none !important;
     }
 }
+```
