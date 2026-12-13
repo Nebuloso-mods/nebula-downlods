@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1308,15 +1309,56 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
-<!-- SERVICE WORKER -->
+<!-- SERVICE WORKER — ATUALIZAÇÃO AUTOMÁTICA -->
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
+    const jaTinhaControlador = !!navigator.serviceWorker.controller;
+    let recarregamentoRealizado = false;
+
+    /*
+     * Detecta quando uma nova versão do Service Worker
+     * assume o controle da página.
+     */
+    if (jaTinhaControlador) {
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (recarregamentoRealizado) return;
+
+        recarregamentoRealizado = true;
+
+        console.log(
+          "[Nebuloso] Nova versão ativada. Atualizando página..."
+        );
+
+        window.location.reload();
+      });
+    }
+
     try {
-      const registro = await navigator.serviceWorker.register("./sw.js");
-      console.log("Service Worker registrado:", registro.scope);
+      const registro = await navigator.serviceWorker.register("./sw.js", {
+        updateViaCache: "none"
+      });
+
+      console.log(
+        "[Nebuloso] Service Worker registrado:",
+        registro.scope
+      );
+
+      /*
+       * Verifica imediatamente se existe uma versão
+       * mais recente do Service Worker.
+       */
+      await registro.update();
+
+      console.log(
+        "[Nebuloso] Verificação automática concluída."
+      );
+
     } catch (erro) {
-      console.error("Falha ao registrar Service Worker:", erro);
+      console.error(
+        "[Nebuloso] Não foi possível verificar atualizações:",
+        erro
+      );
     }
   });
 }
