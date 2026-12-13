@@ -451,3 +451,19 @@
         transition: none !important;
     }
 }
+
+/* ========================================
+   NEVE SOBRE A TELA DE LOGIN ❄️
+======================================== */
+
+#pnSnow {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    z-index: 100000 !important;
+
+    pointer-events: none !important;
+}
