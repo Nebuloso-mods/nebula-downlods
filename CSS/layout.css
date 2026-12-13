@@ -1,3 +1,4 @@
+
 /* ========================================
    LAYOUT PRINCIPAL — PORTAL NEBULOSO
    CENTRAL DE COMANDO
@@ -66,6 +67,8 @@ body {
 
     z-index: 900;
     overflow-y: auto;
+
+    box-shadow: 8px 0 30px rgba(0, 0, 0, .10);
 }
 
 .pn-brand {
@@ -96,6 +99,22 @@ body {
     color: #07101c;
     font-size: 24px;
     flex-shrink: 0;
+
+    box-shadow:
+        0 5px 16px rgba(149, 103, 255, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .25);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.pn-brand:hover .pn-brand-icon {
+    transform: rotate(-5deg) scale(1.04);
+
+    box-shadow:
+        0 7px 20px rgba(0, 217, 232, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .3);
 }
 
 .pn-brand-name {
@@ -127,6 +146,8 @@ body {
 }
 
 .pn-nav button {
+    position: relative;
+
     width: 100%;
     display: flex;
     align-items: center;
@@ -145,10 +166,24 @@ body {
     text-align: left;
 
     cursor: pointer;
-    transition: .2s ease;
+
+    transition:
+        color .25s ease,
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
 }
 
-.pn-nav button:hover,
+.pn-nav button:hover {
+    color: white;
+
+    background: rgba(149, 103, 255, .09);
+    border-color: rgba(151, 130, 255, .14);
+
+    transform: translateX(3px);
+}
+
 .pn-nav button.ativo {
     color: white;
 
@@ -159,16 +194,26 @@ body {
     );
 
     border-color: var(--pn-border);
+
+    box-shadow:
+        inset 3px 0 var(--pn-cyan),
+        0 4px 14px rgba(0, 0, 0, .10);
 }
 
-.pn-nav button.ativo {
-    box-shadow: inset 3px 0 var(--pn-cyan);
+.pn-nav button.ativo:hover {
+    transform: translateX(2px);
 }
 
 .pn-nav-icon {
     width: 22px;
     text-align: center;
     font-size: 18px;
+
+    transition: transform .25s ease;
+}
+
+.pn-nav button:hover .pn-nav-icon {
+    transform: scale(1.1);
 }
 
 .pn-sidebar-footer {
@@ -207,6 +252,22 @@ body {
     border-radius: 16px;
 
     background: var(--pn-panel);
+
+    box-shadow:
+        0 6px 22px rgba(0, 0, 0, .12),
+        inset 0 1px 0 rgba(255, 255, 255, .025);
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.pn-topbar:hover {
+    border-color: rgba(151, 130, 255, .32);
+
+    box-shadow:
+        0 8px 26px rgba(0, 0, 0, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .035);
 }
 
 .pn-topbar-title {
@@ -237,6 +298,8 @@ body {
 
     border-radius: 50%;
     background: #40e6a2;
+
+    box-shadow: 0 0 8px rgba(64, 230, 162, .25);
 }
 
 /* ========================================
@@ -274,13 +337,13 @@ body {
     opacity: 1;
     transform: translateY(0);
 
-    animation: pnPaginaEntrada .25s ease;
+    animation: pnPaginaEntrada .3s cubic-bezier(.2, .7, .2, 1);
 }
 
 @keyframes pnPaginaEntrada {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(9px);
     }
 
     to {
@@ -309,6 +372,9 @@ body {
 ======================================== */
 
 .pn-welcome {
+    position: relative;
+    overflow: hidden;
+
     padding: 25px;
     margin-bottom: 22px;
 
@@ -322,6 +388,40 @@ body {
             rgba(0, 130, 150, .13)
         ),
         var(--pn-panel);
+
+    box-shadow:
+        0 9px 28px rgba(0, 0, 0, .13),
+        inset 0 1px 0 rgba(255, 255, 255, .035);
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.pn-welcome::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 180px;
+    height: 180px;
+
+    background: radial-gradient(
+        circle,
+        rgba(0, 217, 232, .07),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.pn-welcome:hover {
+    border-color: rgba(151, 130, 255, .34);
+
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, .17),
+        inset 0 1px 0 rgba(255, 255, 255, .04);
 }
 
 .pn-welcome-tag {
@@ -337,6 +437,8 @@ body {
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;
+
+    border: 1px solid rgba(0, 217, 232, .12);
 }
 
 .pn-welcome h1 {
@@ -365,6 +467,9 @@ body {
 }
 
 .pn-quick-card {
+    position: relative;
+    overflow: hidden;
+
     min-height: 115px;
     padding: 17px 12px;
 
@@ -377,27 +482,81 @@ body {
     text-align: left;
     cursor: pointer;
 
-    transition: .2s ease;
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .02);
+
+    transition:
+        transform .28s cubic-bezier(.2, .7, .2, 1),
+        border-color .28s ease,
+        background .28s ease,
+        box-shadow .28s ease;
+}
+
+.pn-quick-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        rgba(149, 103, 255, .08),
+        transparent 65%,
+        rgba(0, 217, 232, .07)
+    );
+
+    opacity: 0;
+    transition: opacity .28s ease;
+
+    pointer-events: none;
 }
 
 .pn-quick-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(0, 217, 232, .55);
+    transform: translateY(-4px);
+
+    border-color: rgba(0, 217, 232, .45);
     background: var(--pn-panel-light);
+
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, .18),
+        0 3px 12px rgba(0, 217, 232, .05);
+}
+
+.pn-quick-card:hover::before {
+    opacity: 1;
+}
+
+.pn-quick-card:active {
+    transform: translateY(-1px) scale(.99);
 }
 
 .pn-quick-icon {
+    position: relative;
+    z-index: 1;
+
     display: block;
     font-size: 27px;
     margin-bottom: 12px;
+
+    transition: transform .25s ease;
+}
+
+.pn-quick-card:hover .pn-quick-icon {
+    transform: translateY(-2px) scale(1.07);
 }
 
 .pn-quick-card strong {
+    position: relative;
+    z-index: 1;
+
     display: block;
     font-size: 13px;
 }
 
 .pn-quick-card small {
+    position: relative;
+    z-index: 1;
+
     display: block;
     color: var(--pn-muted);
     font-size: 11px;
@@ -429,6 +588,22 @@ body {
     color: var(--pn-text);
 
     line-height: 1.7;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .02);
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.pn-highlight:hover {
+    border-color: rgba(151, 130, 255, .32);
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, .14),
+        inset 0 1px 0 rgba(255, 255, 255, .025);
 }
 
 .pn-highlight p {
@@ -457,6 +632,18 @@ body {
 
     background: rgba(0, 0, 0, .65);
     z-index: 1100;
+
+    animation: pnBackdropEntrada .22s ease;
+}
+
+@keyframes pnBackdropEntrada {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 /* PAINEL DO MENU */
@@ -477,11 +664,13 @@ body {
     background: #10152d;
 
     transform: translateY(110%);
-    transition: transform .25s ease;
+    transition: transform .32s cubic-bezier(.2, .7, .2, 1);
 
     max-height: 75vh;
     overflow-y: auto;
     overscroll-behavior: contain;
+
+    box-shadow: 0 -12px 35px rgba(0, 0, 0, .24);
 }
 
 .pn-service-menu.aberto {
@@ -529,7 +718,17 @@ body {
     text-align: center;
 
     cursor: pointer;
-    transition: .2s ease;
+
+    transition:
+        color .22s ease,
+        background .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease;
+}
+
+.pn-menu-tab:hover {
+    color: white !important;
+    background: rgba(149, 103, 255, .09) !important;
 }
 
 .pn-menu-tab.ativo {
@@ -538,7 +737,9 @@ body {
     background: var(--pn-cyan) !important;
     border-color: var(--pn-cyan) !important;
 
-    box-shadow: 0 0 14px rgba(0, 217, 232, .15);
+    box-shadow:
+        0 3px 12px rgba(0, 217, 232, .13),
+        inset 0 1px 0 rgba(255, 255, 255, .22);
 }
 
 /* CONTEÚDO DAS ABAS */
@@ -582,18 +783,37 @@ body {
     text-align: center;
 
     cursor: pointer;
-    transition: .2s ease;
+
+    transition:
+        transform .22s ease,
+        border-color .22s ease,
+        background .22s ease,
+        box-shadow .22s ease;
 }
 
 .pn-service-menu .pn-service-grid button:hover {
+    transform: translateY(-2px);
+
     border-color: rgba(0, 217, 232, .55);
     background: rgba(0, 217, 232, .09);
+
+    box-shadow: 0 5px 14px rgba(0, 217, 232, .06);
+}
+
+.pn-service-menu .pn-service-grid button:active {
+    transform: scale(.98);
 }
 
 .pn-service-menu .pn-service-grid button span {
     display: block;
     font-size: 23px;
     margin-bottom: 7px;
+
+    transition: transform .22s ease;
+}
+
+.pn-service-menu .pn-service-grid button:hover span {
+    transform: translateY(-2px);
 }
 
 /* ========================================
@@ -613,6 +833,20 @@ body {
     color: white;
 
     cursor: pointer;
+
+    transition:
+        background .22s ease,
+        border-color .22s ease,
+        transform .22s ease;
+}
+
+.pn-menu-close:hover {
+    background: rgba(149, 103, 255, .20);
+    border-color: rgba(149, 103, 255, .38);
+}
+
+.pn-menu-close:active {
+    transform: scale(.99);
 }
 
 /* ========================================
@@ -670,7 +904,7 @@ body {
         position: fixed;
 
         display: grid;
-     grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
 
         left: 10px;
         right: 10px;
@@ -688,7 +922,9 @@ body {
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
 
-        box-shadow: 0 8px 30px rgba(0,0,0,.35);
+        box-shadow:
+            0 8px 30px rgba(0,0,0,.35),
+            inset 0 1px 0 rgba(255, 255, 255, .025);
     }
 
     .pn-mobile-nav button {
@@ -708,15 +944,35 @@ body {
 
         font-size: 10px;
         cursor: pointer;
+
+        transition:
+            color .22s ease,
+            background .22s ease,
+            transform .22s ease;
     }
 
     .pn-mobile-nav button span {
         font-size: 21px;
+
+        transition: transform .22s ease;
+    }
+
+    .pn-mobile-nav button:hover {
+        color: white;
+        background: rgba(149, 103, 255, .08);
     }
 
     .pn-mobile-nav button.ativo {
         color: var(--pn-cyan);
         background: rgba(0, 217, 232, .09);
+    }
+
+    .pn-mobile-nav button.ativo span {
+        transform: translateY(-1px);
+    }
+
+    .pn-mobile-nav button:active {
+        transform: scale(.96);
     }
 
     /* INÍCIO */
@@ -801,7 +1057,11 @@ body {
     .pn-quick-card,
     .pn-mobile-nav button,
     .pn-menu-tab,
-    .pn-service-grid button {
+    .pn-service-grid button,
+    .pn-brand-icon,
+    .pn-topbar,
+    .pn-welcome,
+    .pn-highlight {
         animation: none !important;
         transition: none !important;
     }
