@@ -127,33 +127,85 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      isolation: isolate;
       background: linear-gradient(115deg, #6b1d2a 0%, #35131f 58%, #101018 100%);
     }
 
+    /* Pequenos pontos de luz integrados ao fundo */
     .crewcore-banner::before,
     .crewcore-banner::after {
-      content: "✦";
+      content: "";
       position: absolute;
-      color: rgba(255, 255, 255, 0.22);
-      font-size: 25px;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
     }
 
     .crewcore-banner::before {
-      top: 28px;
-      left: 13%;
+      background-image:
+        radial-gradient(circle, rgba(255, 224, 230, 0.72) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.48) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(255, 190, 203, 0.58) 0 1.2px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.35) 0 1px, transparent 1.8px);
+      background-size: 113px 91px, 157px 127px, 191px 143px, 223px 167px;
+      background-position: 13px 17px, 61px 42px, 97px 11px, 29px 83px;
+      opacity: 0.52;
+      animation: crewcoreParticles 8s ease-in-out infinite alternate;
     }
 
     .crewcore-banner::after {
-      right: 16%;
-      bottom: 24px;
-      font-size: 18px;
+      background:
+        radial-gradient(ellipse at center, rgba(255, 130, 153, 0.13), transparent 48%),
+        linear-gradient(90deg, transparent, rgba(255, 220, 228, 0.035), transparent);
+      opacity: 0.9;
+      animation: crewcoreAmbient 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes crewcoreParticles {
+      from { opacity: 0.28; transform: translate3d(0, 0, 0); }
+      to { opacity: 0.62; transform: translate3d(0, -4px, 0); }
+    }
+
+    @keyframes crewcoreAmbient {
+      from { opacity: 0.55; }
+      to { opacity: 1; }
     }
 
     .crewcore-banner-symbol {
-      color: rgba(255, 255, 255, 0.92);
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      color: rgba(255, 255, 255, 0.96);
       font-size: 62px;
       font-weight: 300;
-      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.2);
+      line-height: 1;
+      transform-origin: center;
+      text-shadow:
+        0 0 8px rgba(255, 232, 237, 0.55),
+        0 0 20px rgba(255, 153, 174, 0.48),
+        0 3px 18px rgba(0, 0, 0, 0.2);
+      animation: crewcoreStarGlow 4.2s ease-in-out infinite;
+      will-change: transform, filter, text-shadow;
+    }
+
+    @keyframes crewcoreStarGlow {
+      0%, 100% {
+        transform: scale(0.96) rotate(-2deg);
+        filter: brightness(0.92);
+        text-shadow:
+          0 0 7px rgba(255, 232, 237, 0.42),
+          0 0 16px rgba(255, 153, 174, 0.34),
+          0 3px 18px rgba(0, 0, 0, 0.2);
+      }
+      50% {
+        transform: scale(1.06) rotate(2deg);
+        filter: brightness(1.16);
+        text-shadow:
+          0 0 10px rgba(255, 255, 255, 0.82),
+          0 0 25px rgba(255, 177, 193, 0.72),
+          0 0 42px rgba(217, 91, 112, 0.42),
+          0 3px 18px rgba(0, 0, 0, 0.2);
+      }
     }
 
     .crewcore-content {
@@ -333,6 +385,16 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      #pnSnow {
+        display: none;
+      }
+
+      .crewcore-banner::before,
+      .crewcore-banner::after,
+      .crewcore-banner-symbol {
+        animation: none;
+      }
+
       .crewcore-button {
         transition: none;
       }
