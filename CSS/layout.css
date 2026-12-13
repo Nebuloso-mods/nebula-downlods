@@ -670,7 +670,7 @@ body {
         position: fixed;
 
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+     grid-template-columns: repeat(3, minmax(0, 1fr));
 
         left: 10px;
         right: 10px;
