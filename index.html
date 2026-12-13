@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -21,7 +22,10 @@
 
   <!-- ESTILOS PERSONALIZADOS -->
   <style>
-    /* Neve discreta sobre todo o site */
+    /* ========================================
+       NEVE DISCRETA SOBRE TODO O SITE
+    ======================================== */
+
     #pnSnow {
       position: fixed;
       inset: 0;
@@ -57,7 +61,10 @@
       }
     }
 
-    /* APRESENTAÇÃO DA PÁGINA INICIAL */
+    /* ========================================
+       APRESENTAÇÃO DA PÁGINA INICIAL
+    ======================================== */
+
     .pn-home-intro {
       position: relative;
       overflow: hidden;
@@ -95,7 +102,10 @@
       line-height: 1.8;
     }
 
-    /* CARDS DE NAVEGAÇÃO */
+    /* ========================================
+       CARDS DE NAVEGAÇÃO
+    ======================================== */
+
     .pn-discovery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -166,7 +176,10 @@
       transform: translateX(3px);
     }
 
-    /* DESTAQUE DO APLICATIVO */
+    /* ========================================
+       DESTAQUE DO APLICATIVO
+    ======================================== */
+
     .pn-home-app {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -239,7 +252,10 @@
       transform: translateY(-1px);
     }
 
-    /* RODAPÉ DA PÁGINA INICIAL */
+    /* ========================================
+       RODAPÉ DA PÁGINA INICIAL
+    ======================================== */
+
     .pn-home-footer {
       display: flex;
       align-items: center;
@@ -257,7 +273,10 @@
       letter-spacing: 1px;
     }
 
-    /* Tela Mods */
+    /* ========================================
+       TELA MODS
+    ======================================== */
+
     #mods.pagina {
       width: 100%;
     }
@@ -550,6 +569,76 @@
       letter-spacing: 1.7px;
     }
 
+    /* ========================================
+       DETALHES NATALINOS — PORTAL NEBULOSO
+    ======================================== */
+
+    /* Pequeno detalhe decorativo no topo */
+    .pn-topbar {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pn-topbar::before {
+      content: "✧  ❄  ✧";
+      position: absolute;
+      right: 18px;
+      bottom: 9px;
+      color: rgba(226, 190, 112, 0.65);
+      font-size: 11px;
+      letter-spacing: 5px;
+      pointer-events: none;
+    }
+
+    /* Símbolo natalino na saudação */
+    .pn-welcome-tag::after {
+      content: "  ❄";
+      color: #e2be70;
+      font-size: 13px;
+    }
+
+    /* Cantinhos decorativos nos cards de navegação */
+    .pn-discovery-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 42px;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        rgba(211, 75, 91, 0.7),
+        rgba(226, 190, 112, 0.8),
+        rgba(65, 175, 130, 0.7)
+      );
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    /* Divisor natalino da apresentação */
+    .pn-home-intro {
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(
+        90deg,
+        rgba(211, 75, 91, 0.65),
+        rgba(226, 190, 112, 0.7),
+        rgba(65, 175, 130, 0.65)
+      ) 1;
+    }
+
+    /* Mensagem de Boas Festas no rodapé */
+    .pn-home-footer::after {
+      content: "Boas Festas ✦";
+      color: rgba(226, 190, 112, 0.8);
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    /* ========================================
+       RESPONSIVIDADE
+    ======================================== */
+
     @media (max-width: 700px) {
       .pn-discovery-grid {
         grid-template-columns: 1fr;
@@ -608,7 +697,20 @@
         flex-direction: column;
         align-items: flex-start;
       }
+
+      .pn-topbar::before {
+        right: 12px;
+        font-size: 9px;
+      }
+
+      .pn-home-footer::after {
+        align-self: flex-start;
+      }
     }
+
+    /* ========================================
+       ACESSIBILIDADE
+    ======================================== */
 
     @media (prefers-reduced-motion: reduce) {
       #pnSnow {
@@ -632,13 +734,20 @@
       .pn-home-app-button:hover {
         transform: none;
       }
+
+      .pn-discovery-card::after {
+        transition: none;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<!-- EFEITO DE NEVE GLOBAL -->
+<!-- ========================================
+     EFEITO DE NEVE GLOBAL
+======================================== -->
+
 <div id="pnSnow" aria-hidden="true">
   <span style="--snow-left:4%;--snow-size:10px;--snow-opacity:.48;--snow-duration:17s;--snow-delay:-8s;">❄</span>
   <span style="--snow-left:9%;--snow-size:7px;--snow-opacity:.35;--snow-duration:21s;--snow-delay:-14s;">•</span>
@@ -658,7 +767,10 @@
   <span style="--snow-left:95%;--snow-size:10px;--snow-opacity:.44;--snow-duration:21s;--snow-delay:-7s;">❄</span>
 </div>
 
-<!-- CARREGAMENTO -->
+<!-- ========================================
+     CARREGAMENTO
+======================================== -->
+
 <div id="loader">
   <div class="loader-box">
     <div class="loader-circle">⚡</div>
@@ -674,7 +786,10 @@
   </div>
 </div>
 
-<!-- LOGIN -->
+<!-- ========================================
+     LOGIN
+======================================== -->
+
 <div id="loginScreen" style="display:none;">
   <div class="login-card">
     <img src="Assets/imagens/Banner.png" class="login-banner" alt="Portal Nebuloso">
@@ -699,7 +814,10 @@
   </div>
 </div>
 
-<!-- APLICATIVO -->
+<!-- ========================================
+     APLICATIVO / PORTAL
+======================================== -->
+
 <div class="container hidden" id="site">
   <div class="pn-app">
 
@@ -742,7 +860,10 @@
       </div>
     </aside>
 
-    <!-- CONTEÚDO PRINCIPAL -->
+    <!-- ========================================
+         CONTEÚDO PRINCIPAL
+    ======================================== -->
+
     <main class="pn-main">
       <header class="pn-topbar">
         <div>
@@ -755,7 +876,10 @@
         </div>
       </header>
 
-      <!-- INÍCIO -->
+      <!-- ========================================
+           INÍCIO
+      ======================================== -->
+
       <section id="inicio" class="pagina ativa">
 
         <!-- BOAS-VINDAS -->
@@ -841,7 +965,10 @@
 
       </section>
 
-      <!-- MODS -->
+      <!-- ========================================
+           MODS
+      ======================================== -->
+
       <section id="mods" class="pagina">
         <div class="mods-screen">
           <header class="mods-screen-header">
@@ -908,7 +1035,10 @@
         </div>
       </section>
 
-      <!-- APLICATIVO -->
+      <!-- ========================================
+           APLICATIVO
+      ======================================== -->
+
       <section id="aplicativo" class="pagina">
         <div class="hero">
           <div style="font-size:65px;margin-bottom:10px;">📱</div>
@@ -1031,7 +1161,10 @@
         </div>
       </section>
 
-      <!-- DISCORD -->
+      <!-- ========================================
+           DISCORD
+      ======================================== -->
+
       <section id="discord" class="pagina">
         <div class="hero">
           <h1>🎮 Discord Oficial</h1>
@@ -1070,7 +1203,10 @@
         </div>
       </section>
 
-      <!-- FEEDBACK -->
+      <!-- ========================================
+           FEEDBACK
+      ======================================== -->
+
       <section id="feedback" class="pagina">
         <div class="hero">
           <h1>💬 Feedback</h1>
@@ -1119,7 +1255,10 @@
     </main>
   </div>
 
-  <!-- NAVEGAÇÃO INFERIOR MOBILE -->
+  <!-- ========================================
+       NAVEGAÇÃO INFERIOR MOBILE
+  ======================================== -->
+
   <nav class="pn-mobile-nav">
     <button class="ativo" data-page="inicio" onclick="mostrar(event,'inicio')">
       <span>🏠</span>
@@ -1135,7 +1274,10 @@
     </button>
   </nav>
 
-  <!-- MENU DE SERVIÇOS MOBILE -->
+  <!-- ========================================
+       MENU DE SERVIÇOS MOBILE
+  ======================================== -->
+
   <div id="pnMenuBackdrop" class="pn-menu-backdrop" onclick="fecharMenuServicos()"></div>
   <div id="pnServiceMenu" class="pn-service-menu">
     <h3>🌌 Menu do Portal</h3>
@@ -1219,7 +1361,10 @@
   </div>
 </div>
 
-<!-- NAVEGAÇÃO -->
+<!-- ========================================
+     NAVEGAÇÃO
+======================================== -->
+
 <script>
 function fecharMenuServicos() {
   const menu = document.getElementById("pnServiceMenu");
@@ -1308,7 +1453,10 @@ function mostrar(event, id) {
 }
 </script>
 
-<!-- FIREBASE, ADMINISTRAÇÃO E AUTENTICAÇÃO -->
+<!-- ========================================
+     FIREBASE, ADMINISTRAÇÃO E AUTENTICAÇÃO
+======================================== -->
+
 <script type="module">
 import { auth, db } from "./firebase-config.js";
 import { configurarAdmin } from "./admin.js";
@@ -1322,6 +1470,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ================= TELAS ================= */
+
 function mostrarSite() {
   const login = document.getElementById("loginScreen");
   const site = document.getElementById("site");
@@ -1363,6 +1512,7 @@ function mostrarLogin() {
 }
 
 /* ================= ADMIN ================= */
+
 configurarAdmin({
   auth,
   db,
@@ -1375,6 +1525,7 @@ configurarAdmin({
 });
 
 /* ================= AUTENTICAÇÃO ================= */
+
 configurarAuth({
   auth,
   db,
@@ -1383,12 +1534,16 @@ configurarAuth({
 });
 </script>
 
-<!-- MENU DO PERFIL E INSTALAÇÃO -->
+<!-- ========================================
+     MENU DO PERFIL E INSTALAÇÃO
+======================================== -->
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const instalar = document.getElementById("installBtn");
 
   /* ===== INSTALAÇÃO DO APLICATIVO PWA ===== */
+
   let eventoInstalacao = null;
 
   window.addEventListener("beforeinstallprompt", (event) => {
@@ -1433,7 +1588,10 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
-<!-- SERVICE WORKER — ATUALIZAÇÃO AUTOMÁTICA -->
+<!-- ========================================
+     SERVICE WORKER — ATUALIZAÇÃO AUTOMÁTICA
+======================================== -->
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
@@ -1444,6 +1602,7 @@ if ("serviceWorker" in navigator) {
      * Detecta quando uma nova versão do Service Worker
      * assume o controle da página.
      */
+
     if (jaTinhaControlador) {
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (recarregamentoRealizado) return;
@@ -1472,6 +1631,7 @@ if ("serviceWorker" in navigator) {
        * Verifica imediatamente se existe uma versão
        * mais recente do Service Worker.
        */
+
       await registro.update();
 
       console.log(
