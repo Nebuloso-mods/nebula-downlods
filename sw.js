@@ -1,7 +1,7 @@
 
 /* ⚡ PORTAL NEBULOSO — SERVICE WORKER */
 
-const CACHE_NAME = "portal-nebuloso-v4";
+const CACHE_NAME = "portal-nebuloso-v5";
 
 const FILES_TO_CACHE = [
   "./",
@@ -9,7 +9,6 @@ const FILES_TO_CACHE = [
   "./manifest.json",
 
   "./CSS/base.css",
-  "./CSS/chat.css",
   "./CSS/components.css",
   "./CSS/layout.css",
   "./CSS/loader.css",
@@ -32,19 +31,16 @@ self.addEventListener("install", event => {
     await Promise.allSettled(
       FILES_TO_CACHE.map(async caminho => {
         try {
-          const resposta = await fetch(caminho);
+          const resposta = await fetch(caminho, {
+            cache: "no-cache"
+          });
 
           if (resposta.ok) {
             await cache.put(caminho, resposta);
-          } else {
-            console.warn(
-              "[Nebuloso] Arquivo não encontrado:",
-              caminho
-            );
           }
         } catch (erro) {
           console.warn(
-            "[Nebuloso] Falha ao carregar:",
+            "[Nebuloso] Não foi possível salvar:",
             caminho
           );
         }
@@ -85,21 +81,36 @@ self.addEventListener("fetch", event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const respostaCache = await cache.match(request);
-
-    if (respostaCache) {
-      return respostaCache;
-    }
 
     try {
-      const respostaRede = await fetch(request);
+      /* Tenta buscar sempre a versão mais recente */
+      const requestAtualizada = new Request(request, {
+        cache: "no-cache"
+      });
+
+      const respostaRede = await fetch(requestAtualizada);
 
       if (respostaRede.ok) {
-        await cache.put(request, respostaRede.clone());
+        try {
+          await cache.put(request, respostaRede.clone());
+        } catch (erroCache) {
+          console.warn(
+            "[Nebuloso] Não foi possível atualizar o cache:",
+            request.url
+          );
+        }
       }
 
       return respostaRede;
+
     } catch (erro) {
+      /* Sem internet, utiliza a versão salva */
+      const respostaCache = await cache.match(request);
+
+      if (respostaCache) {
+        return respostaCache;
+      }
+
       if (request.mode === "navigate") {
         const pagina = await cache.match("./index.html");
 
