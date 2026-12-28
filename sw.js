@@ -1,7 +1,7 @@
 
 /* ⚡ PORTAL NEBULOSO — SERVICE WORKER */
 
-const CACHE_NAME = "portal-nebuloso-v5";
+const CACHE_NAME = "portal-nebuloso-v6";
 
 const FILES_TO_CACHE = [
   "./",
@@ -15,6 +15,8 @@ const FILES_TO_CACHE = [
   "./CSS/login.css",
   "./CSS/profile.css",
   "./CSS/pwa.css",
+  "./CSS/effects.css",
+  "./CSS/pages.css",
 
   "./Assets/imagens/Banner.png",
 
@@ -83,7 +85,6 @@ self.addEventListener("fetch", event => {
     const cache = await caches.open(CACHE_NAME);
 
     try {
-      /* Tenta buscar sempre a versão mais recente */
       const requestAtualizada = new Request(request, {
         cache: "no-cache"
       });
@@ -104,7 +105,6 @@ self.addEventListener("fetch", event => {
       return respostaRede;
 
     } catch (erro) {
-      /* Sem internet, utiliza a versão salva */
       const respostaCache = await cache.match(request);
 
       if (respostaCache) {
