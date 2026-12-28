@@ -1,0 +1,188 @@
+
+/* ========================================
+   PORTAL NEBULOSO
+   RÉVEILLON 2027 — EFEITOS
+======================================== */
+
+:root {
+    --pn-gold: #e8c779;
+    --pn-gold-light: #fff0bd;
+    --pn-gold-soft: rgba(232, 199, 121, 0.13);
+    --pn-gold-border: rgba(232, 199, 121, 0.23);
+}
+
+/* ========================================
+   PARTÍCULAS DOURADAS
+======================================== */
+
+#pnSnow {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    contain: strict;
+}
+
+#pnSnow span {
+    position: absolute;
+    top: -24px;
+    left: var(--snow-left);
+    color: var(--pn-gold-light);
+    font-size: var(--snow-size);
+    line-height: 1;
+    opacity: var(--snow-opacity);
+    animation: pnSnowFall var(--snow-duration) linear var(--snow-delay) infinite;
+    will-change: transform;
+    text-shadow: 0 0 8px rgba(232, 199, 121, 0.45);
+}
+
+@keyframes pnSnowFall {
+    0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(22px, 52vh, 0) rotate(150deg);
+    }
+
+    100% {
+        transform: translate3d(-12px, 110vh, 0) rotate(300deg);
+    }
+}
+
+/* ========================================
+   BRILHO AMBIENTE
+======================================== */
+
+body {
+    background-image:
+        radial-gradient(
+            ellipse at 85% 5%,
+            rgba(149, 103, 255, 0.09),
+            transparent 38%
+        );
+}
+
+.pn-topbar {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(232, 199, 121, 0.18);
+}
+
+.pn-topbar::before {
+    content: "✦  ✧  2027  ✧  ✦";
+    position: absolute;
+    right: 18px;
+    bottom: 9px;
+    color: rgba(232, 199, 121, 0.75);
+    font-size: 10px;
+    letter-spacing: 3px;
+    pointer-events: none;
+    animation: pnGoldGlow 4s ease-in-out infinite;
+}
+
+@keyframes pnGoldGlow {
+    0%, 100% {
+        opacity: 0.55;
+        filter: brightness(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        filter: brightness(1.3);
+    }
+}
+
+/* ========================================
+   ANIMAÇÕES DO CREWCORE
+======================================== */
+
+.crewcore-banner::before {
+    background-image:
+        radial-gradient(circle, rgba(255, 240, 189, 0.8) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.48) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(232, 199, 121, 0.65) 0 1.2px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.35) 0 1px, transparent 1.8px);
+    background-size: 113px 91px, 157px 127px, 191px 143px, 223px 167px;
+    background-position: 13px 17px, 61px 42px, 97px 11px, 29px 83px;
+    opacity: 0.52;
+    animation: crewcoreParticles 8s ease-in-out infinite alternate;
+}
+
+.crewcore-banner::after {
+    background:
+        radial-gradient(ellipse at center, rgba(232, 199, 121, 0.16), transparent 48%),
+        linear-gradient(90deg, transparent, rgba(255, 240, 189, 0.05), transparent);
+    opacity: 0.9;
+    animation: crewcoreAmbient 6s ease-in-out infinite alternate;
+}
+
+@keyframes crewcoreParticles {
+    from {
+        opacity: 0.28;
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        opacity: 0.62;
+        transform: translate3d(0, -4px, 0);
+    }
+}
+
+@keyframes crewcoreAmbient {
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.crewcore-banner-symbol {
+    animation: crewcoreStarGlow 4.2s ease-in-out infinite;
+    will-change: transform, filter, text-shadow;
+}
+
+@keyframes crewcoreStarGlow {
+    0%, 100% {
+        transform: scale(0.96) rotate(-2deg);
+        filter: brightness(0.92);
+    }
+
+    50% {
+        transform: scale(1.06) rotate(2deg);
+        filter: brightness(1.16);
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    #pnSnow {
+        display: none;
+    }
+
+    .crewcore-banner::before,
+    .crewcore-banner::after,
+    .crewcore-banner-symbol,
+    .pn-topbar::before {
+        animation: none;
+    }
+
+    .crewcore-button,
+    .pn-discovery-card,
+    .pn-home-app-button {
+        transition: none;
+    }
+
+    .crewcore-button:hover,
+    .pn-discovery-card:hover,
+    .pn-home-app-button:hover {
+        transform: none;
+    }
+}
