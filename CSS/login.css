@@ -30,8 +30,7 @@ RÉVEILLON 2027 ✨
 }
 
 /* ========================================
-FOGUETES E EXPLOSÕES
-RÉVEILLON 2027 🎆
+FOGOS REALISTAS — RÉVEILLON 2027 🎆
 ======================================== */
 
 .pn-fireworks {
@@ -46,8 +45,8 @@ RÉVEILLON 2027 🎆
     position: absolute;
     bottom: -15px;
 
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
 
     border-radius: 50%;
     background: #fff4cc;
@@ -58,10 +57,10 @@ RÉVEILLON 2027 🎆
         0 0 6px 2px #ffe5a3,
         0 0 14px 4px rgba(232, 199, 121, .7);
 
-    animation: pnRocket 4.8s ease-out infinite;
+    animation: pnRocket 5.6s ease-out infinite;
 }
 
-/* POSIÇÕES DOS LANÇAMENTOS */
+/* POSIÇÕES DOS FOGUETES */
 
 .firework-1 {
     left: 15%;
@@ -99,11 +98,84 @@ RÉVEILLON 2027 🎆
     animation-delay: 5.3s;
 }
 
-/* SUBIDA E EXPLOSÃO */
+/* PARTÍCULAS DA EXPLOSÃO */
+
+.pn-firework::before {
+    content: "";
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    top: 0;
+    left: 0;
+
+    border-radius: 50%;
+    background: #fff4cc;
+
+    box-shadow:
+        0 -42px 2px #fff4cc,
+        21px -36px 2px #ffe5a3,
+        36px -21px 2px #fff0c2,
+        42px 0 2px #ffe5a3,
+        36px 21px 2px #fff4cc,
+        21px 36px 2px #ffe5a3,
+        0 42px 2px #fff0c2,
+        -21px 36px 2px #ffe5a3,
+        -36px 21px 2px #fff4cc,
+        -42px 0 2px #ffe5a3,
+        -36px -21px 2px #fff0c2,
+        -21px -36px 2px #ffe5a3,
+        0 -28px 1px #fff,
+        28px 0 1px #fff,
+        0 28px 1px #fff,
+        -28px 0 1px #fff;
+
+    opacity: 0;
+
+    animation: pnBurst 5.6s ease-out infinite;
+    animation-delay: inherit;
+}
+
+/* SEGUNDA CAMADA DE PARTÍCULAS */
+
+.pn-firework::after {
+    content: "";
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    top: 0;
+    left: 0;
+
+    border-radius: 50%;
+    background: #b99aff;
+
+    box-shadow:
+        0 -30px 2px #c5a9ff,
+        26px -15px 2px #b99aff,
+        26px 15px 2px #e8c779,
+        0 30px 2px #b99aff,
+        -26px 15px 2px #e8c779,
+        -26px -15px 2px #c5a9ff,
+        15px -26px 2px #fff0c2,
+        15px 26px 2px #b99aff,
+        -15px 26px 2px #fff0c2,
+        -15px -26px 2px #b99aff;
+
+    opacity: 0;
+
+    animation: pnBurstSecond 5.6s ease-out infinite;
+    animation-delay: inherit;
+}
+
+/* SUBIDA DO FOGUETE */
 
 @keyframes pnRocket {
     0% {
         opacity: 0;
+        background: #fff4cc;
         transform: translateY(0) scale(.5);
 
         box-shadow:
@@ -115,57 +187,110 @@ RÉVEILLON 2027 🎆
         opacity: 1;
     }
 
-    42% {
+    15% {
         opacity: 1;
-        transform: translateY(var(--rise)) scale(1);
+        transform: translateY(calc(var(--rise) * .25)) scale(1);
 
         box-shadow:
             0 0 5px 2px #fff4cc,
-            0 -12px 8px -3px rgba(255, 220, 145, .9),
-            0 -28px 12px -7px rgba(232, 199, 121, .6),
-            0 -45px 15px -10px rgba(232, 199, 121, .3);
+            0 12px 8px -3px rgba(255, 220, 145, .7),
+            0 26px 12px -7px rgba(232, 199, 121, .4),
+            0 42px 15px -10px rgba(232, 199, 121, .2);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translateY(var(--rise)) scale(1.1);
+
+        box-shadow:
+            0 0 6px 3px #fff4cc,
+            0 12px 8px -3px rgba(255, 220, 145, .9),
+            0 28px 12px -7px rgba(232, 199, 121, .6),
+            0 45px 15px -10px rgba(232, 199, 121, .3);
+    }
+
+    44% {
+        opacity: 1;
+        background: transparent;
+        transform: translateY(var(--rise)) scale(.5);
+        box-shadow: none;
     }
 
     48% {
-        opacity: 1;
-        transform: translateY(var(--rise)) scale(1.2);
+        opacity: .5;
+        background: transparent;
+        transform: translateY(var(--rise)) scale(.2);
+        box-shadow: none;
+    }
 
-        box-shadow:
-            0 0 8px 4px #fff8df,
-            0 0 25px 8px rgba(255, 220, 145, .9),
-            0 0 45px 12px rgba(232, 199, 121, .4);
+    80%, 100% {
+        opacity: 0;
+        background: transparent;
+        transform: translateY(var(--rise)) scale(.1);
+        box-shadow: none;
+    }
+}
+
+/* EXPLOSÃO DOURADA */
+
+@keyframes pnBurst {
+    0%, 39% {
+        opacity: 0;
+        transform: scale(.05) rotate(0deg);
+    }
+
+    44% {
+        opacity: 1;
+        transform: scale(.25) rotate(20deg);
+    }
+
+    55% {
+        opacity: 1;
+        transform: scale(1) rotate(70deg);
+    }
+
+    68% {
+        opacity: .8;
+        transform: scale(1.45) rotate(130deg);
+    }
+
+    82% {
+        opacity: 0;
+        transform: scale(1.9) rotate(180deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.9) rotate(180deg);
+    }
+}
+
+/* EXPLOSÃO ROXA */
+
+@keyframes pnBurstSecond {
+    0%, 41% {
+        opacity: 0;
+        transform: scale(.05) rotate(0deg);
+    }
+
+    46% {
+        opacity: .9;
+        transform: scale(.3) rotate(-20deg);
     }
 
     58% {
-        opacity: .9;
-        transform: translateY(var(--rise)) scale(1.8);
-
-        box-shadow:
-            0 -35px 0 -2px #ffe5a3,
-            25px -20px 0 -2px #fff0c2,
-            -25px -20px 0 -2px #ffe5a3,
-            18px 12px 0 -2px #fff4cc,
-            -18px 12px 0 -2px #fff0c2,
-            0 0 18px 5px rgba(255, 225, 160, .9);
+        opacity: 1;
+        transform: scale(1.2) rotate(-80deg);
     }
 
-    70% {
-        opacity: .5;
-        transform: translateY(var(--rise)) scale(2.3);
-
-        box-shadow:
-            0 -48px 0 -2px #ffe5a3,
-            34px -28px 0 -2px #fff0c2,
-            -34px -28px 0 -2px #ffe5a3,
-            28px 18px 0 -2px #fff4cc,
-            -28px 18px 0 -2px #fff0c2,
-            0 0 25px 5px rgba(255, 225, 160, .6);
+    72% {
+        opacity: .7;
+        transform: scale(1.7) rotate(-140deg);
     }
 
-    82%, 100% {
+    84%, 100% {
         opacity: 0;
-        transform: translateY(var(--rise)) scale(2.6);
-        box-shadow: none;
+        transform: scale(2) rotate(-180deg);
     }
 }
 
