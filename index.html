@@ -11,7 +11,6 @@
   <link rel="icon" type="image/png" href="./Assets/icons/icon-192.png">
   <meta name="theme-color" content="#080b1c">
 
-  <!-- CSS -->
   <link rel="stylesheet" href="CSS/base.css">
   <link rel="stylesheet" href="CSS/components.css">
   <link rel="stylesheet" href="CSS/layout.css">
@@ -20,10 +19,20 @@
   <link rel="stylesheet" href="CSS/profile.css">
   <link rel="stylesheet" href="CSS/pwa.css">
 
-  <!-- ESTILOS PERSONALIZADOS -->
   <style>
     /* ========================================
-       NEVE DISCRETA SOBRE TODO O SITE
+       RÉVEILLON 2027 — IDENTIDADE VISUAL
+    ======================================== */
+
+    :root {
+      --pn-gold: #e8c779;
+      --pn-gold-light: #fff0bd;
+      --pn-gold-soft: rgba(232, 199, 121, 0.13);
+      --pn-gold-border: rgba(232, 199, 121, 0.23);
+    }
+
+    /* ========================================
+       PARTÍCULAS DOURADAS
     ======================================== */
 
     #pnSnow {
@@ -40,13 +49,13 @@
       position: absolute;
       top: -24px;
       left: var(--snow-left);
-      color: rgba(255, 255, 255, 0.72);
+      color: var(--pn-gold-light);
       font-size: var(--snow-size);
       line-height: 1;
       opacity: var(--snow-opacity);
       animation: pnSnowFall var(--snow-duration) linear var(--snow-delay) infinite;
       will-change: transform;
-      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.12);
+      text-shadow: 0 0 8px rgba(232, 199, 121, 0.45);
     }
 
     @keyframes pnSnowFall {
@@ -62,6 +71,48 @@
     }
 
     /* ========================================
+       BRILHO AMBIENTE
+    ======================================== */
+
+    body {
+      background-image:
+        radial-gradient(
+          ellipse at 85% 5%,
+          rgba(149, 103, 255, 0.09),
+          transparent 38%
+        );
+    }
+
+    .pn-topbar {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(232, 199, 121, 0.18);
+    }
+
+    .pn-topbar::before {
+      content: "✦  ✧  2027  ✧  ✦";
+      position: absolute;
+      right: 18px;
+      bottom: 9px;
+      color: rgba(232, 199, 121, 0.75);
+      font-size: 10px;
+      letter-spacing: 3px;
+      pointer-events: none;
+      animation: pnGoldGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pnGoldGlow {
+      0%, 100% {
+        opacity: 0.55;
+        filter: brightness(0.9);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.3);
+      }
+    }
+
+    /* ========================================
        APRESENTAÇÃO DA PÁGINA INICIAL
     ======================================== */
 
@@ -70,10 +121,19 @@
       overflow: hidden;
       margin-top: 22px;
       padding: 25px;
-      border: 1px solid rgba(0, 217, 232, 0.16);
+      border: 1px solid var(--pn-gold-border);
       border-radius: 17px;
       background:
-        linear-gradient(120deg, rgba(0, 217, 232, 0.07), transparent 55%),
+        radial-gradient(
+          ellipse at 95% 0%,
+          rgba(232, 199, 121, 0.12),
+          transparent 48%
+        ),
+        linear-gradient(
+          120deg,
+          rgba(149, 103, 255, 0.07),
+          transparent 60%
+        ),
         var(--pn-panel);
     }
 
@@ -82,7 +142,7 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 12px;
-      color: var(--pn-cyan);
+      color: var(--pn-gold);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 1.8px;
@@ -122,7 +182,7 @@
       min-height: 172px;
       padding: 20px;
       overflow: hidden;
-      border: 1px solid rgba(164, 179, 200, 0.14);
+      border: 1px solid rgba(232, 199, 121, 0.15);
       border-radius: 16px;
       background: var(--pn-panel);
       color: #eaf0f8;
@@ -132,8 +192,13 @@
     }
 
     .pn-discovery-card:hover {
-      border-color: rgba(0, 217, 232, 0.42);
-      background: linear-gradient(145deg, rgba(0, 217, 232, 0.07), var(--pn-panel));
+      border-color: rgba(232, 199, 121, 0.55);
+      background:
+        linear-gradient(
+          145deg,
+          rgba(232, 199, 121, 0.08),
+          var(--pn-panel)
+        );
       transform: translateY(-3px);
     }
 
@@ -144,9 +209,9 @@
       width: 43px;
       height: 43px;
       margin-bottom: 17px;
-      border: 1px solid rgba(0, 217, 232, 0.2);
+      border: 1px solid rgba(232, 199, 121, 0.25);
       border-radius: 12px;
-      background: rgba(0, 217, 232, 0.08);
+      background: var(--pn-gold-soft);
       font-size: 21px;
     }
 
@@ -172,8 +237,25 @@
     }
 
     .pn-discovery-card:hover .pn-discovery-arrow {
-      color: var(--pn-cyan);
+      color: var(--pn-gold);
       transform: translateX(3px);
+    }
+
+    .pn-discovery-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 55px;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pn-gold-light),
+        var(--pn-gold)
+      );
+      opacity: 0.85;
+      pointer-events: none;
     }
 
     /* ========================================
@@ -187,10 +269,14 @@
       gap: 20px;
       margin-top: 22px;
       padding: 23px;
-      border: 1px solid rgba(0, 217, 232, 0.2);
+      border: 1px solid rgba(232, 199, 121, 0.24);
       border-radius: 17px;
       background:
-        linear-gradient(110deg, rgba(0, 217, 232, 0.08), transparent 65%),
+        radial-gradient(
+          ellipse at 100% 0%,
+          rgba(232, 199, 121, 0.11),
+          transparent 55%
+        ),
         var(--pn-panel);
     }
 
@@ -199,7 +285,7 @@
     }
 
     .pn-home-app-label {
-      color: var(--pn-cyan);
+      color: var(--pn-gold);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 1.6px;
@@ -225,9 +311,9 @@
       justify-content: center;
       width: 76px;
       height: 76px;
-      border: 1px solid rgba(0, 217, 232, 0.2);
+      border: 1px solid rgba(232, 199, 121, 0.25);
       border-radius: 20px;
-      background: rgba(0, 217, 232, 0.08);
+      background: var(--pn-gold-soft);
       font-size: 37px;
     }
 
@@ -239,8 +325,8 @@
       margin-top: 15px;
       padding: 11px 17px;
       border-radius: 10px;
-      background: var(--pn-cyan);
-      color: #001018;
+      background: linear-gradient(110deg, #e8c779, #fff0bd);
+      color: #171321;
       text-decoration: none;
       font-size: 12px;
       font-weight: 800;
@@ -253,7 +339,7 @@
     }
 
     /* ========================================
-       RODAPÉ DA PÁGINA INICIAL
+       RODAPÉ
     ======================================== */
 
     .pn-home-footer {
@@ -263,7 +349,7 @@
       gap: 15px;
       margin-top: 25px;
       padding: 17px 3px 5px;
-      border-top: 1px solid rgba(164, 179, 200, 0.12);
+      border-top: 1px solid rgba(232, 199, 121, 0.15);
       color: #8291a6;
       font-size: 11px;
     }
@@ -271,6 +357,14 @@
     .pn-home-footer strong {
       color: #aebbd0;
       letter-spacing: 1px;
+    }
+
+    .pn-home-footer::after {
+      content: "✨ Feliz 2027!";
+      color: var(--pn-gold);
+      font-size: 11px;
+      letter-spacing: 1px;
+      white-space: nowrap;
     }
 
     /* ========================================
@@ -302,7 +396,7 @@
 
     .mods-eyebrow {
       display: inline-block;
-      color: #e99aa5;
+      color: var(--pn-gold);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 1.8px;
@@ -327,7 +421,7 @@
 
     .crewcore-card {
       overflow: hidden;
-      border: 1px solid rgba(217, 91, 112, 0.25);
+      border: 1px solid rgba(232, 199, 121, 0.2);
       border-radius: 19px;
       background: linear-gradient(145deg, #111827 0%, #0d1422 55%, #101018 100%);
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
@@ -341,7 +435,7 @@
       justify-content: center;
       overflow: hidden;
       isolation: isolate;
-      background: linear-gradient(115deg, #6b1d2a 0%, #35131f 58%, #101018 100%);
+      background: linear-gradient(115deg, #40331b 0%, #211b27 58%, #101018 100%);
     }
 
     .crewcore-banner::before,
@@ -355,9 +449,9 @@
 
     .crewcore-banner::before {
       background-image:
-        radial-gradient(circle, rgba(255, 224, 230, 0.72) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(255, 240, 189, 0.8) 0 1px, transparent 1.8px),
         radial-gradient(circle, rgba(255, 255, 255, 0.48) 0 1px, transparent 1.8px),
-        radial-gradient(circle, rgba(255, 190, 203, 0.58) 0 1.2px, transparent 2px),
+        radial-gradient(circle, rgba(232, 199, 121, 0.65) 0 1.2px, transparent 2px),
         radial-gradient(circle, rgba(255, 255, 255, 0.35) 0 1px, transparent 1.8px);
       background-size: 113px 91px, 157px 127px, 191px 143px, 223px 167px;
       background-position: 13px 17px, 61px 42px, 97px 11px, 29px 83px;
@@ -367,8 +461,8 @@
 
     .crewcore-banner::after {
       background:
-        radial-gradient(ellipse at center, rgba(255, 130, 153, 0.13), transparent 48%),
-        linear-gradient(90deg, transparent, rgba(255, 220, 228, 0.035), transparent);
+        radial-gradient(ellipse at center, rgba(232, 199, 121, 0.16), transparent 48%),
+        linear-gradient(90deg, transparent, rgba(255, 240, 189, 0.05), transparent);
       opacity: 0.9;
       animation: crewcoreAmbient 6s ease-in-out infinite alternate;
     }
@@ -393,8 +487,8 @@
       line-height: 1;
       transform-origin: center;
       text-shadow:
-        0 0 8px rgba(255, 232, 237, 0.55),
-        0 0 20px rgba(255, 153, 174, 0.48),
+        0 0 8px rgba(255, 240, 189, 0.55),
+        0 0 20px rgba(232, 199, 121, 0.48),
         0 3px 18px rgba(0, 0, 0, 0.2);
       animation: crewcoreStarGlow 4.2s ease-in-out infinite;
       will-change: transform, filter, text-shadow;
@@ -404,19 +498,10 @@
       0%, 100% {
         transform: scale(0.96) rotate(-2deg);
         filter: brightness(0.92);
-        text-shadow:
-          0 0 7px rgba(255, 232, 237, 0.42),
-          0 0 16px rgba(255, 153, 174, 0.34),
-          0 3px 18px rgba(0, 0, 0, 0.2);
       }
       50% {
         transform: scale(1.06) rotate(2deg);
         filter: brightness(1.16);
-        text-shadow:
-          0 0 10px rgba(255, 255, 255, 0.82),
-          0 0 25px rgba(255, 177, 193, 0.72),
-          0 0 42px rgba(217, 91, 112, 0.42),
-          0 3px 18px rgba(0, 0, 0, 0.2);
       }
     }
 
@@ -429,22 +514,21 @@
       align-items: center;
       gap: 7px;
       margin-bottom: 12px;
-      color: #e99aa5;
+      color: var(--pn-gold);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 1.6px;
     }
 
     .crewcore-label::before {
-      content: "❄";
-      color: #dcecf2;
+      content: "✦";
+      color: var(--pn-gold-light);
       font-size: 13px;
       line-height: 1;
-      opacity: 0.85;
     }
 
     .crewcore-featured {
-      color: #e99aa5;
+      color: var(--pn-gold);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 1.2px;
@@ -524,31 +608,31 @@
     }
 
     .crewcore-button-outline {
-      border-color: rgba(217, 91, 112, 0.7);
-      color: #f0b2bb;
-      background: rgba(107, 29, 42, 0.12);
+      border-color: rgba(232, 199, 121, 0.55);
+      color: var(--pn-gold-light);
+      background: rgba(232, 199, 121, 0.07);
     }
 
     .crewcore-button-outline:hover {
-      background: rgba(107, 29, 42, 0.24);
+      background: rgba(232, 199, 121, 0.15);
     }
 
     .crewcore-button-primary {
-      color: #fff;
-      background: #a9364d;
+      color: #171321;
+      background: linear-gradient(110deg, #e8c779, #fff0bd);
     }
 
     .crewcore-button-primary:hover {
-      background: #bd4058;
+      background: #f5d991;
     }
 
     .crewcore-notice {
       margin: 16px 0 0;
       padding: 12px 14px;
-      border-left: 3px solid #d95b70;
+      border-left: 3px solid var(--pn-gold);
       border-radius: 0 9px 9px 0;
       color: #c5b5bb;
-      background: rgba(107, 29, 42, 0.13);
+      background: rgba(232, 199, 121, 0.07);
       font-size: 12px;
       line-height: 1.65;
     }
@@ -564,75 +648,9 @@
 
     .mods-footer strong {
       display: block;
-      color: #47cbd5;
+      color: var(--pn-gold);
       font-size: 11px;
       letter-spacing: 1.7px;
-    }
-
-    /* ========================================
-       DETALHES NATALINOS — PORTAL NEBULOSO
-    ======================================== */
-
-    /* Pequeno detalhe decorativo no topo */
-    .pn-topbar {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pn-topbar::before {
-      content: "✧  ❄  ✧";
-      position: absolute;
-      right: 18px;
-      bottom: 9px;
-      color: rgba(226, 190, 112, 0.65);
-      font-size: 11px;
-      letter-spacing: 5px;
-      pointer-events: none;
-    }
-
-    /* Símbolo natalino na saudação */
-    .pn-welcome-tag::after {
-      content: "  ❄";
-      color: #e2be70;
-      font-size: 13px;
-    }
-
-    /* Cantinhos decorativos nos cards de navegação */
-    .pn-discovery-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 42px;
-      height: 3px;
-      background: linear-gradient(
-        90deg,
-        rgba(211, 75, 91, 0.7),
-        rgba(226, 190, 112, 0.8),
-        rgba(65, 175, 130, 0.7)
-      );
-      opacity: 0.75;
-      pointer-events: none;
-    }
-
-    /* Divisor natalino da apresentação */
-    .pn-home-intro {
-      border-top: 2px solid transparent;
-      border-image: linear-gradient(
-        90deg,
-        rgba(211, 75, 91, 0.65),
-        rgba(226, 190, 112, 0.7),
-        rgba(65, 175, 130, 0.65)
-      ) 1;
-    }
-
-    /* Mensagem de Boas Festas no rodapé */
-    .pn-home-footer::after {
-      content: "Boas Festas ✦";
-      color: rgba(226, 190, 112, 0.8);
-      font-size: 10px;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
     }
 
     /* ========================================
@@ -719,7 +737,8 @@
 
       .crewcore-banner::before,
       .crewcore-banner::after,
-      .crewcore-banner-symbol {
+      .crewcore-banner-symbol,
+      .pn-topbar::before {
         animation: none;
       }
 
@@ -734,10 +753,6 @@
       .pn-home-app-button:hover {
         transform: none;
       }
-
-      .pn-discovery-card::after {
-        transition: none;
-      }
     }
   </style>
 </head>
@@ -745,26 +760,26 @@
 <body>
 
 <!-- ========================================
-     EFEITO DE NEVE GLOBAL
+     PARTÍCULAS DECORATIVAS
 ======================================== -->
 
 <div id="pnSnow" aria-hidden="true">
-  <span style="--snow-left:4%;--snow-size:10px;--snow-opacity:.48;--snow-duration:17s;--snow-delay:-8s;">❄</span>
+  <span style="--snow-left:4%;--snow-size:10px;--snow-opacity:.48;--snow-duration:17s;--snow-delay:-8s;">✦</span>
   <span style="--snow-left:9%;--snow-size:7px;--snow-opacity:.35;--snow-duration:21s;--snow-delay:-14s;">•</span>
-  <span style="--snow-left:15%;--snow-size:12px;--snow-opacity:.52;--snow-duration:19s;--snow-delay:-4s;">❄</span>
+  <span style="--snow-left:15%;--snow-size:12px;--snow-opacity:.52;--snow-duration:19s;--snow-delay:-4s;">✧</span>
   <span style="--snow-left:22%;--snow-size:8px;--snow-opacity:.38;--snow-duration:23s;--snow-delay:-17s;">•</span>
-  <span style="--snow-left:28%;--snow-size:11px;--snow-opacity:.45;--snow-duration:18s;--snow-delay:-11s;">❄</span>
+  <span style="--snow-left:28%;--snow-size:11px;--snow-opacity:.45;--snow-duration:18s;--snow-delay:-11s;">✦</span>
   <span style="--snow-left:34%;--snow-size:7px;--snow-opacity:.32;--snow-duration:22s;--snow-delay:-2s;">•</span>
-  <span style="--snow-left:40%;--snow-size:9px;--snow-opacity:.4;--snow-duration:20s;--snow-delay:-15s;">❄</span>
-  <span style="--snow-left:46%;--snow-size:12px;--snow-opacity:.5;--snow-duration:24s;--snow-delay:-6s;">❄</span>
+  <span style="--snow-left:40%;--snow-size:9px;--snow-opacity:.4;--snow-duration:20s;--snow-delay:-15s;">✧</span>
+  <span style="--snow-left:46%;--snow-size:12px;--snow-opacity:.5;--snow-duration:24s;--snow-delay:-6s;">✦</span>
   <span style="--snow-left:52%;--snow-size:7px;--snow-opacity:.34;--snow-duration:18s;--snow-delay:-12s;">•</span>
-  <span style="--snow-left:58%;--snow-size:10px;--snow-opacity:.43;--snow-duration:22s;--snow-delay:-19s;">❄</span>
+  <span style="--snow-left:58%;--snow-size:10px;--snow-opacity:.43;--snow-duration:22s;--snow-delay:-19s;">✧</span>
   <span style="--snow-left:64%;--snow-size:8px;--snow-opacity:.36;--snow-duration:19s;--snow-delay:-5s;">•</span>
-  <span style="--snow-left:70%;--snow-size:11px;--snow-opacity:.48;--snow-duration:23s;--snow-delay:-9s;">❄</span>
+  <span style="--snow-left:70%;--snow-size:11px;--snow-opacity:.48;--snow-duration:23s;--snow-delay:-9s;">✦</span>
   <span style="--snow-left:76%;--snow-size:7px;--snow-opacity:.33;--snow-duration:20s;--snow-delay:-16s;">•</span>
-  <span style="--snow-left:82%;--snow-size:12px;--snow-opacity:.5;--snow-duration:18s;--snow-delay:-3s;">❄</span>
+  <span style="--snow-left:82%;--snow-size:12px;--snow-opacity:.5;--snow-duration:18s;--snow-delay:-3s;">✧</span>
   <span style="--snow-left:88%;--snow-size:8px;--snow-opacity:.38;--snow-duration:24s;--snow-delay:-13s;">•</span>
-  <span style="--snow-left:95%;--snow-size:10px;--snow-opacity:.44;--snow-duration:21s;--snow-delay:-7s;">❄</span>
+  <span style="--snow-left:95%;--snow-size:10px;--snow-opacity:.44;--snow-duration:21s;--snow-delay:-7s;">✦</span>
 </div>
 
 <!-- ========================================
@@ -776,7 +791,7 @@
     <div class="loader-circle">⚡</div>
     <h1 class="loader-logo">PORTAL NEBULOSO</h1>
     <p id="loaderStatus" class="loader-text">
-      Conectando ao universo...
+      Preparando um novo ciclo...
     </p>
     <div class="loader-bar">
       <div class="loader-fill">
@@ -795,7 +810,7 @@
     <img src="Assets/imagens/Banner.png" class="login-banner" alt="Portal Nebuloso">
     <h1 class="login-title">PORTAL NEBULOSO</h1>
     <p class="login-desc texto-neon">
-      Entre no universo Nebuloso e faça parte da comunidade.
+      Um novo ano, novas possibilidades. Entre no universo Nebuloso!
     </p>
     <div class="status-online">
       <span class="dot"></span>
@@ -821,7 +836,6 @@
 <div class="container hidden" id="site">
   <div class="pn-app">
 
-    <!-- MENU LATERAL DESKTOP -->
     <aside class="pn-sidebar">
       <div class="pn-brand">
         <div class="pn-brand-icon">⚡</div>
@@ -855,20 +869,16 @@
       </nav>
 
       <div class="pn-sidebar-footer">
-        ⚡ Portal Nebuloso © 2026<br>
+        ⚡ Portal Nebuloso © 2027<br>
         Seu universo, sua comunidade.
       </div>
     </aside>
-
-    <!-- ========================================
-         CONTEÚDO PRINCIPAL
-    ======================================== -->
 
     <main class="pn-main">
       <header class="pn-topbar">
         <div>
           <div class="pn-topbar-title">🌌 Central de Comando</div>
-          <div class="pn-topbar-subtitle">Bem-vindo ao universo Nebuloso</div>
+          <div class="pn-topbar-subtitle">Um novo ciclo no universo Nebuloso</div>
         </div>
         <div class="pn-status">
           <span class="pn-status-dot"></span>
@@ -876,13 +886,10 @@
         </div>
       </header>
 
-      <!-- ========================================
-           INÍCIO
-      ======================================== -->
+      <!-- INÍCIO -->
 
       <section id="inicio" class="pagina ativa">
 
-        <!-- BOAS-VINDAS -->
         <div class="pn-welcome">
           <span class="pn-welcome-tag">⚡ CENTRAL DE COMANDO</span>
           <h1 id="saudacao">Bem-vindo ao Portal Nebuloso</h1>
@@ -897,18 +904,16 @@
           >
         </div>
 
-        <!-- APRESENTAÇÃO -->
         <div class="pn-home-intro">
-          <div class="pn-home-intro-label">🌌 SEU UNIVERSO DIGITAL</div>
-          <h2>Um só lugar. Muitas possibilidades.</h2>
+          <div class="pn-home-intro-label">✨ UMA NOVA ÓRBITA COMEÇA</div>
+          <h2>Um novo ano. Infinitas possibilidades.</h2>
           <p>
-            O Portal Nebuloso reúne projetos, ferramentas e espaços para a comunidade.
-            Explore os conteúdos disponíveis, conheça nossos projetos e fique por dentro
-            das novidades.
+            Um novo ciclo começa! Continue explorando projetos,
+            descobrindo novidades e fazendo parte da comunidade Nebulosa.
+            Que 2027 seja extraordinário!
           </p>
         </div>
 
-        <!-- O QUE VOCÊ ENCONTRA -->
         <div class="pn-section-heading" style="margin-top:28px;">
           <h2>✨ O que você encontra no Portal</h2>
         </div>
@@ -938,7 +943,6 @@
 
         </div>
 
-        <!-- DESTAQUE DO APLICATIVO -->
         <div class="pn-home-app">
           <div class="pn-home-app-content">
             <div class="pn-home-app-label">⚡ DISPONÍVEL PARA ANDROID</div>
@@ -957,17 +961,14 @@
           <div class="pn-home-app-icon">📱</div>
         </div>
 
-        <!-- RODAPÉ -->
         <footer class="pn-home-footer">
           <strong>⚡ PORTAL NEBULOSO</strong>
-          <span>Seu universo, sua comunidade. © 2026</span>
+          <span>Seu universo, sua comunidade. © 2027</span>
         </footer>
 
       </section>
 
-      <!-- ========================================
-           MODS
-      ======================================== -->
+      <!-- MODS -->
 
       <section id="mods" class="pagina">
         <div class="mods-screen">
@@ -1035,9 +1036,7 @@
         </div>
       </section>
 
-      <!-- ========================================
-           APLICATIVO
-      ======================================== -->
+      <!-- APLICATIVO -->
 
       <section id="aplicativo" class="pagina">
         <div class="hero">
@@ -1097,7 +1096,6 @@
           </p>
         </div>
 
-        <!-- FUNCIONALIDADES DO APLICATIVO -->
         <div class="portal-card" style="margin-top:22px;padding:25px 20px;">
           <h2 class="titulo-neon" style="text-align:center;">
             ✨ O que você encontra no aplicativo?
@@ -1112,7 +1110,6 @@
           </div>
         </div>
 
-        <!-- INSTALAÇÃO -->
         <div class="portal-card" style="margin-top:22px;padding:25px 20px;">
           <h2 class="titulo-neon" style="text-align:center;">
             📥 Como instalar
@@ -1131,7 +1128,6 @@
           </p>
         </div>
 
-        <!-- VERSÃO -->
         <div class="portal-card" style="margin-top:22px;padding:20px;text-align:center;">
           <h2 class="titulo-neon">📋 Informações da versão</h2>
           <p class="texto-neon">
@@ -1161,9 +1157,7 @@
         </div>
       </section>
 
-      <!-- ========================================
-           DISCORD
-      ======================================== -->
+      <!-- DISCORD -->
 
       <section id="discord" class="pagina">
         <div class="hero">
@@ -1203,9 +1197,7 @@
         </div>
       </section>
 
-      <!-- ========================================
-           FEEDBACK
-      ======================================== -->
+      <!-- FEEDBACK -->
 
       <section id="feedback" class="pagina">
         <div class="hero">
@@ -1245,7 +1237,7 @@
             opacity:.7;
             font-size:14px;
           ">
-            ⚡ Portal Nebuloso © 2026
+            ⚡ Portal Nebuloso © 2027
             <br>
             Desenvolvido por 彡れモ乃Uㄥ口ち〄ッ
           </footer>
@@ -1255,9 +1247,7 @@
     </main>
   </div>
 
-  <!-- ========================================
-       NAVEGAÇÃO INFERIOR MOBILE
-  ======================================== -->
+  <!-- NAVEGAÇÃO INFERIOR MOBILE -->
 
   <nav class="pn-mobile-nav">
     <button class="ativo" data-page="inicio" onclick="mostrar(event,'inicio')">
@@ -1274,15 +1264,12 @@
     </button>
   </nav>
 
-  <!-- ========================================
-       MENU DE SERVIÇOS MOBILE
-  ======================================== -->
+  <!-- MENU DE SERVIÇOS MOBILE -->
 
   <div id="pnMenuBackdrop" class="pn-menu-backdrop" onclick="fecharMenuServicos()"></div>
   <div id="pnServiceMenu" class="pn-service-menu">
     <h3>🌌 Menu do Portal</h3>
 
-    <!-- ABAS DO MENU -->
     <div class="pn-menu-tabs" role="tablist" aria-label="Menu do Portal">
       <button
         id="pnTabServicos"
@@ -1308,7 +1295,6 @@
       </button>
     </div>
 
-    <!-- ABA SERVIÇOS -->
     <section
       id="pnMenuServicos"
       class="pn-menu-panel ativa"
@@ -1328,7 +1314,6 @@
       </div>
     </section>
 
-    <!-- ABA PERFIL -->
     <section
       id="pnMenuPerfil"
       class="pn-menu-panel"
@@ -1344,7 +1329,6 @@
           </div>
         </div>
         <div id="profileMenu">
-          <!-- O auth.js adiciona o botão Meu Perfil automaticamente -->
           <button onclick="logout()">
             🚪 Sair
           </button>
@@ -1469,8 +1453,6 @@ import {
   getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* ================= TELAS ================= */
-
 function mostrarSite() {
   const login = document.getElementById("loginScreen");
   const site = document.getElementById("site");
@@ -1511,8 +1493,6 @@ function mostrarLogin() {
   }
 }
 
-/* ================= ADMIN ================= */
-
 configurarAdmin({
   auth,
   db,
@@ -1523,8 +1503,6 @@ configurarAdmin({
     doc
   }
 });
-
-/* ================= AUTENTICAÇÃO ================= */
 
 configurarAuth({
   auth,
@@ -1541,8 +1519,6 @@ configurarAuth({
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const instalar = document.getElementById("installBtn");
-
-  /* ===== INSTALAÇÃO DO APLICATIVO PWA ===== */
 
   let eventoInstalacao = null;
 
@@ -1589,7 +1565,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 <!-- ========================================
-     SERVICE WORKER — ATUALIZAÇÃO AUTOMÁTICA
+     SERVICE WORKER
 ======================================== -->
 
 <script>
@@ -1597,11 +1573,6 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     const jaTinhaControlador = !!navigator.serviceWorker.controller;
     let recarregamentoRealizado = false;
-
-    /*
-     * Detecta quando uma nova versão do Service Worker
-     * assume o controle da página.
-     */
 
     if (jaTinhaControlador) {
       navigator.serviceWorker.addEventListener("controllerchange", () => {
@@ -1626,11 +1597,6 @@ if ("serviceWorker" in navigator) {
         "[Nebuloso] Service Worker registrado:",
         registro.scope
       );
-
-      /*
-       * Verifica imediatamente se existe uma versão
-       * mais recente do Service Worker.
-       */
 
       await registro.update();
 
