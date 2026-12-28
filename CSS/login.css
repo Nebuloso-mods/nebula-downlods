@@ -231,10 +231,7 @@ FOGOS REALISTAS — RÉVEILLON 2027 🎆
     }
 }
 
-
-/* ========================================
-EXPLOSÃO GIGANTE DOURADA 🎆
-======================================== */
+/* EXPLOSÃO GRANDE DOURADA */
 
 @keyframes pnBurst {
     0%, 39% {
@@ -268,9 +265,7 @@ EXPLOSÃO GIGANTE DOURADA 🎆
     }
 }
 
-/* ========================================
-EXPLOSÃO GIGANTE ROXA ✨
-======================================== */
+/* EXPLOSÃO GRANDE ROXA */
 
 @keyframes pnBurstSecond {
     0%, 41% {
@@ -304,7 +299,6 @@ EXPLOSÃO GIGANTE ROXA ✨
     }
 }
 
-
 /* ========================================
 CARD DE LOGIN
 ======================================== */
@@ -319,7 +313,7 @@ CARD DE LOGIN
     min-height: 100dvh;
     max-width: none;
 
-    padding: 90px 24px 40px;
+    padding: 90px 24px 150px;
 
     display: flex;
     flex-direction: column;
@@ -350,7 +344,7 @@ CARD DE LOGIN
 }
 
 /* ========================================
-DETALHE DOURADO SUPERIOR
+DETALHE SUPERIOR DECORADO
 ======================================== */
 
 .login-card::before {
@@ -363,19 +357,19 @@ DETALHE DOURADO SUPERIOR
     left: 0;
 
     width: 100%;
-    height: 76px;
+    height: 45vh;
+    pointer-events: none;
 
     background:
-        radial-gradient(circle at 8% 30%, rgba(255, 231, 174, .9) 0 1px, transparent 3px),
-        radial-gradient(circle at 22% 55%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
-        radial-gradient(circle at 38% 25%, rgba(255, 231, 174, .7) 0 1px, transparent 3px),
-        radial-gradient(circle at 54% 45%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
-        radial-gradient(circle at 72% 25%, rgba(255, 231, 174, .8) 0 1px, transparent 3px),
-        radial-gradient(circle at 90% 50%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
-        linear-gradient(180deg, rgba(218, 181, 105, .13), transparent 2px);
+        radial-gradient(ellipse at 50% 65%, rgba(218, 181, 105, .16), transparent 55%),
+        radial-gradient(circle at 15% 25%, rgba(255, 231, 174, .8) 0 1px, transparent 3px),
+        radial-gradient(circle at 30% 45%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
+        radial-gradient(circle at 70% 30%, rgba(255, 231, 174, .8) 0 1px, transparent 3px),
+        radial-gradient(circle at 85% 55%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
+        radial-gradient(circle at 50% 20%, rgba(255, 231, 174, .7) 0 1px, transparent 3px),
+        linear-gradient(180deg, rgba(218, 181, 105, .12), transparent);
 
-    opacity: .9;
-    pointer-events: none;
+    opacity: .95;
 }
 
 /* ========================================
@@ -682,7 +676,7 @@ CELULAR
         min-height: 100vh;
         min-height: 100dvh;
 
-        padding: 95px 21px 35px;
+        padding: 95px 21px 150px;
 
         border-radius: 0;
     }
