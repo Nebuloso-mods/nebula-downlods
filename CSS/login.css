@@ -1,4 +1,3 @@
-
 /* ========================================
 LOGIN — PORTAL NEBULOSO
 RÉVEILLON 2027 ✨
@@ -795,4 +794,178 @@ FOCO — SEM CONTORNO INDESEJADO
 #loginScreen:focus,
 #loginScreen:focus-visible {
     outline: none !important;
+}
+
+/* ========================================
+MULTIDÃO AMONG US — RÉVEILLON 2027 🚀
+======================================== */
+
+.pn-among-crowd {
+    position: absolute;
+    z-index: 0;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 105px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 9px;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, .65),
+        transparent
+    );
+}
+
+.pn-crewmate {
+    --suit: #ed4242;
+
+    position: relative;
+
+    width: 43px;
+    height: 66px;
+    flex: 0 0 43px;
+
+    background: var(--suit);
+
+    border: 2px solid rgba(0, 0, 0, .55);
+    border-radius: 19px 19px 13px 13px;
+
+    box-shadow:
+        inset -6px -3px 0 rgba(0, 0, 0, .18),
+        0 0 12px rgba(232, 199, 121, .18);
+
+    animation: pnCrewDance 2s ease-in-out infinite;
+}
+
+/* VISOR */
+
+.pn-crewmate::before {
+    content: "";
+
+    position: absolute;
+    top: 12px;
+    right: -5px;
+
+    width: 29px;
+    height: 17px;
+
+    background: linear-gradient(
+        145deg,
+        #e5fbff,
+        #76c8e5 65%,
+        #3985a9
+    );
+
+    border: 2px solid #263a50;
+    border-radius: 11px;
+
+    box-shadow:
+        inset 3px 2px 3px rgba(255,255,255,.8),
+        0 2px 3px rgba(0,0,0,.3);
+}
+
+/* MOCHILA */
+
+.pn-crewmate::after {
+    content: "";
+
+    position: absolute;
+    left: -8px;
+    top: 27px;
+
+    width: 10px;
+    height: 26px;
+
+    background: var(--suit);
+
+    border: 2px solid rgba(0,0,0,.45);
+    border-radius: 6px;
+
+    z-index: -1;
+}
+
+/* CORES E ALTURAS */
+
+.pn-crewmate.red {
+    --suit: #ed4242;
+    animation-delay: 0s;
+}
+
+.pn-crewmate.blue {
+    --suit: #328be5;
+    height: 76px;
+    animation-delay: .3s;
+}
+
+.pn-crewmate.yellow {
+    --suit: #f2c832;
+    height: 61px;
+    animation-delay: .6s;
+}
+
+.pn-crewmate.purple {
+    --suit: #9656db;
+    height: 72px;
+    animation-delay: .2s;
+}
+
+.pn-crewmate.green {
+    --suit: #42bd75;
+    height: 64px;
+    animation-delay: .8s;
+}
+
+.pn-crewmate.pink {
+    --suit: #ed83bc;
+    height: 70px;
+    animation-delay: .5s;
+}
+
+.pn-crewmate.orange {
+    --suit: #ee8b35;
+    height: 59px;
+    animation-delay: 1s;
+}
+
+/* MOVIMENTO DA COMEMORAÇÃO */
+
+@keyframes pnCrewDance {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(3deg);
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 500px) {
+    .pn-among-crowd {
+        height: 85px;
+        gap: 5px;
+    }
+
+    .pn-crewmate {
+        transform: scale(.82);
+        transform-origin: bottom center;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .pn-crewmate {
+        animation: none;
+    }
 }
