@@ -231,74 +231,76 @@ FOGOS REALISTAS — RÉVEILLON 2027 🎆
     }
 }
 
-/* EXPLOSÃO DOURADA */
 
-
-/* EXPLOSÃO GRANDE DOURADA */
+/* ========================================
+EXPLOSÃO GIGANTE DOURADA 🎆
+======================================== */
 
 @keyframes pnBurst {
     0%, 39% {
         opacity: 0;
-        transform: scale(.05) rotate(0deg);
+        transform: scale(.1) rotate(0deg);
     }
 
-    44% {
+    43% {
         opacity: 1;
-        transform: scale(.7) rotate(20deg);
+        transform: scale(1) rotate(20deg);
     }
 
     55% {
         opacity: 1;
-        transform: scale(2.8) rotate(70deg);
+        transform: scale(5) rotate(70deg);
     }
 
     68% {
         opacity: .9;
-        transform: scale(4.5) rotate(130deg);
+        transform: scale(8) rotate(130deg);
     }
 
     82% {
         opacity: .5;
-        transform: scale(5.5) rotate(180deg);
+        transform: scale(10) rotate(180deg);
     }
 
     100% {
         opacity: 0;
-        transform: scale(6) rotate(220deg);
+        transform: scale(11) rotate(220deg);
     }
 }
 
-/* EXPLOSÃO GRANDE ROXA */
+/* ========================================
+EXPLOSÃO GIGANTE ROXA ✨
+======================================== */
 
 @keyframes pnBurstSecond {
     0%, 41% {
         opacity: 0;
-        transform: scale(.05) rotate(0deg);
+        transform: scale(.1) rotate(0deg);
     }
 
-    46% {
+    45% {
         opacity: 1;
-        transform: scale(.8) rotate(-20deg);
+        transform: scale(1) rotate(-20deg);
     }
 
     58% {
         opacity: 1;
-        transform: scale(3.2) rotate(-80deg);
+        transform: scale(5.5) rotate(-80deg);
     }
 
     72% {
         opacity: .8;
-        transform: scale(4.8) rotate(-140deg);
+        transform: scale(8.5) rotate(-140deg);
     }
 
     84% {
         opacity: .4;
-        transform: scale(5.8) rotate(-180deg);
+        transform: scale(10) rotate(-180deg);
     }
 
     100% {
         opacity: 0;
-        transform: scale(6.2) rotate(-220deg);
+        transform: scale(11) rotate(-220deg);
     }
 }
 
