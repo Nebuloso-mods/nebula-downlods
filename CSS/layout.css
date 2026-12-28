@@ -1191,3 +1191,58 @@ body {
         transition: none !important;
     }
 }
+
+/* ========================================
+   CORREÇÃO DE LARGURA — MOBILE
+   PORTAL NEBULOSO
+======================================== */
+
+@media (max-width: 700px) {
+
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .pn-app,
+    .pn-main,
+    .pn-main .pagina,
+    .container {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .pn-main {
+        width: 100%;
+        margin-left: 0;
+        box-sizing: border-box;
+    }
+
+    .pn-main .pagina {
+        overflow-x: clip;
+    }
+
+    .pn-mobile-nav {
+        max-width: calc(100% - 20px);
+        box-sizing: border-box;
+    }
+
+    .pn-service-menu {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pn-quick-grid,
+    .pn-service-grid,
+    .pn-menu-tabs {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .pn-quick-grid > *,
+    .pn-service-grid > *,
+    .pn-menu-tabs > * {
+        min-width: 0;
+    }
+}
