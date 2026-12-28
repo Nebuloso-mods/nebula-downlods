@@ -797,175 +797,229 @@ FOCO — SEM CONTORNO INDESEJADO
 }
 
 /* ========================================
-MULTIDÃO AMONG US — RÉVEILLON 2027 🚀
+   MULTIDÃO DE SILHUETAS
+   PORTAL NEBULOSO — RÉVEILLON 2027
 ======================================== */
 
-.pn-among-crowd {
+.login-card > .pn-crowd {
     position: absolute;
     z-index: 0;
 
-    bottom: 0;
     left: 0;
+    bottom: 0;
 
     width: 100%;
-    height: 105px;
+    height: 125px;
 
     display: flex;
     align-items: flex-end;
-    justify-content: center;
-    gap: 9px;
+    justify-content: space-around;
 
+    gap: 5px;
+    padding: 0 8px;
+
+    box-sizing: border-box;
     overflow: hidden;
+
     pointer-events: none;
 
     background: linear-gradient(
         to top,
-        rgba(0, 0, 0, .65),
+        rgba(3, 5, 15, .88),
+        rgba(8, 11, 28, .35) 55%,
         transparent
     );
+
+    opacity: .95;
 }
 
-.pn-crewmate {
-    --suit: #ed4242;
+/* SILHUETAS */
+
+.pn-person {
+    --person-height: 75px;
 
     position: relative;
 
-    width: 43px;
-    height: 66px;
-    flex: 0 0 43px;
+    display: block;
+    flex: 1 1 0;
 
-    background: var(--suit);
+    max-width: 52px;
+    min-width: 13px;
 
-    border: 2px solid rgba(0, 0, 0, .55);
-    border-radius: 19px 19px 13px 13px;
+    height: var(--person-height);
+
+    background: linear-gradient(
+        180deg,
+        #24243a 0%,
+        #111326 48%,
+        #080a17 100%
+    );
+
+    border: 1px solid rgba(232, 199, 121, .13);
+
+    border-bottom: none;
+
+    border-radius: 48% 48% 0 0;
 
     box-shadow:
-        inset -6px -3px 0 rgba(0, 0, 0, .18),
-        0 0 12px rgba(232, 199, 121, .18);
-
-    animation: pnCrewDance 2s ease-in-out infinite;
+        0 -4px 13px rgba(149, 103, 255, .10),
+        inset 0 5px 12px rgba(255, 255, 255, .025);
 }
 
-/* VISOR */
+/* CABEÇA */
 
-.pn-crewmate::before {
+.pn-person::before {
     content: "";
 
     position: absolute;
-    top: 12px;
-    right: -5px;
 
-    width: 29px;
-    height: 17px;
+    width: 24px;
+    height: 27px;
+
+    top: -21px;
+    left: 50%;
+
+    transform: translateX(-50%);
 
     background: linear-gradient(
         145deg,
-        #e5fbff,
-        #76c8e5 65%,
-        #3985a9
+        #292940,
+        #101326 75%
     );
 
-    border: 2px solid #263a50;
-    border-radius: 11px;
+    border: 1px solid rgba(232, 199, 121, .15);
+
+    border-radius: 50% 50% 45% 45%;
 
     box-shadow:
-        inset 3px 2px 3px rgba(255,255,255,.8),
-        0 2px 3px rgba(0,0,0,.3);
+        0 0 8px rgba(232, 199, 121, .08);
 }
 
-/* MOCHILA */
+/* FORMATO DOS OMBROS E CORPO */
 
-.pn-crewmate::after {
+.pn-person::after {
     content: "";
 
     position: absolute;
-    left: -8px;
-    top: 27px;
 
-    width: 10px;
-    height: 26px;
+    left: -5%;
+    bottom: 0;
 
-    background: var(--suit);
+    width: 110%;
+    height: 75%;
 
-    border: 2px solid rgba(0,0,0,.45);
-    border-radius: 6px;
+    background: linear-gradient(
+        180deg,
+        rgba(34, 34, 55, .95),
+        #080a17
+    );
 
-    z-index: -1;
+    clip-path: polygon(
+        35% 0,
+        65% 0,
+        83% 12%,
+        100% 35%,
+        92% 100%,
+        8% 100%,
+        0 35%,
+        17% 12%
+    );
 }
 
-/* CORES E ALTURAS */
+/* VARIAÇÃO DE ALTURAS */
 
-.pn-crewmate.red {
-    --suit: #ed4242;
-    animation-delay: 0s;
+.person-1 {
+    --person-height: 58px;
+    max-width: 43px;
 }
 
-.pn-crewmate.blue {
-    --suit: #328be5;
-    height: 76px;
-    animation-delay: .3s;
+.person-2 {
+    --person-height: 82px;
 }
 
-.pn-crewmate.yellow {
-    --suit: #f2c832;
-    height: 61px;
-    animation-delay: .6s;
+.person-3 {
+    --person-height: 68px;
+    max-width: 46px;
 }
 
-.pn-crewmate.purple {
-    --suit: #9656db;
-    height: 72px;
-    animation-delay: .2s;
+.person-4 {
+    --person-height: 98px;
 }
 
-.pn-crewmate.green {
-    --suit: #42bd75;
-    height: 64px;
-    animation-delay: .8s;
+.person-5 {
+    --person-height: 73px;
+    max-width: 48px;
 }
 
-.pn-crewmate.pink {
-    --suit: #ed83bc;
-    height: 70px;
-    animation-delay: .5s;
+.person-6 {
+    --person-height: 88px;
 }
 
-.pn-crewmate.orange {
-    --suit: #ee8b35;
-    height: 59px;
-    animation-delay: 1s;
+.person-7 {
+    --person-height: 63px;
+    max-width: 42px;
 }
 
-/* MOVIMENTO DA COMEMORAÇÃO */
+.person-8 {
+    --person-height: 102px;
+}
 
-@keyframes pnCrewDance {
-    0%, 100% {
-        transform: translateY(0) rotate(-2deg);
-    }
+.person-9 {
+    --person-height: 76px;
+}
 
-    50% {
-        transform: translateY(-9px) rotate(3deg);
-    }
+.person-10 {
+    --person-height: 90px;
+    max-width: 46px;
+}
+
+.person-11 {
+    --person-height: 61px;
+    max-width: 42px;
+}
+
+/* ILUMINAÇÃO INFERIOR */
+
+.pn-crowd {
+    filter: drop-shadow(
+        0 -3px 10px rgba(149, 103, 255, .12)
+    );
 }
 
 /* CELULAR */
 
 @media (max-width: 500px) {
-    .pn-among-crowd {
-        height: 85px;
-        gap: 5px;
+    .login-card > .pn-crowd {
+        height: 100px;
+        gap: 2px;
+        padding: 0 3px;
     }
 
-    .pn-crewmate {
-        transform: scale(.82);
-        transform-origin: bottom center;
+    .pn-person {
+        max-width: 34px;
+        min-width: 10px;
+    }
+
+    .pn-person::before {
+        width: 19px;
+        height: 22px;
+        top: -17px;
+    }
+}
+
+/* TELAS BAIXAS */
+
+@media (max-height: 650px) {
+    .login-card > .pn-crowd {
+        height: 85px;
     }
 }
 
 /* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
-    .pn-crewmate {
-        animation: none;
+    .pn-crowd,
+    .pn-person {
+        animation: none !important;
     }
 }
