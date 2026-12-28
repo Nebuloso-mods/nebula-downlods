@@ -18,19 +18,29 @@
     padding: 0;
 
     background:
-        radial-gradient(ellipse at 15% 15%, rgba(218, 181, 105, .16), transparent 38%),
-        radial-gradient(ellipse at 85% 80%, rgba(149, 103, 255, .13), transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(218, 181, 105, .035), transparent 65%),
-        #080b1c;
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(149, 103, 255, 0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(232, 199, 121, 0.12),
+            transparent 38%
+        ),
+        linear-gradient(
+            145deg,
+            #080b1c,
+            #101027,
+            #080b1c
+        );
 
     z-index: 99999;
     overflow-y: auto;
     isolation: isolate;
 }
 
-/* ========================================
-   FOGOS DE ARTIFÍCIO
-======================================== */
+/* FOGOS DE ARTIFÍCIO */
 
 #loginScreen::before,
 #loginScreen::after {
@@ -42,23 +52,23 @@
 
     border-radius: 50%;
     pointer-events: none;
-
     z-index: 2;
 
     background:
-        radial-gradient(circle at 50% 8%, #fff0bd 0 2px, transparent 3px),
-        radial-gradient(circle at 71% 15%, #e8c779 0 2px, transparent 3px),
-        radial-gradient(circle at 87% 36%, #fff0bd 0 2px, transparent 3px),
-        radial-gradient(circle at 92% 59%, #e8c779 0 2px, transparent 3px),
-        radial-gradient(circle at 77% 81%, #fff0bd 0 2px, transparent 3px),
-        radial-gradient(circle at 50% 92%, #e8c779 0 2px, transparent 3px),
-        radial-gradient(circle at 24% 80%, #fff0bd 0 2px, transparent 3px),
-        radial-gradient(circle at 9% 58%, #e8c779 0 2px, transparent 3px),
-        radial-gradient(circle at 16% 33%, #fff0bd 0 2px, transparent 3px),
-        radial-gradient(circle at 31% 14%, #e8c779 0 2px, transparent 3px),
-        radial-gradient(circle at 50% 50%, rgba(255, 231, 174, .18), transparent 35%);
+        radial-gradient(
+            circle,
+            rgba(255, 240, 189, 0.9) 1px,
+            transparent 3px
+        ),
+        radial-gradient(
+            circle,
+            rgba(232, 199, 121, 0.7) 1px,
+            transparent 3px
+        );
 
-    filter: drop-shadow(0 0 5px rgba(232, 199, 121, .8));
+    filter: drop-shadow(
+        0 0 12px rgba(232, 199, 121, 0.7)
+    );
 
     animation: fireworkBurst 4s ease-in-out infinite;
 }
@@ -78,41 +88,28 @@
 
 @keyframes fireworkBurst {
     0%, 100% {
-        opacity: 0;
-        transform: scale(.25) rotate(0deg);
+        transform: scale(0.65) rotate(0deg);
+        opacity: 0.25;
     }
 
-    15% {
-        opacity: .9;
-    }
-
-    40% {
-        opacity: .65;
-        transform: scale(1) rotate(20deg);
-    }
-
-    65% {
-        opacity: .3;
-        transform: scale(1.2) rotate(35deg);
-    }
-
-    80% {
-        opacity: 0;
+    50% {
         transform: scale(1.35) rotate(45deg);
+        opacity: 0.9;
     }
 }
 
-/* ========================================
-   CARD DE LOGIN
-======================================== */
+/* CARTÃO PRINCIPAL */
 
 .login-card {
     position: relative;
     z-index: 1;
 
+    box-sizing: border-box;
+
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
+
     max-width: none;
 
     padding: 90px 24px 40px;
@@ -123,37 +120,37 @@
     align-items: center;
 
     background:
-        radial-gradient(circle at 8% 88%, rgba(218, 181, 105, .15) 0 2px, transparent 4px),
-        radial-gradient(circle at 92% 88%, rgba(255, 231, 174, .17) 0 3px, transparent 5px),
-        radial-gradient(circle at 15% 42%, rgba(255, 240, 189, .45) 0 1px, transparent 2px),
-        radial-gradient(circle at 85% 35%, rgba(255, 240, 189, .4) 0 1px, transparent 2px),
-        radial-gradient(circle at 25% 70%, rgba(232, 199, 121, .35) 0 1px, transparent 2px),
-        radial-gradient(circle at 75% 65%, rgba(232, 199, 121, .35) 0 1px, transparent 2px),
-        radial-gradient(ellipse at 50% 0%, rgba(218, 181, 105, .12), transparent 42%),
-        radial-gradient(ellipse at 0% 100%, rgba(149, 103, 255, .10), transparent 40%),
-        linear-gradient(145deg, #11172d, #080b1c 75%);
+        radial-gradient(
+            circle at 50% 10%,
+            rgba(232, 199, 121, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(149, 103, 255, 0.12),
+            transparent 40%
+        ),
+        linear-gradient(
+            160deg,
+            rgba(16, 16, 39, 0.98),
+            rgba(8, 11, 28, 0.98)
+        );
 
-    border: 1px solid rgba(232, 199, 121, .18);
+    border: 1px solid rgba(232, 199, 121, 0.18);
     border-radius: 0;
 
     text-align: center;
 
     box-shadow:
-        inset 0 0 25px rgba(232, 199, 121, .025);
+        inset 0 0 60px rgba(232, 199, 121, 0.035);
 
     overflow: hidden;
     isolation: isolate;
 }
 
-/* ========================================
-   DETALHE DOURADO SUPERIOR
-======================================== */
-
 .login-card::before {
     content: "";
-
     position: absolute;
-    z-index: 0;
 
     top: 0;
     left: 0;
@@ -162,81 +159,51 @@
     height: 76px;
 
     background:
-        radial-gradient(circle at 8% 30%, rgba(255, 231, 174, .9) 0 1px, transparent 3px),
-        radial-gradient(circle at 22% 55%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
-        radial-gradient(circle at 38% 25%, rgba(255, 231, 174, .7) 0 1px, transparent 3px),
-        radial-gradient(circle at 54% 45%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
-        radial-gradient(circle at 72% 25%, rgba(255, 231, 174, .8) 0 1px, transparent 3px),
-        radial-gradient(circle at 90% 50%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
-        linear-gradient(180deg, rgba(218, 181, 105, .13), transparent 2px);
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(232, 199, 121, 0.12),
+            transparent
+        );
 
-    opacity: .9;
     pointer-events: none;
 }
-
-/* ========================================
-   BRILHO DECORATIVO
-======================================== */
 
 .login-card::after {
     content: "✦";
 
     position: absolute;
-    z-index: 0;
-
     top: 35px;
     right: 9%;
 
-    color: rgba(255, 231, 174, .65);
+    color: #fff0bd;
     font-size: 22px;
 
     text-shadow:
-        0 0 10px rgba(218, 181, 105, .5),
-        0 0 25px rgba(218, 181, 105, .25);
+        0 0 8px rgba(232, 199, 121, 0.9),
+        0 0 20px rgba(232, 199, 121, 0.6);
 
-    animation: loginSparkle 3s ease-in-out infinite;
-
-    pointer-events: none;
+    animation: loginSparkle 2.5s ease-in-out infinite;
 }
-
-@keyframes loginSparkle {
-    0%, 100% {
-        opacity: .45;
-        transform: scale(.85) rotate(0deg);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.15) rotate(20deg);
-    }
-}
-
-/* ========================================
-   BRILHO AMBIENTE
-======================================== */
-
-@keyframes ambientGlow {
-    from {
-        filter: brightness(1);
-    }
-
-    to {
-        filter: brightness(1.09);
-    }
-}
-
-/* ========================================
-   CONTEÚDO ACIMA DA DECORAÇÃO
-======================================== */
 
 .login-card > * {
     position: relative;
     z-index: 1;
 }
 
-/* ========================================
-   BANNER
-======================================== */
+@keyframes loginSparkle {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.8) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(25deg);
+    }
+}
+
+/* BANNER */
 
 .login-banner {
     width: 100%;
@@ -249,224 +216,78 @@
     margin: 0 auto 22px;
 
     border-radius: 16px;
-
-    border: 2px solid rgba(218, 181, 105, .55);
+    border: 2px solid rgba(232, 199, 121, 0.35);
 
     box-shadow:
-        0 0 0 4px rgba(218, 181, 105, .08),
-        0 8px 28px rgba(0, 0, 0, .35),
-        0 0 24px rgba(218, 181, 105, .13);
+        0 0 22px rgba(232, 199, 121, 0.16);
 
-    transition: transform .25s ease;
+    transition: 0.3s ease;
 }
 
-.login-banner:hover {
-    transform: scale(1.02);
-}
-
-/* ========================================
-   TÍTULO — RÉVEILLON 2027
-======================================== */
+/* TÍTULO */
 
 .login-title {
-    color: #f2d99e;
-
-    text-shadow:
-        0 0 12px rgba(218, 181, 105, .35),
-        0 0 25px rgba(218, 181, 105, .16);
-
-    letter-spacing: 2px;
-
-    animation: titleGlow 4s ease-in-out infinite;
-}
-
-@keyframes titleGlow {
-    0%, 100% {
-        text-shadow:
-            0 0 12px rgba(218, 181, 105, .3),
-            0 0 25px rgba(218, 181, 105, .12);
-    }
-
-    50% {
-        text-shadow:
-            0 0 16px rgba(255, 231, 174, .65),
-            0 0 35px rgba(218, 181, 105, .3);
-    }
+    color: #fff0bd;
+    text-align: center;
 }
 
 .login-title::after {
     content: "✦ RÉVEILLON 2027 ✦";
 
     display: block;
-    margin-top: 12px;
+
+    margin-top: 10px;
 
     color: #e8c779;
-
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 4px;
-
-    text-shadow: 0 0 12px rgba(218, 181, 105, .35);
+    font-size: 12px;
+    letter-spacing: 3px;
 }
 
-/* ========================================
-   BOTÕES DE LOGIN
-======================================== */
+/* BOTÕES */
 
 .login-btn {
-    position: relative;
-    overflow: hidden;
-
     width: 100%;
     max-width: 420px;
+
     min-height: 49px;
 
     margin-top: 13px;
     padding: 12px 18px;
 
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     gap: 10px;
 
     border-radius: 12px;
 
-    font-size: 15px;
-    font-weight: bold;
-
     cursor: pointer;
 
     transition:
-        transform .2s ease,
-        background .2s ease,
-        border-color .2s ease,
-        box-shadow .2s ease;
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-/* ========================================
-   GOOGLE
-======================================== */
+.login-google,
+.login-btn.visitante {
+    border: 1px solid rgba(232, 199, 121, 0.35);
+}
 
-.login-google {
-    background: linear-gradient(
-        110deg,
-        rgba(218, 181, 105, .17),
-        rgba(218, 181, 105, .07)
-    );
-
-    color: #f2d99e;
-
-    border: 1px solid rgba(218, 181, 105, .55);
+.login-google:hover,
+.login-btn.visitante:hover {
+    transform: translateY(-2px);
 
     box-shadow:
-        0 4px 18px rgba(218, 181, 105, .09),
-        inset 0 0 12px rgba(218, 181, 105, .04);
+        0 0 18px rgba(232, 199, 121, 0.18);
 }
 
-.login-google:hover {
-    transform: translateY(-3px);
-
-    border-color: #f2d99e;
-    background: rgba(218, 181, 105, .22);
-
-    box-shadow: 0 7px 22px rgba(218, 181, 105, .18);
-}
-
-/* ========================================
-   VISITANTE
-======================================== */
-
-.login-btn.visitante {
-    background: linear-gradient(
-        110deg,
-        rgba(149, 103, 255, .15),
-        rgba(218, 181, 105, .08)
-    );
-
-    color: #d5c5ff;
-
-    border: 1px solid rgba(149, 103, 255, .45);
-}
-
-.login-btn.visitante:hover {
-    transform: translateY(-3px);
-
-    background: rgba(149, 103, 255, .21);
-    border-color: rgba(167, 139, 250, .8);
-
-    box-shadow: 0 7px 20px rgba(149, 103, 255, .18);
-}
-
-/* ========================================
-   CLIQUE
-======================================== */
-
-.login-btn:active {
-    transform: scale(.98);
-}
-
-/* ========================================
-   BRILHO PASSANDO NOS BOTÕES
-======================================== */
-
-.login-btn::after {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: -100%;
-
-    width: 60%;
-    height: 100%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, .18),
-        transparent
-    );
-
-    transform: skewX(-20deg);
-    transition: left .6s ease;
-
-    pointer-events: none;
-}
-
-.login-btn:hover::after {
-    left: 130%;
-}
-
-/* ========================================
-   STATUS ONLINE
-======================================== */
+/* STATUS */
 
 .status-online {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 8px;
-
-    color: #9be2c5;
-
-    text-shadow: 0 0 10px rgba(65, 175, 130, .2);
+    color: #8df5c1;
 }
 
-.status-online .dot {
-    width: 9px;
-    height: 9px;
-
-    background: #41af82;
-    border-radius: 50%;
-
-    box-shadow: 0 0 9px rgba(65, 175, 130, .5);
-
-    animation: none;
-}
-
-/* ========================================
-   CELULAR
-======================================== */
+/* RESPONSIVIDADE */
 
 @media (max-width: 500px) {
     #loginScreen {
@@ -500,23 +321,18 @@
 
     .login-title::after {
         font-size: 11px;
-        letter-spacing: 3px;
     }
 }
 
-/* ========================================
-   TELAS COM POUCA ALTURA
-======================================== */
+/* TELAS BAIXAS */
 
 @media (max-height: 650px) {
     .login-card {
         padding-top: 85px;
-        padding-bottom: 25px;
     }
 
     .login-banner {
         max-width: 280px;
-        margin-bottom: 12px;
     }
 
     .login-btn {
@@ -524,34 +340,26 @@
     }
 }
 
-/* ========================================
-   DESATIVAR NEVE — EDIÇÃO 2027
-======================================== */
+/* NEVE DESATIVADA NA TELA DE LOGIN */
 
 #pnSnow {
     display: none !important;
 }
 
-/* ========================================
-   ACESSIBILIDADE
-======================================== */
+/* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    #loginScreen *,
+    #loginScreen *::before,
+    #loginScreen *::after {
         animation: none !important;
         transition: none !important;
     }
 }
 
-/* ========================================
-   FOCO — SEM CONTORNO INDESEJADO
-======================================== */
+/* FOCO */
 
-.login-card:focus,
-.login-card:focus-visible,
-#loginScreen:focus,
-#loginScreen:focus-visible {
-    outline: none !important;
+.login-card button:focus,
+.login-card a:focus {
+    outline: none;
 }
