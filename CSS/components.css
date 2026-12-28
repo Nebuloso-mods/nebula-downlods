@@ -1,6 +1,17 @@
 
 /* ========================================
    CARDS — PORTAL NEBULOSO
+   EDIÇÃO RÉVEILLON 2027
+======================================== */
+
+:root {
+    --pn-gold: #e8c779;
+    --pn-gold-light: #fff0bd;
+    --pn-gold-soft: rgba(232, 199, 121, 0.13);
+}
+
+/* ========================================
+   CARDS
 ======================================== */
 
 .card {
@@ -10,8 +21,8 @@
     background:
         radial-gradient(
             circle at 100% 0%,
-            rgba(226, 190, 112, 0.045),
-            transparent 35%
+            rgba(232, 199, 121, 0.09),
+            transparent 38%
         ),
         linear-gradient(
             145deg,
@@ -19,7 +30,7 @@
             rgba(10, 17, 32, 0.96)
         );
 
-    border: 1px solid rgba(0, 210, 225, 0.20);
+    border: 1px solid rgba(232, 199, 121, 0.19);
     padding: 18px;
     border-radius: 17px;
     text-align: center;
@@ -46,14 +57,14 @@
         135deg,
         rgba(149, 103, 255, 0.07),
         transparent 45%,
-        rgba(0, 217, 232, 0.06)
+        rgba(232, 199, 121, 0.07)
     );
 
     opacity: 0;
     transition: opacity .3s ease;
 }
 
-/* DETALHE NATALINO */
+/* DETALHE DOURADO */
 
 .card::after {
     content: "";
@@ -66,22 +77,22 @@
 
     background: linear-gradient(
         90deg,
-        rgba(211, 75, 91, .75),
-        rgba(226, 190, 112, .8),
-        rgba(65, 175, 130, .75)
+        transparent,
+        var(--pn-gold-light),
+        var(--pn-gold)
     );
 
-    opacity: .7;
+    opacity: .85;
     pointer-events: none;
 }
 
 .card:hover {
-    border-color: rgba(0, 220, 255, 0.48);
+    border-color: rgba(232, 199, 121, 0.55);
     transform: translateY(-3px);
 
     box-shadow:
         0 14px 32px rgba(0, 0, 0, 0.25),
-        0 0 18px rgba(0, 210, 255, 0.07),
+        0 0 18px rgba(232, 199, 121, 0.07),
         inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
@@ -129,7 +140,7 @@
     background: linear-gradient(
         115deg,
         transparent 30%,
-        rgba(255, 255, 255, 0.055) 50%,
+        rgba(255, 240, 189, 0.09) 50%,
         transparent 70%
     );
 
@@ -153,23 +164,23 @@
     margin-top: 12px;
     padding: 10px 18px;
 
-    border: 1px solid rgba(0, 220, 255, 0.35);
+    border: 1px solid rgba(232, 199, 121, 0.45);
     border-radius: 10px;
 
     background: linear-gradient(
         110deg,
-        #00c8d4,
-        #35dce5
+        #e8c779,
+        #fff0bd
     );
 
-    color: #04151b;
+    color: #171321;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
 
     box-shadow:
-        0 4px 14px rgba(0, 200, 220, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        0 4px 14px rgba(232, 199, 121, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
 
     transition:
         background .25s ease,
@@ -179,18 +190,17 @@
 }
 
 .card a:hover {
-    background: #65eaf0;
-    border-color: rgba(101, 234, 240, 0.8);
+    background: #fff0bd;
+    border-color: rgba(255, 240, 189, 0.8);
     transform: translateY(-2px);
 
     box-shadow:
-        0 8px 20px rgba(0, 210, 225, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        0 8px 20px rgba(232, 199, 121, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .card a:active {
     transform: translateY(0) scale(.98);
-    box-shadow: 0 2px 8px rgba(0, 210, 225, 0.12);
 }
 
 /* ========================================
@@ -200,7 +210,7 @@
 .pagina .hero h1,
 .hero h1 {
     position: relative;
-    color: #35dce5;
+    color: var(--pn-gold-light);
     text-shadow: none;
     animation: none;
     transition: color .25s ease;
@@ -210,20 +220,20 @@
     margin-top: 10px;
     font-size: 18px;
     font-weight: bold;
-    color: #35dce5;
+    color: var(--pn-gold);
     text-shadow: none;
     animation: none;
 }
 
 .titulo-especial,
 .titulo-neon {
-    color: #35dce5 !important;
+    color: var(--pn-gold-light) !important;
     text-shadow: none;
     animation: none;
 }
 
 .titulo-dourado {
-    color: #f0ce65 !important;
+    color: var(--pn-gold) !important;
     text-shadow: none;
     animation: none;
 }
@@ -253,7 +263,7 @@
     box-sizing: border-box;
 
     background: rgba(12, 22, 36, 0.95);
-    border: 1px solid rgba(0, 210, 225, 0.3);
+    border: 1px solid rgba(232, 199, 121, 0.28);
     border-radius: 12px;
 
     color: #e8f0f5;
@@ -276,10 +286,10 @@
 
 #pesquisa:focus {
     background: rgba(14, 25, 43, 0.98);
-    border-color: #35dce5;
+    border-color: var(--pn-gold);
 
     box-shadow:
-        0 0 0 3px rgba(53, 220, 229, 0.11),
+        0 0 0 3px rgba(232, 199, 121, 0.11),
         0 5px 18px rgba(0, 0, 0, 0.16);
 }
 
