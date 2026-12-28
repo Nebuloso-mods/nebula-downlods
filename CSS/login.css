@@ -1,7 +1,7 @@
 
 /* ========================================
    LOGIN — PORTAL NEBULOSO
-   EDIÇÃO ESPECIAL DE NATAL 🎄
+   RÉVEILLON 2027 ✨
 ======================================== */
 
 #loginScreen {
@@ -19,9 +19,9 @@
     padding: 0;
 
     background:
-        radial-gradient(ellipse at 15% 15%, rgba(65, 175, 130, .22), transparent 38%),
-        radial-gradient(ellipse at 85% 80%, rgba(190, 55, 75, .20), transparent 40%),
-        #303b50;
+        radial-gradient(ellipse at 15% 15%, rgba(218, 181, 105, .16), transparent 38%),
+        radial-gradient(ellipse at 85% 80%, rgba(149, 103, 255, .13), transparent 40%),
+        #080b1c;
 
     z-index: 99999;
     overflow-y: auto;
@@ -48,9 +48,9 @@
     align-items: center;
 
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(65, 175, 130, .15), transparent 42%),
-        radial-gradient(ellipse at 0% 100%, rgba(190, 55, 75, .12), transparent 40%),
-        linear-gradient(145deg, #111b30, #080e1e 75%);
+        radial-gradient(ellipse at 50% 0%, rgba(218, 181, 105, .12), transparent 42%),
+        radial-gradient(ellipse at 0% 100%, rgba(149, 103, 255, .10), transparent 40%),
+        linear-gradient(145deg, #11172d, #080b1c 75%);
 
     border: none;
     border-radius: 0;
@@ -64,7 +64,7 @@
 }
 
 /* ========================================
-   GUIRLANDA / RAMOS NATALINOS
+   DETALHE DOURADO SUPERIOR
 ======================================== */
 
 .login-card::before {
@@ -80,71 +80,56 @@
     height: 76px;
 
     background:
-        radial-gradient(ellipse at 50% 0%, transparent 55%, rgba(65, 175, 130, .2) 56%, transparent 61%),
-        radial-gradient(circle at 12px 24px, #d34b5b 0 3px, transparent 4px),
-        radial-gradient(circle at 36px 29px, #e2be70 0 3px, transparent 4px),
-        radial-gradient(circle at 60px 24px, #41af82 0 4px, transparent 5px),
-        radial-gradient(circle at 84px 29px, #d34b5b 0 3px, transparent 4px),
-        radial-gradient(circle at 108px 24px, #e2be70 0 3px, transparent 4px),
-        linear-gradient(180deg, rgba(65, 175, 130, .25), transparent 2px);
+        radial-gradient(circle at 8% 30%, rgba(255, 231, 174, .9) 0 1px, transparent 3px),
+        radial-gradient(circle at 22% 55%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
+        radial-gradient(circle at 38% 25%, rgba(255, 231, 174, .7) 0 1px, transparent 3px),
+        radial-gradient(circle at 54% 45%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
+        radial-gradient(circle at 72% 25%, rgba(255, 231, 174, .8) 0 1px, transparent 3px),
+        radial-gradient(circle at 90% 50%, rgba(218, 181, 105, .8) 0 2px, transparent 4px),
+        linear-gradient(180deg, rgba(218, 181, 105, .13), transparent 2px);
 
-    background-size:
-        100% 65px,
-        120px 42px,
-        120px 42px,
-        120px 42px,
-        120px 42px,
-        120px 42px,
-        100% 2px;
+    background-size: 100% 76px;
 
-    background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
-
-    opacity: .95;
+    opacity: .9;
     pointer-events: none;
 }
 
 /* ========================================
-   LUZES DE NATAL
+   BRILHO DECORATIVO
 ======================================== */
 
 .login-card::after {
-    content: "";
+    content: "✦";
 
     position: absolute;
     z-index: 0;
 
-    top: 48px;
-    left: 0;
+    top: 35px;
+    right: 9%;
 
-    width: 100%;
-    height: 30px;
+    color: rgba(255, 231, 174, .65);
 
-    background:
-        radial-gradient(ellipse at 10% 0%, transparent 40%, rgba(226, 190, 112, .6) 42%, transparent 45%),
-        radial-gradient(circle, #e2be70 0 3px, transparent 5px),
-        radial-gradient(circle, #d34b5b 0 3px, transparent 5px),
-        radial-gradient(circle, #41af82 0 3px, transparent 5px),
-        radial-gradient(circle, #55dce5 0 3px, transparent 5px);
+    font-size: 22px;
 
-    background-size:
-        100% 20px,
-        85px 24px,
-        85px 24px,
-        85px 24px,
-        85px 24px;
+    text-shadow:
+        0 0 10px rgba(218, 181, 105, .5),
+        0 0 25px rgba(218, 181, 105, .25);
 
-    background-position:
-        center top,
-        0 5px,
-        21px 13px,
-        42px 5px,
-        63px 13px;
-
-    background-repeat: repeat-x;
-
-    filter: drop-shadow(0 0 5px rgba(226, 190, 112, .35));
+    animation: loginSparkle 3s ease-in-out infinite;
 
     pointer-events: none;
+}
+
+@keyframes loginSparkle {
+    0%, 100% {
+        opacity: .45;
+        transform: scale(.85) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(20deg);
+    }
 }
 
 /* ========================================
@@ -172,12 +157,12 @@
 
     border-radius: 16px;
 
-    border: 2px solid rgba(226, 190, 112, .55);
+    border: 2px solid rgba(218, 181, 105, .55);
 
     box-shadow:
-        0 0 0 4px rgba(65, 175, 130, .10),
+        0 0 0 4px rgba(218, 181, 105, .08),
         0 8px 28px rgba(0, 0, 0, .35),
-        0 0 24px rgba(226, 190, 112, .12);
+        0 0 24px rgba(218, 181, 105, .13);
 
     transition: transform .25s ease;
 }
@@ -187,33 +172,33 @@
 }
 
 /* ========================================
-   TÍTULO — ESPECIAL DE NATAL
+   TÍTULO — RÉVEILLON 2027
 ======================================== */
 
 .login-title {
-    color: #65e5ed;
+    color: #f2d99e;
 
     text-shadow:
-        0 0 12px rgba(0, 217, 255, .35),
-        0 0 25px rgba(0, 217, 255, .16);
+        0 0 12px rgba(218, 181, 105, .35),
+        0 0 25px rgba(218, 181, 105, .16);
 
     letter-spacing: 2px;
 }
 
 .login-title::after {
-    content: "✦ FELIZ NATAL ✦";
+    content: "✦ RÉVEILLON 2027 ✦";
 
     display: block;
 
     margin-top: 12px;
 
-    color: #e2be70;
+    color: #e8c779;
 
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 4px;
 
-    text-shadow: 0 0 12px rgba(226, 190, 112, .35);
+    text-shadow: 0 0 12px rgba(218, 181, 105, .35);
 }
 
 /* ========================================
@@ -257,26 +242,26 @@
 .login-google {
     background: linear-gradient(
         110deg,
-        rgba(0, 190, 205, .18),
-        rgba(0, 190, 205, .07)
+        rgba(218, 181, 105, .17),
+        rgba(218, 181, 105, .07)
     );
 
-    color: #70e7ed;
+    color: #f2d99e;
 
-    border: 1px solid rgba(0, 210, 225, .55);
+    border: 1px solid rgba(218, 181, 105, .55);
 
     box-shadow:
-        0 4px 18px rgba(0, 200, 220, .10),
-        inset 0 0 12px rgba(0, 210, 225, .04);
+        0 4px 18px rgba(218, 181, 105, .09),
+        inset 0 0 12px rgba(218, 181, 105, .04);
 }
 
 .login-google:hover {
     transform: translateY(-3px);
 
-    border-color: #35dce5;
-    background: rgba(0, 190, 205, .22);
+    border-color: #f2d99e;
+    background: rgba(218, 181, 105, .22);
 
-    box-shadow: 0 7px 22px rgba(0, 210, 225, .20);
+    box-shadow: 0 7px 22px rgba(218, 181, 105, .18);
 }
 
 /* ========================================
@@ -286,22 +271,22 @@
 .login-btn.visitante {
     background: linear-gradient(
         110deg,
-        rgba(139, 92, 246, .15),
-        rgba(65, 175, 130, .08)
+        rgba(149, 103, 255, .15),
+        rgba(218, 181, 105, .08)
     );
 
-    color: #c4b5fd;
+    color: #d5c5ff;
 
-    border: 1px solid rgba(139, 92, 246, .45);
+    border: 1px solid rgba(149, 103, 255, .45);
 }
 
 .login-btn.visitante:hover {
     transform: translateY(-3px);
 
-    background: rgba(139, 92, 246, .21);
+    background: rgba(149, 103, 255, .21);
     border-color: rgba(167, 139, 250, .8);
 
-    box-shadow: 0 7px 20px rgba(139, 92, 246, .18);
+    box-shadow: 0 7px 20px rgba(149, 103, 255, .18);
 }
 
 /* ========================================
@@ -378,11 +363,11 @@
 
 .login-card {
     background-image:
-        radial-gradient(circle at 8% 88%, rgba(211, 75, 91, .13) 0 3px, transparent 4px),
-        radial-gradient(circle at 92% 88%, rgba(226, 190, 112, .15) 0 4px, transparent 5px),
-        radial-gradient(ellipse at 50% 0%, rgba(65, 175, 130, .15), transparent 42%),
-        radial-gradient(ellipse at 0% 100%, rgba(190, 55, 75, .12), transparent 40%),
-        linear-gradient(145deg, #111b30, #080e1e 75%);
+        radial-gradient(circle at 8% 88%, rgba(218, 181, 105, .15) 0 2px, transparent 4px),
+        radial-gradient(circle at 92% 88%, rgba(255, 231, 174, .17) 0 3px, transparent 5px),
+        radial-gradient(ellipse at 50% 0%, rgba(218, 181, 105, .12), transparent 42%),
+        radial-gradient(ellipse at 0% 100%, rgba(149, 103, 255, .10), transparent 40%),
+        linear-gradient(145deg, #11172d, #080b1c 75%);
 }
 
 /* ========================================
@@ -453,17 +438,9 @@
 }
 
 /* ========================================
-   NEVE SOBRE A TELA DE LOGIN ❄️
+   DESATIVAR NEVE — EDIÇÃO 2027
 ======================================== */
 
 #pnSnow {
-    position: fixed !important;
-    inset: 0 !important;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    z-index: 100000 !important;
-
-    pointer-events: none !important;
+    display: none !important;
 }
