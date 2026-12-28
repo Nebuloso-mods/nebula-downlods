@@ -907,3 +907,90 @@ MULTIDÃO SVG ANIMADA — RÉVEILLON 2027
         animation: none !important;
     }
 }
+
+/* ========================================
+CONTAGEM REGRESSIVA — RÉVEILLON 2027
+======================================== */
+
+.pn-countdown {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    margin: 0 auto 12px;
+    text-align: center;
+}
+
+.pn-countdown-title {
+    color: #e8c779;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+
+    text-shadow: 0 0 12px rgba(232, 199, 121, .5);
+}
+
+.pn-countdown-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.pn-time-unit {
+    min-width: 58px;
+    padding: 9px 5px;
+
+    border: 1px solid rgba(232, 199, 121, .4);
+    border-radius: 12px;
+
+    background: rgba(8, 11, 28, .78);
+    box-shadow: 0 0 15px rgba(232, 199, 121, .10);
+}
+
+.pn-time-unit strong {
+    display: block;
+    color: #f5d995;
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.2;
+
+    text-shadow: 0 0 12px rgba(232, 199, 121, .55);
+    font-variant-numeric: tabular-nums;
+}
+
+.pn-time-unit span {
+    display: block;
+    margin-top: 4px;
+
+    color: #c5b58d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 500px) {
+    .pn-countdown {
+        margin-bottom: 10px;
+    }
+
+    .pn-countdown-timer {
+        gap: 6px;
+    }
+
+    .pn-time-unit {
+        min-width: 0;
+        flex: 1;
+        max-width: 70px;
+        padding: 8px 3px;
+    }
+
+    .pn-time-unit strong {
+        font-size: 21px;
+    }
+
+    .pn-time-unit span {
+        font-size: 8px;
+    }
+}
