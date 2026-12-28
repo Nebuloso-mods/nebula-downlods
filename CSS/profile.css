@@ -1,7 +1,7 @@
 
 /* ========================================
    PERFIL DO USUÁRIO — PORTAL NEBULOSO
-   INTEGRADO À ABA PERFIL
+   TEMA RÉVEILLON 2027
 ======================================== */
 
 #userInfo {
@@ -22,19 +22,19 @@
     background:
         radial-gradient(
             circle at 100% 0%,
-            rgba(0, 217, 232, 0.07),
+            rgba(232, 199, 121, 0.09),
             transparent 38%
         ),
         linear-gradient(
             135deg,
-            rgba(17, 27, 48, 0.98),
-            rgba(8, 14, 30, 0.98)
+            rgba(35, 30, 43, 0.98),
+            rgba(12, 14, 30, 0.98)
         );
 
-    border: 1px solid rgba(0, 210, 225, 0.3);
+    border: 1px solid rgba(232, 199, 121, 0.3);
     border-radius: 15px;
 
-    color: #55dce5;
+    color: #e8c779;
     font-weight: bold;
     cursor: default;
 
@@ -48,11 +48,11 @@
 }
 
 #userInfo:hover {
-    border-color: rgba(0, 220, 255, 0.55);
+    border-color: rgba(255, 230, 170, 0.55);
 
     box-shadow:
         0 10px 28px rgba(0, 0, 0, 0.3),
-        0 0 16px rgba(0, 210, 225, 0.06),
+        0 0 16px rgba(232, 199, 121, 0.08),
         inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
@@ -75,14 +75,14 @@
     flex-shrink: 0;
 
     border-radius: 50%;
-    border: 2px solid #35dce5;
+    border: 2px solid #e8c779;
 
     object-fit: cover;
     background: rgba(0, 0, 0, 0.3);
 
     box-shadow:
-        0 0 0 3px rgba(0, 210, 225, 0.07),
-        0 0 12px rgba(0, 210, 225, 0.16);
+        0 0 0 3px rgba(232, 199, 121, 0.08),
+        0 0 12px rgba(232, 199, 121, 0.16);
 
     transition:
         border-color .25s ease,
@@ -90,11 +90,11 @@
 }
 
 #userInfo:hover #userPhoto {
-    border-color: #a0f4e0;
+    border-color: #fff0bd;
 
     box-shadow:
-        0 0 0 3px rgba(0, 210, 225, 0.1),
-        0 0 15px rgba(0, 210, 225, 0.2);
+        0 0 0 3px rgba(232, 199, 121, 0.12),
+        0 0 15px rgba(232, 199, 121, 0.22);
 }
 
 /* INFORMAÇÕES */
@@ -105,7 +105,7 @@
 }
 
 .pn-profile-title {
-    color: #55dce5;
+    color: #f2d99e;
     font-size: 14px;
     font-weight: bold;
 }
@@ -138,7 +138,7 @@
 
     background: transparent !important;
     border: 0 !important;
-    border-top: 1px solid rgba(0, 210, 225, 0.2) !important;
+    border-top: 1px solid rgba(232, 199, 121, 0.22) !important;
     border-radius: 0 !important;
 
     box-shadow: none !important;
@@ -155,11 +155,11 @@
     padding: 10px 12px;
     margin: 0;
 
-    border: 1px solid rgba(0, 210, 225, 0.2);
+    border: 1px solid rgba(232, 199, 121, 0.2);
     border-radius: 10px;
 
     background: rgba(255, 255, 255, 0.035);
-    color: #e8f0f5;
+    color: #e8edf5;
 
     text-align: left;
     font-size: 13px;
@@ -174,21 +174,21 @@
 }
 
 #profileMenu button:hover {
-    border-color: rgba(0, 210, 225, 0.5);
+    border-color: rgba(232, 199, 121, 0.5);
 
     background:
         linear-gradient(
             100deg,
-            rgba(0, 190, 205, 0.13),
-            rgba(0, 190, 205, 0.04)
+            rgba(232, 199, 121, 0.13),
+            rgba(232, 199, 121, 0.04)
         );
 
-    box-shadow: inset 3px 0 0 rgba(0, 217, 232, 0.65);
+    box-shadow: inset 3px 0 0 rgba(232, 199, 121, 0.7);
     transform: none;
 }
 
 #profileMenu button:active {
-    background: rgba(0, 190, 205, 0.18);
+    background: rgba(232, 199, 121, 0.18);
 }
 
 #profileMenu button:last-child {
@@ -215,9 +215,9 @@
     display: none;
     margin-top: 0;
 
-    color: #55dce5 !important;
-    background: rgba(0, 217, 232, 0.12) !important;
-    border-color: rgba(0, 217, 232, 0.4) !important;
+    color: #f2d99e !important;
+    background: rgba(232, 199, 121, 0.12) !important;
+    border-color: rgba(232, 199, 121, 0.4) !important;
 }
 
 /* ACESSIBILIDADE */
