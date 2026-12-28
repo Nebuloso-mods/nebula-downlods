@@ -233,6 +233,9 @@ FOGOS REALISTAS — RÉVEILLON 2027 🎆
 
 /* EXPLOSÃO DOURADA */
 
+
+/* EXPLOSÃO GRANDE DOURADA */
+
 @keyframes pnBurst {
     0%, 39% {
         opacity: 0;
@@ -241,31 +244,31 @@ FOGOS REALISTAS — RÉVEILLON 2027 🎆
 
     44% {
         opacity: 1;
-        transform: scale(.25) rotate(20deg);
+        transform: scale(.7) rotate(20deg);
     }
 
     55% {
         opacity: 1;
-        transform: scale(1) rotate(70deg);
+        transform: scale(2.8) rotate(70deg);
     }
 
     68% {
-        opacity: .8;
-        transform: scale(1.45) rotate(130deg);
+        opacity: .9;
+        transform: scale(4.5) rotate(130deg);
     }
 
     82% {
-        opacity: 0;
-        transform: scale(1.9) rotate(180deg);
+        opacity: .5;
+        transform: scale(5.5) rotate(180deg);
     }
 
     100% {
         opacity: 0;
-        transform: scale(1.9) rotate(180deg);
+        transform: scale(6) rotate(220deg);
     }
 }
 
-/* EXPLOSÃO ROXA */
+/* EXPLOSÃO GRANDE ROXA */
 
 @keyframes pnBurstSecond {
     0%, 41% {
@@ -274,25 +277,31 @@ FOGOS REALISTAS — RÉVEILLON 2027 🎆
     }
 
     46% {
-        opacity: .9;
-        transform: scale(.3) rotate(-20deg);
+        opacity: 1;
+        transform: scale(.8) rotate(-20deg);
     }
 
     58% {
         opacity: 1;
-        transform: scale(1.2) rotate(-80deg);
+        transform: scale(3.2) rotate(-80deg);
     }
 
     72% {
-        opacity: .7;
-        transform: scale(1.7) rotate(-140deg);
+        opacity: .8;
+        transform: scale(4.8) rotate(-140deg);
     }
 
-    84%, 100% {
+    84% {
+        opacity: .4;
+        transform: scale(5.8) rotate(-180deg);
+    }
+
+    100% {
         opacity: 0;
-        transform: scale(2) rotate(-180deg);
+        transform: scale(6.2) rotate(-220deg);
     }
 }
+
 
 /* ========================================
 CARD DE LOGIN
