@@ -186,3 +186,43 @@ body {
         transform: none;
     }
 }
+/* ========================================
+   APRESENTAÇÃO PÚBLICA — PORTAL NEBULOSO
+======================================== */
+
+.pn-public-info {
+    max-width: 520px;
+    margin: 22px auto 0;
+    padding: 18px;
+    text-align: center;
+
+    background: rgba(8, 11, 28, 0.72);
+    border: 1px solid rgba(0, 217, 232, 0.25);
+    border-radius: 16px;
+
+    box-shadow: 0 0 22px rgba(0, 217, 232, 0.08);
+}
+
+.pn-public-info h2 {
+    margin: 0 0 10px;
+    color: #00d9e8;
+    font-size: 19px;
+}
+
+.pn-public-info p {
+    margin: 0;
+    color: #d5d9e8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+    .pn-public-info {
+        margin-top: 18px;
+        padding: 15px;
+    }
+
+    .pn-public-info h2 {
+        font-size: 17px;
+    }
+}
