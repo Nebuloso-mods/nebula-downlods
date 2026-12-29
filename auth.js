@@ -87,7 +87,7 @@ export function configurarAuth({ auth, db, mostrarSite, mostrarLogin }) {
         </h2>
 
         <p style="font-size:14px;">
-          Escolha o apelido que aparecerá no Chat Nebuloso.
+          Escolha o apelido que aparecerá no seu perfil do Portal Nebuloso.
         </p>
 
         <input
