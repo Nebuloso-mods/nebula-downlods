@@ -1,0 +1,29 @@
+name: APAGAR conta de teste
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmacao:
+        description: "Digite APAGAR para confirmar (não há como desfazer)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  apagar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install firebase-admin @supabase/supabase-js
+      - name: Apagar os dados da conta de teste
+        env:
+          CONFIRMACAO: ${{ inputs.confirmacao }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          UID_TESTE: ${{ secrets.UID_TESTE }}
+        run: node scripts/exclusao-conta.cjs
