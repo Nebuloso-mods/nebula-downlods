@@ -223,7 +223,7 @@ export function configurarAuth({ auth, db, mostrarSite, mostrarLogin }) {
     try {
       await setDoc(doc(db, "usuarios", user.uid), {
         apelido: apelido
-      });
+      }, { merge: true });
 
       window.meuApelido = apelido;
 
