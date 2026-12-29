@@ -1252,3 +1252,11 @@ body {
         -webkit-backdrop-filter: none !important;
     }
 }
+
+/* Menu da conta no computador */
+@media (min-width: 701px) {
+    .pn-service-menu {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+}
