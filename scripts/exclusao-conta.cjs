@@ -144,6 +144,11 @@ async function main() {
   checar(await supabase.from("discord_oauth_sessions").delete().or(filtros.join(",")), "sessões");
   checar(await supabase.from("discord_firebase_links").delete().eq("firebase_uid", uid), "ligações");
 
+  // Status da pessoa (presença)
+  const status = db.collection("status").doc(uid);
+  if ((await status.get()).exists) somar("Status");
+  await db.recursiveDelete(status);
+
   // 6. Perfil, pedido de exclusão e, por último, o login
   await db.recursiveDelete(db.collection("usuarios").doc(uid));
   await db.collection("exclusoes").doc(uid).delete();
