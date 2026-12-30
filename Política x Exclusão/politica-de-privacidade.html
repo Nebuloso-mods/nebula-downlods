@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,46 +9,23 @@
     <title>Política de Privacidade - Portal Nebuloso</title>
 
     <style>
-        body {
-            background: #050816;
-            color: #ffffff;
-            font-family: Arial, Helvetica, sans-serif;
-            padding: 30px;
-            line-height: 1.7;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
-
-        .card {
-            background: #101826;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
-        }
-
-        h1, h2 {
-            color: #00ffff;
-        }
-
-        a {
-            color: #00ffff;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-    </style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:radial-gradient(circle at top,#1d1145,#070b18 60%) fixed,#070b18;color:#e9e6f5;font:15px/1.7 system-ui,sans-serif}
+.abas{max-width:720px;margin:0 auto 14px;display:flex;gap:8px}
+.abas a{flex:1;padding:10px 4px;text-align:center;border:1px solid rgba(243,216,152,.35);border-radius:12px;color:#f3d898;text-decoration:none;font-weight:700;font-size:13px}
+.abas a[aria-current]{background:linear-gradient(90deg,#f3d898,#e0b860);color:#171033}
+.caixa{max-width:720px;margin:auto;padding:22px 20px;background:rgba(15,18,40,.92);border:1px solid rgba(139,92,246,.4);border-radius:18px;box-shadow:0 0 30px rgba(139,92,246,.2)}
+h1{color:#f3d898;font-size:24px;line-height:1.25;margin:0 0 12px;text-align:center}
+h2{color:#c4b5fd;font-size:17px;line-height:1.35;margin:28px 0 8px;padding-left:12px;border-left:3px solid #f3d898}
+a{color:#67e8f9;overflow-wrap:anywhere}
+li{margin-bottom:6px}
+</style>
 </head>
 
 <body>
+<nav class="abas" aria-label="Páginas legais"><a href="politica-de-privacidade.html" aria-current="page">Privacidade</a><a href="exclusao-de-dados.html">Exclusão</a><a href="termos-de-servico.html">Termos</a></nav>
+<div class="caixa">
 
 <div class="container">
 <div class="card">
@@ -237,5 +215,6 @@
 </div>
 </div>
 
+</div>
 </body>
 </html>
