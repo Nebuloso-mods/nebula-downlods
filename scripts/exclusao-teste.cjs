@@ -79,6 +79,9 @@ async function main() {
   await contar("Hall da Fama", db.collection("hall_da_fama").where("uid", "==", uid));
   if ((await db.collection("exclusoes").doc(uid).get()).exists) somar("Pedido de exclusão");
 
+  // Status da pessoa (presença)
+  if ((await db.collection("status").doc(uid).get()).exists) somar("Status");
+
   // Arquivos no Supabase
   async function arquivos(bucket, pasta) {
     let n = 0;
