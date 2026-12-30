@@ -285,6 +285,12 @@
       <span>Entrar com Google</span>
     </button>
 
+    <button type="button" id="loginDiscord" class="login-btn"
+      style="background:#5865F2;color:#fff;">
+      <span>🎮</span>
+      <span>Entrar com Discord</span>
+    </button>
+
     <button class="login-btn visitante"
       onclick="window.loginAnonimo()">
       <span>👤</span>
@@ -929,6 +935,7 @@ function mostrar(event, id) {
 import { auth, db } from "./firebase-config.js";
 import { configurarAuth } from "./auth.js";
 import "./exclusao.js";
+import "./discord.js";
 
 function mostrarSite() {
   const login = document.getElementById("loginScreen");
