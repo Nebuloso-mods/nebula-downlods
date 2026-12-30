@@ -819,8 +819,8 @@
           <button onclick="logout()">
             🚪 Sair
           </button>
-          <button type="button" onclick="location.href='Pol%C3%ADtica%20x%20Exclus%C3%A3o/exclusao-de-dados.html'">
-            🗑️ Excluir meus dados
+          <button type="button" id="excluirContaBtn">
+            🗑️ Excluir minha conta
           </button>
           <button id="installBtn">
             ⬇ Instalar App
@@ -928,6 +928,7 @@ function mostrar(event, id) {
 <script type="module">
 import { auth, db } from "./firebase-config.js";
 import { configurarAuth } from "./auth.js";
+import "./exclusao.js";
 
 function mostrarSite() {
   const login = document.getElementById("loginScreen");
