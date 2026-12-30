@@ -303,7 +303,8 @@ export function configurarAuth({ auth, db, mostrarSite, mostrarLogin }) {
       }
 
       if (userName) {
-        userName.textContent = user.displayName || "Visitante";
+        userName.textContent = user.displayName ||
+          (user.isAnonymous ? "Visitante" : "Minha conta");
       }
 
       if (userPhoto) {
