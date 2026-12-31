@@ -23,7 +23,9 @@ https://portalnebuloso.com.br/
 - Catálogo de mods.
 - Acesso ao aplicativo Portal Nebuloso.
 - Integração com a comunidade.
-- Login com Google ou acesso como visitante.
+- Login com Google ou Discord, ou acesso como visitante.
+- Exclusão da própria conta pelo site.
+- Política de Privacidade, Exclusão de Dados e Termos de Serviço.
 
 🛠️ Tecnologias
 
@@ -31,6 +33,12 @@ https://portalnebuloso.com.br/
 - Firebase.
 - Supabase.
 - Android.
+
+⚙️ Automações
+
+- Pedidos de exclusão: verificados uma vez por dia. Só apagam quando a variável EXCLUSAO_MODO é "apagar".
+- Limpeza do chat: remove mensagens vencidas.
+- Teste e exclusão manual: usam o segredo UID_TESTE. A exclusão pede a palavra APAGAR.
 
 📦 Repositório
 
