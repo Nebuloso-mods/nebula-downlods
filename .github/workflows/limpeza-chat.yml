@@ -21,7 +21,7 @@ jobs:
           node-version: "22"
 
       - name: Instalar dependências
-        run: npm install firebase-admin @supabase/supabase-js
+        run: npm install firebase-admin@14.6.0 @supabase/supabase-js@2.120.0
 
       - name: Limpar mensagens e imagens vencidas
         env:
