@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install firebase-admin @supabase/supabase-js
+      - run: npm install firebase-admin@14.6.0 @supabase/supabase-js@2.120.0
       - name: Contar os dados da conta de teste (não apaga)
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
